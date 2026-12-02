@@ -18,6 +18,7 @@ It is **not** a replacement for Biopython, SeqKit, EMBOSS or workflow tools like
 | Alignment | Pairwise Alignment (global, local, fitting and overlap), Hamming Distance, Transitions and Transversions, Consensus and Profile |
 | Primers | Melting Temperature (nearest-neighbour or Wallace rule), Primer Check |
 | Phylogeny | Distance Matrix (p-distance, Jukes-Cantor), Build Tree (neighbour-joining or UPGMA, as Newick), Newick Info |
+| Genetics | Carrier Frequency (Hardy-Weinberg for a recessive condition) |
 | Formats | VCF Viewer (filters, Ts/Tv), GenBank Convert (FASTA, feature table, CDS proteins) |
 
 Other pages:
