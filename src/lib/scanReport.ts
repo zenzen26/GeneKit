@@ -40,6 +40,19 @@ export function formatStatsReport(fileName: string, outcome: StatsOutcome): stri
     if (s.gcFraction !== null) lines.push(`GC content: ${formatPercent(s.gcFraction)}`, `N bases: ${formatInteger(s.nBases)}`);
   }
 
+  if (outcome.kind === 'vcf') {
+    const s = outcome.stats;
+    lines.push(
+      'Format: VCF',
+      `Variants: ${formatInteger(s.variants)}`,
+      `SNVs: ${formatInteger(s.byType.SNV)}, MNVs: ${formatInteger(s.byType.MNV)}, insertions: ${formatInteger(s.byType.insertion)}, deletions: ${formatInteger(s.byType.deletion)}, other indels: ${formatInteger(s.byType.indel)}, mixed or other: ${formatInteger(s.byType.mixed + s.byType.other)}`,
+      `PASS: ${formatInteger(s.pass)}, not PASS: ${formatInteger(s.notPass)}`,
+      `Ts/Tv of SNVs: ${s.tsTv === null ? 'not defined' : s.tsTv.toFixed(2)} (${formatInteger(s.transitions)} transitions, ${formatInteger(s.transversions)} transversions)`,
+      `Samples: ${formatInteger(s.samples.length)}`,
+      `Chromosomes: ${s.chromosomes.map(([name, count]) => `${name} ${formatInteger(count)}`).join(', ')}`,
+    );
+  }
+
   if (outcome.error) lines.push(`Problem: ${outcome.error.message}`);
   return lines.join('\n');
 }

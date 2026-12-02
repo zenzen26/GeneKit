@@ -8,6 +8,10 @@ import { useFileScan } from '../lib/useFileScan';
 import type { PreviewOutcome, StatsOutcome } from '../workers/scan';
 
 const decimal = new Intl.NumberFormat('en', { maximumFractionDigits: 1 });
+const ratio = new Intl.NumberFormat('en', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+
+const KIND_LABELS = { fastq: 'FASTQ', fasta: 'FASTA', vcf: 'VCF', unknown: 'Unknown' } as const;
+const MAX_CHROMOSOMES = 12;
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
@@ -44,7 +48,7 @@ function StatsView({ fileName, outcome }: { fileName: string; outcome: StatsOutc
     <section aria-labelledby="stats-title" className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="stats-title" className="text-xl font-semibold tracking-tight">
-          {outcome.kind === 'fastq' ? 'FASTQ' : outcome.kind === 'fasta' ? 'FASTA' : 'Unknown'} Statistics
+          {KIND_LABELS[outcome.kind]} Statistics
           <span className="ml-2 text-sm font-normal text-ink-soft">
             {fileName} · {formatSize(outcome.fileBytes)}{outcome.gzip ? ' · gzip' : ''}
           </span>
@@ -64,7 +68,9 @@ function StatsView({ fileName, outcome }: { fileName: string; outcome: StatsOutc
             ? `The numbers below cover the ${formatInteger(outcome.stats.reads)} reads read before the problem.`
             : outcome.kind === 'fasta'
               ? `The numbers below cover the ${formatInteger(outcome.stats.sequences)} sequences read before the problem.`
-              : ''
+              : outcome.kind === 'vcf'
+                ? `The numbers below cover the ${formatInteger(outcome.stats.variants)} variants read before the problem.`
+                : ''
         }
       />
 
@@ -108,20 +114,95 @@ function StatsView({ fileName, outcome }: { fileName: string; outcome: StatsOutc
           {outcome.stats.sequences > 0 && <div className="max-w-3xl"><LengthChart histogram={outcome.stats.lengthHistogram} /></div>}
         </>
       )}
+
+      {outcome.kind === 'vcf' && (
+        <>
+          <dl className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
+            <Stat label="Variants" value={formatInteger(outcome.stats.variants)} />
+            <Stat label="SNVs" value={formatInteger(outcome.stats.byType.SNV)} />
+            <Stat label="MNVs" value={formatInteger(outcome.stats.byType.MNV)} />
+            <Stat label="Insertions" value={formatInteger(outcome.stats.byType.insertion)} />
+            <Stat label="Deletions" value={formatInteger(outcome.stats.byType.deletion)} />
+            <Stat label="Other indels" value={formatInteger(outcome.stats.byType.indel)} />
+            <Stat label="Mixed or other" value={formatInteger(outcome.stats.byType.mixed + outcome.stats.byType.other)} />
+            <Stat label="PASS" value={formatInteger(outcome.stats.pass)} />
+            <Stat label="Not PASS" value={formatInteger(outcome.stats.notPass)} />
+            <Stat label="Ts/Tv of SNVs" value={outcome.stats.tsTv === null ? 'n/a' : ratio.format(outcome.stats.tsTv)} />
+            <Stat label="QUAL (min / max)" value={outcome.stats.minQual === null ? 'n/a' : `${decimal.format(outcome.stats.minQual)} / ${decimal.format(outcome.stats.maxQual ?? 0)}`} />
+            <Stat label="Samples" value={formatInteger(outcome.stats.samples.length)} />
+          </dl>
+          {outcome.stats.chromosomes.length > 0 && (
+            <div className="max-w-md overflow-x-auto rounded-md border border-rule bg-card">
+              <table className="w-full border-collapse text-sm">
+                <caption className="sr-only">Variants per chromosome</caption>
+                <thead>
+                  <tr className="border-b border-rule text-left">
+                    <th scope="col" className="p-2 font-medium">Chromosome</th>
+                    <th scope="col" className="p-2 text-right font-medium">Variants</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[...outcome.stats.chromosomes].sort(([, a], [, b]) => b - a).slice(0, MAX_CHROMOSOMES).map(([chrom, count]) => (
+                    <tr key={chrom} className="border-b border-rule last:border-b-0">
+                      <td className="p-2 font-mono">{chrom}</td>
+                      <td className="p-2 text-right tabular-nums">{formatInteger(count)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {outcome.stats.chromosomes.length > MAX_CHROMOSOMES && (
+                <p className="border-t border-rule p-2 text-sm text-ink-soft">
+                  and {formatInteger(outcome.stats.chromosomes.length - MAX_CHROMOSOMES)} more
+                </p>
+              )}
+            </div>
+          )}
+        </>
+      )}
     </section>
   );
 }
 
 function PreviewView({ fileName, outcome }: { fileName: string; outcome: PreviewOutcome }) {
   const hasQuality = outcome.kind === 'fastq';
+  const isVcf = outcome.kind === 'vcf';
+  const shown = isVcf ? outcome.variants.length : outcome.records.length;
   return (
     <section aria-labelledby="preview-title" className="space-y-4">
       <h2 id="preview-title" className="text-xl font-semibold tracking-tight">
-        First {outcome.kind === 'fastq' ? 'Reads' : 'Records'}
+        First {outcome.kind === 'fastq' ? 'Reads' : isVcf ? 'Variants' : 'Records'}
         <span className="ml-2 text-sm font-normal text-ink-soft">{fileName}</span>
       </h2>
-      <Problem outcome={outcome} partial={`Showing the ${formatInteger(outcome.records.length)} records read before the problem.`} />
-      {outcome.records.length > 0 && (
+      <Problem outcome={outcome} partial={`Showing the ${formatInteger(shown)} records read before the problem.`} />
+      {isVcf && outcome.variants.length > 0 && (
+        <div className="overflow-x-auto rounded-md border border-rule bg-card">
+          <table className="w-full min-w-xl border-collapse text-sm">
+            <caption className="sr-only">First variants of {fileName}</caption>
+            <thead>
+              <tr className="border-b border-rule text-left">
+                {['#', 'Chromosome', 'Position', 'Ref', 'Alt', 'QUAL', 'Filter', 'Type'].map((heading) => (
+                  <th key={heading} scope="col" className="p-2 font-medium">{heading}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {outcome.variants.map((variant, i) => (
+                <tr key={`${variant.chrom}-${variant.pos}-${i}`} className="border-b border-rule last:border-b-0 align-top">
+                  <td className="p-2 tabular-nums text-ink-soft">{i + 1}</td>
+                  <td className="p-2 font-mono whitespace-nowrap">{variant.chrom}</td>
+                  <td className="p-2 tabular-nums">{formatInteger(variant.pos)}</td>
+                  <td className="p-2 font-mono break-all">{variant.ref}</td>
+                  <td className="p-2 font-mono break-all">{variant.alt}</td>
+                  <td className="p-2 tabular-nums">{variant.qual ?? '.'}</td>
+                  <td className="p-2">{variant.filter}</td>
+                  <td className="p-2">{variant.type}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {!isVcf && outcome.records.length > 0 && (
         <div className="overflow-x-auto rounded-md border border-rule bg-card">
           <table className="w-full min-w-xl border-collapse text-sm">
             <caption className="sr-only">First records of {fileName}</caption>
@@ -177,7 +258,7 @@ export default function FileCheckPage() {
     <>
       <h1 className="text-2xl font-semibold tracking-tight">File Check</h1>
       <p className="mt-1 max-w-prose text-ink-soft text-pretty">
-        Check a FASTQ or FASTA file of any size, plain or gzipped. The file is read in a stream inside your browser, so
+        Check a FASTQ, FASTA or VCF file of any size, plain or gzipped. The file is read in a stream inside your browser, so
         memory stays low and nothing is uploaded.
       </p>
 
@@ -190,15 +271,15 @@ export default function FileCheckPage() {
           <div className="min-w-0">
             <p className="text-sm font-medium">{file ? file.name : 'Drop a file here, or choose one'}</p>
             <p className="text-sm text-ink-soft">
-              {file ? formatSize(file.size) : '.fastq, .fq, .fasta, .fa, .fna and their .gz versions'}
+              {file ? formatSize(file.size) : '.fastq, .fq, .fasta, .fa, .fna, .vcf and their .gz versions'}
             </p>
           </div>
           <Button onClick={() => fileInput.current?.click()} disabled={running}>Choose File…</Button>
           <input
             ref={fileInput}
             type="file"
-            accept=".fastq,.fq,.fasta,.fa,.fna,.fas,.gz"
-            aria-label="Choose a FASTQ or FASTA file"
+            accept=".fastq,.fq,.fasta,.fa,.fna,.fas,.vcf,.gz"
+            aria-label="Choose a FASTQ, FASTA or VCF file"
             className="hidden"
             onChange={(event) => {
               choose(event.target.files?.[0]);
