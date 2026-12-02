@@ -29,7 +29,7 @@ function Page({ route }: { route: string[] }) {
   }
   if (section === 'file-check') return <FileCheckPage />;
   if (section === 'workflows') return <WorkflowsPage recipeId={id} />;
-  if (section === 'about') return <AboutPage />;
+  if (section === 'about') return <AboutPage sectionId={id} />;
   if (section === 'reference') return <ReferencePage codeKey={id} />;
   return <NotFound />;
 }

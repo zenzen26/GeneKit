@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { ExternalLink } from '../components/ui/ExternalLink';
 import { CONTRIBUTING_URL, GITHUB_PROFILE_URL, ISSUES_URL, NEW_ISSUE_URL, PORTFOLIO_URL } from '../lib/links';
+import { ABOUT_SECTIONS, type AboutSectionId } from './aboutSections';
 
 type Status = 'Next' | 'Later' | 'Exploring';
 
@@ -14,21 +15,27 @@ const ROADMAP: readonly { status: Status; title: string; detail: string }[] = [
   { status: 'Exploring', title: 'Command-line version', detail: 'The same checks from a terminal.' },
 ];
 
-function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+function Section({ id, children }: { id: AboutSectionId; children: ReactNode }) {
+  const title = ABOUT_SECTIONS.find((section) => section.id === id)!.title;
   return (
-    <section aria-labelledby={id} className="mt-10">
-      <h2 id={id} className="text-xl font-semibold tracking-tight">{title}</h2>
+    <section id={id} aria-labelledby={`${id}-title`} className="mt-10 scroll-mt-20 md:scroll-mt-4">
+      <h2 id={`${id}-title`} className="text-xl font-semibold tracking-tight">{title}</h2>
       <div className="mt-3 space-y-3 text-pretty">{children}</div>
     </section>
   );
 }
 
-export default function AboutPage() {
+export default function AboutPage({ sectionId }: { sectionId?: string }) {
+  useEffect(() => {
+    if (sectionId) document.getElementById(sectionId)?.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [sectionId]);
+
   return (
     <>
       <h1 className="text-2xl font-semibold tracking-tight">About</h1>
 
-      <Section id="purpose" title="Purpose">
+      <Section id="purpose">
         <p>
           GeneKit is a small set of tools for the quick checks that come up all the time in sequence work: what is the
           reverse complement of this primer, what does this read translate to, where does this enzyme cut, is this FASTQ
@@ -45,7 +52,7 @@ export default function AboutPage() {
         </p>
       </Section>
 
-      <Section id="developer" title="About the Developer">
+      <Section id="developer">
         <p>
           I’m Zi En Tham, a web developer in Sydney with a growing interest in bioinformatics. I build full-stack web
           applications for a living, and GeneKit is where I combine that with learning how everyday sequence analysis
@@ -59,7 +66,7 @@ export default function AboutPage() {
         </p>
       </Section>
 
-      <Section id="maintenance" title="Maintenance and Support">
+      <Section id="maintenance">
         <p>
           I maintain GeneKit in my spare time, on a best-effort basis, so there is no guaranteed response time. All
           support happens in GitHub Issues:
@@ -81,7 +88,7 @@ export default function AboutPage() {
         </p>
       </Section>
 
-      <Section id="contributing" title="Contributing">
+      <Section id="contributing">
         <p>Contributions are welcome, from typo fixes to new tools.</p>
         <ul className="list-disc space-y-1 pl-5">
           <li>For anything bigger than a small fix, open an issue first so we can agree on the approach.</li>
@@ -94,7 +101,7 @@ export default function AboutPage() {
         </p>
       </Section>
 
-      <Section id="plans" title="Feature Plans">
+      <Section id="plans">
         <p className="text-ink-soft">
           This is a plan, not a promise. Order and scope may change. To nudge it, open a feature request.
         </p>

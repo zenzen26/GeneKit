@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ABOUT_SECTIONS } from '../../pages/aboutSections';
 import { CATEGORIES, TOOLS } from '../../tools/registry';
 
 function NavLink({ href, active, onNavigate, children }: { href: string; active: boolean; onNavigate(): void; children: string }) {
@@ -65,7 +66,14 @@ export function Sidebar({ route }: { route: string[] }) {
           <NavLink href="#/file-check" active={section === 'file-check'} onNavigate={close}>File Check</NavLink>
           <NavLink href="#/workflows" active={section === 'workflows'} onNavigate={close}>Workflows</NavLink>
           <NavLink href="#/reference" active={section === 'reference'} onNavigate={close}>Reference</NavLink>
-          <NavLink href="#/about" active={section === 'about'} onNavigate={close}>About</NavLink>
+        </div>
+        <div className="mt-5">
+          <Heading>About</Heading>
+          {ABOUT_SECTIONS.map(({ id: sectionId, title }) => (
+            <NavLink key={sectionId} href={`#/about/${sectionId}`} active={section === 'about' && (id ?? ABOUT_SECTIONS[0].id) === sectionId} onNavigate={close}>
+              {title}
+            </NavLink>
+          ))}
         </div>
       </div>
     </nav>
