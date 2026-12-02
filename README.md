@@ -22,6 +22,7 @@ It is **not** a replacement for Biopython, SeqKit, EMBOSS or workflow tools like
 Other pages:
 
 - **File Check:** statistics, quality charts and a preview for FASTQ, FASTA and VCF files of any size, plain or gzipped. The file is read as a stream in a Web Worker, so memory stays low. A damaged file is reported with the line number of the first bad record, and the statistics up to that point are kept.
+- **Search:** the sidebar and the home page both have a search box that filters tools and pages by name, group or description. Press Ctrl+K (Cmd+K on a Mac) to jump to it, and Enter to open the first result.
 - **Workflows:** preset recipes that chain tools, such as Clean, Reverse-Complement, Translate. Each step passes its output to the next, and incompatible steps are rejected before anything runs.
 - **Reference:** codon tables for the standard and mitochondrial genetic codes.
 

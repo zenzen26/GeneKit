@@ -8,7 +8,7 @@ type Status = 'Next' | 'Later' | 'Exploring';
 const ROADMAP: readonly { status: Status; title: string; detail: string }[] = [
   { status: 'Next', title: 'Mitochondrial heteroplasmy map', detail: 'A circular mtDNA map with variants coloured by allele fraction, built on the VCF reader.' },
   { status: 'Next', title: 'Large files in every tool', detail: 'The text tools currently read up to 25 MB. Streaming them through the background worker would lift that.' },
-  { status: 'Later', title: 'Search and custom workflows', detail: 'A command palette to jump between tools, and a builder for your own tool chains.' },
+  { status: 'Later', title: 'Custom workflow builder', detail: 'Build your own tool chains step by step, instead of only the presets.' },
   { status: 'Later', title: 'Reverse translation', detail: 'Turn a protein back into the codons that could encode it.' },
   { status: 'Later', title: 'More file formats', detail: 'GFF and BED for annotations, and a GenBank view in File Check.' },
   { status: 'Exploring', title: 'Load by NCBI accession', detail: 'Type an accession such as NC_012920 instead of pasting a sequence.' },
