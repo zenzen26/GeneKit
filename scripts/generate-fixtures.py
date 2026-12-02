@@ -6,6 +6,10 @@ from pathlib import Path
 
 import Bio
 from Bio import Align, SeqIO, Restriction
+from Bio import motifs as bio_motifs
+from Bio.Align import MultipleSeqAlignment
+from Bio.Phylo.TreeConstruction import DistanceCalculator
+from Bio.SeqRecord import SeqRecord
 from Bio.Data import CodonTable
 from Bio.Seq import Seq
 from Bio.Data.IUPACData import protein_letters_1to3
@@ -334,6 +338,40 @@ scan_fasta = [
 
 amino_acid_codes = {k: v for k, v in sorted(protein_letters_1to3.items()) if k in "ACDEFGHIKLMNPQRSTVWY"}
 
+dm_calc = DistanceCalculator("identity")
+hamming_cases = []
+for i in range(80):
+    a = random_seq("ACGT", rng.randint(1, 80))
+    b = a if i % 10 == 0 else "".join(rng.choice("ACGT") if rng.random() < 0.3 else c for c in a)
+    msa = MultipleSeqAlignment([SeqRecord(Seq(a), id="a"), SeqRecord(Seq(b), id="b")])
+    proportion = dm_calc.get_distance(msa)[0, 1]
+    hamming_cases.append({
+        "a": a, "b": b,
+        "distance": round(proportion * len(a)),
+        "proportion": proportion,
+        "positions": [k + 1 for k in range(len(a)) if a[k] != b[k]],
+    })
+
+PURINES = set("AG")
+tstv_cases = []
+for _ in range(80):
+    a = random_seq("ACGT", rng.randint(1, 80))
+    b = "".join(rng.choice("ACGT") if rng.random() < 0.4 else c for c in a)
+    ts = sum(1 for x, y in zip(a, b) if x != y and ((x in PURINES) == (y in PURINES)))
+    tv = sum(1 for x, y in zip(a, b) if x != y and ((x in PURINES) != (y in PURINES)))
+    tstv_cases.append({"a": a, "b": b, "transitions": ts, "transversions": tv})
+
+profile_cases = []
+for _ in range(60):
+    length = rng.randint(1, 40)
+    seqs = [random_seq(rng.choice(["ACGT", "AC", "ACG"]), length) for _ in range(rng.randint(2, 12))]
+    m = bio_motifs.create([Seq(s) for s in seqs])
+    profile_cases.append({
+        "seqs": seqs,
+        "counts": {base: [int(x) for x in m.counts[base]] for base in "ACGT"},
+        "consensus": str(m.consensus),
+    })
+
 dump("dna", dna)
 dump("gc", gc)
 dump("rna", rna)
@@ -353,5 +391,8 @@ dump("mass", mass)
 dump("scan_fastq", scan_fastq)
 dump("scan_fasta", scan_fasta)
 dump("amino_acid_codes", amino_acid_codes)
+dump("hamming", hamming_cases)
+dump("tstv", tstv_cases)
+dump("profile", profile_cases)
 dump("meta", {"biopython": Bio.__version__})
 print(f"Biopython {Bio.__version__}: wrote fixtures to {OUT}")
