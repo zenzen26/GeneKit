@@ -803,6 +803,89 @@ for s in [random_seq("ACGT", rng.randint(1, 250)) for _ in range(50)]:
         "hits": {p: {"forward": windows_with_mismatches(s, p), "reverse": windows_with_mismatches(rc, p)} for p in APPROX_PATTERNS},
     })
 
+import math
+
+import numpy as np
+from Bio import Phylo
+from Bio.Phylo.TreeConstruction import DistanceMatrix, DistanceTreeConstructor
+from scipy.cluster.hierarchy import cophenet, linkage
+from scipy.spatial.distance import squareform
+
+dist_cases = []
+for _ in range(40):
+    count = rng.randint(2, 8)
+    length = rng.randint(10, 60)
+    base = random_seq("ACGT", length)
+    names = [f"S{i + 1}" for i in range(count)]
+    seqs = [base if i == 0 else "".join(rng.choice("ACGT") if rng.random() < rng.choice([0.05, 0.2, 0.5]) else c for c in base) for i in range(count)]
+    msa = MultipleSeqAlignment([SeqRecord(Seq(s), id=n) for s, n in zip(seqs, names)])
+    p_matrix = DistanceCalculator("identity").get_distance(msa)
+    p = [[p_matrix[i, j] for j in range(count)] for i in range(count)]
+    jc = [[(None if p[i][j] >= 0.75 else -0.75 * math.log(1 - 4.0 / 3.0 * p[i][j])) for j in range(count)] for i in range(count)]
+    dist_cases.append({"names": names, "seqs": seqs, "p": p, "jc": jc})
+
+
+def random_newick(n_leaves: int):
+    counter = {"leaf": 0, "inner": 0}
+
+    def build(leaves: int) -> str:
+        length = "" if rng.random() < 0.15 else f":{rng.uniform(0.01, 3):.3f}"
+        if leaves == 1:
+            counter["leaf"] += 1
+            name = f"Leaf{counter['leaf']}" if rng.random() > 0.15 else f"'Homo sapiens {counter['leaf']}'"
+            return name + length
+        parts = rng.randint(2, min(3, leaves))
+        sizes = [1] * parts
+        for _ in range(leaves - parts):
+            sizes[rng.randrange(parts)] += 1
+        label = ""
+        if rng.random() < 0.4:
+            counter["inner"] += 1
+            label = f"Node{counter['inner']}"
+        return "(" + ",".join(build(s) for s in sizes) + ")" + label + length
+
+    text = build(n_leaves)
+    return text + ";"
+
+
+newick_cases = []
+for _ in range(40):
+    text = random_newick(rng.randint(3, 12))
+    tree = Phylo.read(StringIO(text), "newick")
+    names = [c.name for c in tree.get_terminals()]
+    newick_cases.append({
+        "text": text,
+        "leaves": names,
+        "total": tree.total_branch_length(),
+        "rootLength": tree.root.branch_length,
+        "distances": [[tree.distance(a, b) if a != b else 0.0 for b in tree.get_terminals()] for a in tree.get_terminals()],
+    })
+
+
+def leaf_matrix(tree) -> list:
+    terminals = tree.get_terminals()
+    index = {c.name: c for c in terminals}
+    return [[0.0 if a == b else tree.distance(index[a], index[b]) for b in [c.name for c in terminals]] for a in [c.name for c in terminals]], [c.name for c in terminals]
+
+
+build_cases = []
+for _ in range(40):
+    count = rng.randint(3, 9)
+    names = [f"T{i + 1}" for i in range(count)]
+    points = [[rng.uniform(0, 1) for _ in range(3)] for _ in range(count)]
+    full = [[math.dist(points[i], points[j]) for j in range(count)] for i in range(count)]
+    lower = [[full[i][j] for j in range(i + 1)] for i in range(count)]
+    constructor = DistanceTreeConstructor()
+    entry = {"names": names, "matrix": full}
+    nj_tree = constructor.nj(DistanceMatrix(names, [row[:] for row in lower]))
+    lookup = {c.name: c for c in nj_tree.get_terminals()}
+    entry["nj"] = [[0.0 if a == b else nj_tree.distance(lookup[a], lookup[b]) for b in names] for a in names]
+    # Biopython's upgma() averages the two merged rows without weighting by cluster size (that is WPGMA),
+    # so true UPGMA is checked against SciPy's average linkage instead.
+    linked = linkage(squareform(np.array(full), checks=False), method="average")
+    entry["upgma"] = squareform(cophenet(linked)).tolist()
+    build_cases.append(entry)
+
 dump("dna", dna)
 dump("gc", gc)
 dump("rna", rna)
@@ -833,5 +916,8 @@ dump("vcf", vcf_cases)
 dump("genbank", genbank_cases)
 dump("semiglobal", semiglobal_cases)
 dump("motif_approx", approx_cases)
+dump("phylo_distance", dist_cases)
+dump("phylo_newick", newick_cases)
+dump("phylo_build", build_cases)
 dump("meta", {"biopython": Bio.__version__, "vcfpy": importlib.metadata.version("vcfpy")})
 print(f"Biopython {Bio.__version__}: wrote fixtures to {OUT}")
