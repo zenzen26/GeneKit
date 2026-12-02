@@ -6,7 +6,7 @@ export default function Home() {
       <h1 className="text-3xl font-semibold tracking-tight">
         <span aria-hidden="true">🧬</span> GeneKit
       </h1>
-      <p className="mt-2 max-w-prose text-lg text-ink-soft text-pretty">
+      <p className="mt-2 text-lg text-ink-soft text-pretty">
         Quick-check bioinformatics utilities that run in your browser. Paste a sequence, get an answer, chain a few
         steps together.
       </p>

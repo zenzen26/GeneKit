@@ -111,7 +111,7 @@ function StatsView({ fileName, outcome }: { fileName: string; outcome: StatsOutc
             {outcome.stats.gcFraction !== null && <Stat label="GC content" value={formatPercent(outcome.stats.gcFraction)} />}
             {outcome.stats.gcFraction !== null && <Stat label="N bases" value={formatInteger(outcome.stats.nBases)} />}
           </dl>
-          {outcome.stats.sequences > 0 && <div className="max-w-3xl"><LengthChart histogram={outcome.stats.lengthHistogram} /></div>}
+          {outcome.stats.sequences > 0 && <LengthChart histogram={outcome.stats.lengthHistogram} />}
         </>
       )}
 
@@ -132,7 +132,7 @@ function StatsView({ fileName, outcome }: { fileName: string; outcome: StatsOutc
             <Stat label="Samples" value={formatInteger(outcome.stats.samples.length)} />
           </dl>
           {outcome.stats.chromosomes.length > 0 && (
-            <div className="max-w-md overflow-x-auto rounded-md border border-rule bg-card">
+            <div className="overflow-x-auto rounded-md border border-rule bg-card">
               <table className="w-full border-collapse text-sm">
                 <caption className="sr-only">Variants per chromosome</caption>
                 <thead>
@@ -257,7 +257,7 @@ export default function FileCheckPage() {
   return (
     <>
       <h1 className="text-2xl font-semibold tracking-tight">File Check</h1>
-      <p className="mt-1 max-w-prose text-ink-soft text-pretty">
+      <p className="mt-1 text-ink-soft text-pretty">
         Check a FASTQ, FASTA or VCF file of any size, plain or gzipped. The file is read in a stream inside your browser, so
         memory stays low and nothing is uploaded.
       </p>
@@ -314,7 +314,7 @@ export default function FileCheckPage() {
         <div role="status" aria-live="polite" className="min-h-6 text-sm">
           {state.status === 'running' && (
             <div className="flex items-center gap-3">
-              <progress value={state.task === 'stats' ? percent : undefined} max={100} aria-label="Progress" className="h-2 w-full max-w-md accent-ink" />
+              <progress value={state.task === 'stats' ? percent : undefined} max={100} aria-label="Progress" className="h-2 w-full accent-ink" />
               <span className="tabular-nums text-ink-soft">
                 {state.task === 'stats' ? `${percent}%` : 'Reading…'} · {formatSize(state.bytes)} of {formatSize(state.total)}
               </span>

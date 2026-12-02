@@ -16,7 +16,7 @@ const ROADMAP: readonly { status: Status; title: string; detail: string }[] = [
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="mt-10 max-w-3xl">
+    <section aria-labelledby={id} className="mt-10">
       <h2 id={id} className="text-xl font-semibold tracking-tight">{title}</h2>
       <div className="mt-3 space-y-3 text-pretty">{children}</div>
     </section>

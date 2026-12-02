@@ -92,7 +92,7 @@ export default function ToolPage({ tool }: { tool: Tool }) {
   return (
     <>
       <h1 className="text-2xl font-semibold tracking-tight">{tool.name}</h1>
-      <p className="mt-1 max-w-prose text-ink-soft text-pretty">{tool.description}</p>
+      <p className="mt-1 text-ink-soft text-pretty">{tool.description}</p>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2 lg:items-start">
         <div className="min-w-0 space-y-4">

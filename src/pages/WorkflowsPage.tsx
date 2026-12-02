@@ -58,7 +58,7 @@ export default function WorkflowsPage({ recipeId }: { recipeId?: string }) {
   return (
     <>
       <h1 className="text-2xl font-semibold tracking-tight">Workflows</h1>
-      <p className="mt-1 max-w-prose text-ink-soft text-pretty">
+      <p className="mt-1 text-ink-soft text-pretty">
         Run several tools in a row. Each step passes its output to the next.
       </p>
 
