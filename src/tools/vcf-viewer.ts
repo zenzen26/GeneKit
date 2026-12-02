@@ -92,7 +92,7 @@ export const vcfViewerTool: Tool = {
     ];
     if (summary.transitions + summary.transversions > 0) {
       lines.push(
-        `Ts/Tv of the matching SNVs: ${summary.tsTv === null ? 'not defined (no transversions)' : ratioFormat.format(summary.tsTv)} (${formatInteger(summary.transitions)} transitions, ${formatInteger(summary.transversions)} transversions)`,
+        `Ts/Tv of the matching SNVs: ${summary.tsTv === null ? 'not defined' : ratioFormat.format(summary.tsTv)} (${formatInteger(summary.transitions)} transitions, ${formatInteger(summary.transversions)} transversions)`,
       );
     }
     lines.push('', 'CHROM\tPOS\tREF\tALT\tQUAL\tFILTER\tDEPTH\tAF\tTYPE', ...shown);

@@ -350,3 +350,10 @@ describe('genbank-convert', () => {
     expect(() => run('genbank-convert', odd, { output: 'proteins' })).toThrow(/genetic code table 11 is not supported/);
   });
 });
+
+describe('vcf-viewer without transversions', () => {
+  it('says the ratio is not defined and still gives the counts', () => {
+    const report = run('vcf-viewer', '#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\nchr1\t1\t.\tA\tG\t.\t.\t.\nchr1\t2\t.\tC\tT\t.\t.\t.');
+    expect(report).toContain('Ts/Tv of the matching SNVs: not defined (2 transitions, 0 transversions)');
+  });
+});
