@@ -1,0 +1,54 @@
+name: Feature or tool request
+description: Suggest a new tool, file format, or improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        GeneKit is built for quick checks on small data. Requests that fit that goal are the easiest to take on. Large-scale analysis is better served by tools like Biopython, SeqKit and Nextflow.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the task or problem, not just the feature. What do you do today instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of request is it?
+      options:
+        - New tool
+        - Improvement to an existing tool
+        - New file format
+        - Interface or accessibility
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like GeneKit to do?
+      description: A rough idea of the inputs, options and output is plenty.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference to compare against
+      description: GeneKit checks its results against established tools. If one does this already, name the Biopython function, SeqKit command or paper.
+  - type: textarea
+    id: example
+    attributes:
+      label: Example input and expected output
+      description: A short made-up example is ideal. Please do not paste patient or confidential data.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and did not find this request.
+          required: true
+        - label: I would be happy to help build or test this.
