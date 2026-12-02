@@ -27,6 +27,12 @@ describe('runRecipe', () => {
     expect(results[2].output).toMatch(/^# sequence_orf1\nLength: 35 aa\nAverage mass: [\d,]+\.\d{2} Da$/);
   });
 
+  it('splices then translates the Rosalind sample to the expected protein', () => {
+    const gene = 'ATGGTCTACATAGCTGACAAACAGCACGTAGCAATCGGTCGAATCTCGAGAGGCATATGGTCACATGATCGGTCGAGCGTGTTTCAAAGTTTGCGCCTAG';
+    const results = runRecipe(preset('splice-translate'), `>g\n${gene}\n>i1\nATCGGTCGAA\n>i2\nATCGGTCGAGCGTGT`);
+    expect(results.at(-1)!.output).toBe('>g spliced\nMVYIADKQHVASREAYGHMFKVCA*');
+  });
+
   it('fails the ORF step with a helpful message when nothing is found', () => {
     expect(() => runRecipe(preset('clean-orfs-mass'), 'ACGTACGT')).toThrow(/No ORFs found/);
   });

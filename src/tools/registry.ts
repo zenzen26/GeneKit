@@ -13,6 +13,7 @@ import { reverseComplementTool } from './reverse-complement';
 import { reversePalindromesTool } from './reverse-palindromes';
 import { sequenceInfoTool } from './sequence-info';
 import { sixFrameTool } from './six-frame';
+import { spliceIntronsTool } from './splice-introns';
 import { transcribeTool } from './transcribe';
 import { tsTvTool } from './ts-tv';
 import { translateTool } from './translate';
@@ -26,6 +27,7 @@ export const TOOLS: readonly Tool[] = [
   translateTool,
   sixFrameTool,
   orfFinderTool,
+  spliceIntronsTool,
   proteinMassTool,
   findMotifTool,
   reversePalindromesTool,

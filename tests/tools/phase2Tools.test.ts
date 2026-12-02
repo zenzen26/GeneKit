@@ -224,3 +224,30 @@ describe('primer-check', () => {
     expect(report).toContain('Check  Length 18 to 30: 10 bases');
   });
 });
+
+describe('splice-introns', () => {
+  const sample = '>gene\nATGGTCTACATAGCTGACAAACAGCACGTAGCAATCGGTCGAATCTCGAGAGGCATATGGTCACATGATCGGTCGAGCGTGTTTCAAAGTTTGCGCCTAG\n>intron1\nATCGGTCGAA\n>intron2\nATCGGTCGAGCGTGT';
+
+  it('removes introns given as extra FASTA records and keeps the gene name', () => {
+    const [header, ...rows] = run('splice-introns', sample).split('\n');
+    expect(header).toBe('>gene spliced');
+    expect(rows.join('')).toHaveLength(75);
+  });
+
+  it('removes ranges from a plain sequence', () => {
+    expect(run('splice-introns', 'AAACCCGGGTTT', { ranges: '4-6, 10-12' })).toBe('>sequence spliced\nAAAGGG');
+  });
+
+  it('uses the ranges and ignores extra records when ranges are given', () => {
+    expect(run('splice-introns', '>g\nAAACCCGGG\n>x\nCCC', { ranges: '4-6' })).toBe('>g spliced\nAAAGGG');
+  });
+
+  it('asks for introns or ranges', () => {
+    expect(() => run('splice-introns', 'ACGTACGT')).toThrow(/introns as FASTA records.*or enter the ranges/);
+    expect(() => run('splice-introns', '')).toThrow(/Paste a sequence/);
+  });
+
+  it('reports ranges that do not fit', () => {
+    expect(() => run('splice-introns', 'ACGT', { ranges: '1-40' })).toThrow(/runs past the end/);
+  });
+});

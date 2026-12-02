@@ -14,6 +14,12 @@ export const PRESETS: readonly Recipe[] = [
     steps: [{ toolId: 'clean-sequence' }, { toolId: 'transcribe' }, { toolId: 'translate' }],
   },
   {
+    id: 'splice-translate',
+    name: 'Splice Introns, Translate',
+    description: 'Remove the introns from a gene, then read the exons as protein.',
+    steps: [{ toolId: 'splice-introns' }, { toolId: 'translate' }],
+  },
+  {
     id: 'clean-orfs-mass',
     name: 'Clean, Find ORFs, Protein Mass',
     description: 'Find the open reading frames in a sequence, then weigh each protein.',
