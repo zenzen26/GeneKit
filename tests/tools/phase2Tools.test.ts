@@ -301,3 +301,52 @@ describe('vcf-viewer', () => {
     expect(() => run('vcf-viewer', '#CHROM\tPOS\nchr1\t5\t.')).toThrow(/^Line 2:/);
   });
 });
+
+describe('genbank-convert', () => {
+  const genbank = [
+    'LOCUS       X                 24 bp    DNA     linear   UNK 01-JAN-2024',
+    'DEFINITION  Test sequence.',
+    'ACCESSION   X1',
+    'VERSION     X1.1',
+    'FEATURES             Location/Qualifiers',
+    '     source          1..24',
+    '     CDS             1..12',
+    '                     /gene="abc"',
+    '                     /product="test protein"',
+    '                     /transl_table=1',
+    '                     /codon_start=1',
+    '     CDS             complement(13..24)',
+    '                     /locus_tag="T_2"',
+    '                     /translation="MK"',
+    'ORIGIN',
+    '        1 atggcctaag aaaaaattta aaat',
+    '//',
+  ].join('\n');
+
+  it('converts to FASTA with the version and description in the header', () => {
+    expect(run('genbank-convert', genbank)).toBe('>X1.1 Test sequence\nATGGCCTAAGAAAAAATTTAAAAT');
+  });
+
+  it('lists features as a table, optionally filtered by type', () => {
+    const table = run('genbank-convert', genbank, { output: 'features' });
+    expect(table).toContain('# X1.1: 3 features, 24 bases');
+    expect(table).toContain('CDS\t1..12\t+\tabc\ttest protein');
+    expect(table).toContain('CDS\tcomplement(13..24)\t-\tT_2\t');
+    expect(run('genbank-convert', genbank, { output: 'features', featureType: 'cds' })).toContain('2 features');
+  });
+
+  it('gives CDS proteins from the translation qualifier or by translating', () => {
+    const proteins = run('genbank-convert', genbank, { output: 'proteins' }).split('\n');
+    expect(proteins).toEqual(['>abc test protein [X1.1 1..12]', 'MA', '>T_2 [X1.1 complement(13..24)]', 'MK']);
+  });
+
+  it('explains a file that is not GenBank, or has no CDS', () => {
+    expect(() => run('genbank-convert', '>not genbank\nACGT')).toThrow(/No GenBank records found.*LOCUS/);
+    expect(() => run('genbank-convert', genbank.replaceAll('CDS', 'gene'), { output: 'proteins' })).toThrow(/No CDS features/);
+  });
+
+  it('refuses to guess a genetic code it does not know', () => {
+    const odd = genbank.replace('/transl_table=1', '/transl_table=11');
+    expect(() => run('genbank-convert', odd, { output: 'proteins' })).toThrow(/genetic code table 11 is not supported/);
+  });
+});

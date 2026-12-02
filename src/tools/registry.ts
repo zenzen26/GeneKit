@@ -1,6 +1,7 @@
 import { cleanSequenceTool } from './clean-sequence';
 import { consensusProfileTool } from './consensus-profile';
 import { findMotifTool } from './find-motif';
+import { genbankConvertTool } from './genbank-convert';
 import { hammingDistanceTool } from './hamming-distance';
 import { kmerCountsTool } from './kmer-counts';
 import { meltingTempTool } from './melting-temp';
@@ -41,6 +42,7 @@ export const TOOLS: readonly Tool[] = [
   meltingTempTool,
   primerCheckTool,
   vcfViewerTool,
+  genbankConvertTool,
 ];
 
 export const CATEGORIES: readonly Category[] = ['Sequence', 'Central Dogma', 'Motifs', 'Alignment', 'Primers', 'Formats'];
