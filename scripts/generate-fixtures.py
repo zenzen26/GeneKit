@@ -1,3 +1,5 @@
+import importlib.metadata
+import io
 import json
 import random
 from collections import Counter
@@ -5,6 +7,7 @@ from io import StringIO
 from pathlib import Path
 
 import Bio
+import vcfpy
 from Bio import Align, SeqIO, Restriction
 from Bio import motifs as bio_motifs
 from Bio.Align import MultipleSeqAlignment
@@ -431,6 +434,229 @@ splice_sample = {
     "protein": str(Seq(rosalind_exons).translate(to_stop=True)),
 }
 
+VCF_HEADER = """##fileformat=VCFv4.2
+##contig=<ID=chr1,length=100000>
+##contig=<ID=chr2,length=100000>
+##contig=<ID=chrM,length=16569>
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Total depth">
+##INFO=<ID=AF,Number=A,Type=Float,Description="Allele frequency">
+##INFO=<ID=MQ,Number=1,Type=Float,Description="Mapping quality">
+##INFO=<ID=SRC,Number=1,Type=String,Description="Source, with a comma">
+##INFO=<ID=DB,Number=0,Type=Flag,Description="In dbSNP">
+##FILTER=<ID=q10,Description="Quality below 10">
+##FILTER=<ID=lowdp,Description="Low depth">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Read depth">
+##FORMAT=<ID=GQ,Number=1,Type=Integer,Description="Genotype quality">
+##FORMAT=<ID=AF,Number=A,Type=Float,Description="Allele fraction">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allelic depths">
+"""
+
+BASES4 = "ACGT"
+
+
+def random_alt(ref: str) -> str:
+    kinds = ["snv", "snv", "snv", "ins", "indel"] if len(ref) == 1 else ["mnv", "del", "indel"]
+    kind = rng.choice(kinds)
+    if kind == "snv":
+        return rng.choice([b for b in BASES4 if b != ref])
+    if kind == "mnv":
+        while True:
+            alt = "".join(rng.choice(BASES4) for _ in ref)
+            if alt != ref:
+                return alt
+    if kind == "ins":
+        return ref + random_seq("ACGT", rng.randint(1, 3))
+    if kind == "del":
+        return ref[0]
+    while True:
+        alt = random_seq("ACGT", rng.randint(1, 4))
+        if len(alt) != len(ref) and not alt.startswith(ref) and not ref.startswith(alt):
+            return alt
+
+
+def make_vcf(n_records: int, sample_names: list) -> str:
+    columns = ["#CHROM", "POS", "ID", "REF", "ALT", "QUAL", "FILTER", "INFO"] + (["FORMAT"] + sample_names if sample_names else [])
+    lines = [VCF_HEADER.rstrip("\n"), "\t".join(columns)]
+    positions = {"chr1": 0, "chr2": 0, "chrM": 0}
+    for _ in range(n_records):
+        chrom = rng.choice(list(positions))
+        positions[chrom] += rng.randint(1, 500)
+        ref = random_seq("ACGT", 1 if rng.random() < 0.6 else rng.randint(2, 3))
+        alts = []
+        while len(alts) < rng.choice([1, 1, 1, 2, 3]):
+            alt = random_alt(ref)
+            if alt not in alts:
+                alts.append(alt)
+        n_alt = len(alts)
+        record_id = f"rs{rng.randint(1, 99999)}" if rng.random() < 0.3 else "."
+        qual = "." if rng.random() < 0.15 else f"{rng.uniform(1, 99):.1f}"
+        flt = rng.choice(["PASS", "PASS", "PASS", ".", "q10", "lowdp", "q10;lowdp"])
+        info = []
+        if rng.random() < 0.7:
+            info.append(f"DP={rng.randint(1, 400)}")
+        if rng.random() < 0.6:
+            info.append("AF=" + ",".join("." if rng.random() < 0.1 else f"{rng.uniform(0.001, 1):.3f}" for _ in range(n_alt)))
+        if rng.random() < 0.4:
+            info.append(f"MQ={rng.uniform(20, 60):.1f}")
+        if rng.random() < 0.2:
+            info.append("SRC=lab-" + str(rng.randint(1, 9)))
+        if rng.random() < 0.2:
+            info.append("DB")
+        fmt = rng.choice([["GT"], ["GT", "DP"], ["GT", "DP", "GQ"], ["GT", "DP", "AF"], ["GT", "AD", "DP"]])
+        sample_fields = []
+        for _ in sample_names:
+            values = []
+            for key in fmt:
+                if key == "GT":
+                    values.append(rng.choice(["0/0", "0/1", "1/1", "0|1", "./.", "1/2" if n_alt > 1 else "0/1"]))
+                elif key in ("DP", "GQ"):
+                    values.append("." if rng.random() < 0.1 else str(rng.randint(0, 300)))
+                elif key == "AF":
+                    values.append(",".join(f"{rng.uniform(0, 1):.3f}" for _ in range(n_alt)))
+                else:
+                    values.append(",".join(str(rng.randint(0, 200)) for _ in range(n_alt + 1)))
+            if len(values) > 1 and rng.random() < 0.15:
+                values = values[: rng.randint(1, len(values) - 1)]
+            sample_fields.append(":".join(values))
+        fields = [chrom, str(positions[chrom]), record_id, ref, ",".join(alts), qual, flt, ";".join(info) or "."]
+        lines.append("\t".join(fields + ([":".join(fmt)] + sample_fields if sample_names else [])))
+    return "\n".join(lines) + "\n"
+
+
+VCF_TYPE_NAMES = {"SNV": "SNV", "MNV": "MNV", "INS": "insertion", "DEL": "deletion", "INDEL": "indel"}
+
+
+def record_type(alt_types: list) -> str:
+    names = {VCF_TYPE_NAMES[t] for t in alt_types}
+    return names.pop() if len(names) == 1 else "mixed"
+
+
+def vcf_depth(rec: dict):
+    value = rec["info"].get("DP")
+    if isinstance(value, (int, float)):
+        return value
+    first = next(iter(rec["samples"].values()), None)
+    if first is not None and isinstance(first.get("DP"), (int, float)):
+        return first["DP"]
+    return None
+
+
+def first_number(value):
+    value = value[0] if isinstance(value, list) and value else value
+    return value if isinstance(value, (int, float)) and not isinstance(value, bool) else None
+
+
+def vcf_af(rec: dict):
+    for key in ("AF", "VAF", "HF"):
+        found = first_number(rec["info"].get(key))
+        if found is not None:
+            return found
+    first = next(iter(rec["samples"].values()), None)
+    if first is not None:
+        for key in ("AF", "VAF", "HF"):
+            found = first_number(first.get(key))
+            if found is not None:
+                return found
+    return None
+
+
+def vcf_passes(rec: dict, spec: dict) -> bool:
+    if "chrom" in spec and rec["chrom"] != spec["chrom"]:
+        return False
+    if spec.get("passOnly") and rec["filter"] != ["PASS"]:
+        return False
+    if "minQual" in spec and not (rec["qual"] is not None and rec["qual"] >= spec["minQual"]):
+        return False
+    if "minDepth" in spec:
+        depth = vcf_depth(rec)
+        if depth is None or depth < spec["minDepth"]:
+            return False
+    if "minAlleleFraction" in spec or "maxAlleleFraction" in spec:
+        af = vcf_af(rec)
+        if af is None or af < spec.get("minAlleleFraction", -1) or af > spec.get("maxAlleleFraction", 2):
+            return False
+    kind = spec.get("type", "all")
+    if kind == "snv" and rec["type"] != "SNV":
+        return False
+    if kind == "indel" and rec["type"] not in ("insertion", "deletion", "indel"):
+        return False
+    return True
+
+
+def load_vcf(text: str) -> dict:
+    reader = vcfpy.Reader.from_stream(io.StringIO(text))
+    header = reader.header
+    records = []
+    for r in reader:
+        alt_types = [a.type for a in r.ALT]
+        records.append({
+            "chrom": r.CHROM,
+            "pos": r.POS,
+            "id": r.ID[0] if r.ID else None,
+            "ref": r.REF,
+            "alt": [a.value for a in r.ALT],
+            "altTypes": [VCF_TYPE_NAMES[t] for t in alt_types],
+            "type": record_type(alt_types),
+            "qual": r.QUAL,
+            "filter": r.FILTER if r.FILTER else None,
+            "info": dict(r.INFO),
+            "format": list(r.FORMAT or []),
+            "samples": {c.sample: dict(c.data) for c in r.calls},
+        })
+    return {
+        "samples": list(header.samples.names),
+        "contigs": [l.id for l in header.get_lines("contig")],
+        "infoIds": [l.id for l in header.get_lines("INFO")],
+        "formatIds": [l.id for l in header.get_lines("FORMAT")],
+        "filterIds": [l.id for l in header.get_lines("FILTER")],
+        "records": records,
+    }
+
+
+FILTER_SPECS = [
+    {"minQual": 30},
+    {"passOnly": True},
+    {"minDepth": 50},
+    {"minAlleleFraction": 0.1},
+    {"minAlleleFraction": 0.05, "maxAlleleFraction": 0.9},
+    {"type": "snv"},
+    {"type": "indel"},
+    {"chrom": "chr2"},
+    {"passOnly": True, "minQual": 20, "minDepth": 30, "type": "snv", "minAlleleFraction": 0.2},
+]
+
+vcf_cases = []
+for n_records, names in ((60, ["s1", "s2"]), (80, ["tumour"]), (40, [])):
+    text = make_vcf(n_records, names)
+    parsed = load_vcf(text)
+    parsed["text"] = text
+    parsed["filters"] = [
+        {"spec": spec, "indices": [i for i, rec in enumerate(parsed["records"]) if vcf_passes(rec, spec)]}
+        for spec in FILTER_SPECS
+    ]
+    ts = tv = 0
+    by_type = {}
+    chroms = {}
+    for rec in parsed["records"]:
+        by_type[rec["type"]] = by_type.get(rec["type"], 0) + 1
+        chroms[rec["chrom"]] = chroms.get(rec["chrom"], 0) + 1
+        for alt, kind in zip(rec["alt"], rec["altTypes"]):
+            if kind == "SNV":
+                if (rec["ref"] in "AG") == (alt in "AG"):
+                    ts += 1
+                else:
+                    tv += 1
+    parsed["summary"] = {
+        "variants": len(parsed["records"]),
+        "byType": by_type,
+        "pass": sum(1 for rec in parsed["records"] if rec["filter"] == ["PASS"]),
+        "transitions": ts,
+        "transversions": tv,
+        "chromosomes": chroms,
+    }
+    vcf_cases.append(parsed)
+
 dump("dna", dna)
 dump("gc", gc)
 dump("rna", rna)
@@ -457,5 +683,6 @@ dump("tm", tm_cases)
 dump("splice_introns", splice_intron_cases)
 dump("splice_ranges", splice_range_cases)
 dump("splice_sample", splice_sample)
-dump("meta", {"biopython": Bio.__version__})
+dump("vcf", vcf_cases)
+dump("meta", {"biopython": Bio.__version__, "vcfpy": importlib.metadata.version("vcfpy")})
 print(f"Biopython {Bio.__version__}: wrote fixtures to {OUT}")

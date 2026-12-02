@@ -43,11 +43,11 @@ npm run dev
 4. Where there is no reference, or the correct answer is not unique (alignments, for example), test the properties that must hold and document the definition you chose.
 5. Test error cases and odd input: empty text, whitespace, FASTA with several records, lowercase, RNA.
 
-`npm run fixtures` needs Python 3 with Biopython. Create a virtual environment named `.venv` in the project folder and install it:
+`npm run fixtures` needs Python 3 with Biopython and vcfpy (an independent VCF parser used as the reference for VCF tests). Create a virtual environment named `.venv` in the project folder and install the pinned versions:
 
 ```
 python -m venv .venv
-.venv/Scripts/python -m pip install biopython
+.venv/Scripts/python -m pip install -r scripts/requirements.txt
 ```
 
 On macOS or Linux the interpreter path is `.venv/bin/python`.
