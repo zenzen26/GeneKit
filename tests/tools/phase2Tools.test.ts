@@ -485,3 +485,30 @@ describe('newick-info', () => {
     expect(() => run('newick-info', '')).toThrow(/Enter a tree/);
   });
 });
+
+describe('hardy-weinberg', () => {
+  it('works out the cystic fibrosis example from 1 in 2,500 affected', () => {
+    expect(run('hardy-weinberg', '1/2500')).toBe(
+      [
+        'Disease allele frequency (q): 0.02 (1 in 50)',
+        'Affected (q²): 0.0004 (1 in 2,500)',
+        'Carriers (2pq): 0.0392 (1 in 25.5)',
+        'Unaffected non-carriers (p²): 0.96',
+        '',
+        'Two carriers: each child has a 25% chance of being affected and a 50% chance of being a carrier.',
+        'One affected parent and a partner chosen at random: about a 2% chance that a child is affected.',
+      ].join('\n'),
+    );
+  });
+
+  it('starts from a carrier frequency or an allele frequency', () => {
+    expect(run('hardy-weinberg', '1 in 25', { known: 'carrier' })).toContain('Affected (q²): 0.000417 (1 in 2,400)');
+    expect(run('hardy-weinberg', '2%', { known: 'allele' })).toContain('Carriers (2pq): 0.0392 (1 in 25.5)');
+  });
+
+  it('explains values it cannot use', () => {
+    expect(() => run('hardy-weinberg', '')).toThrow(/Enter a frequency/);
+    expect(() => run('hardy-weinberg', 'common')).toThrow(/is not a frequency/);
+    expect(() => run('hardy-weinberg', '3/4', { known: 'carrier' })).toThrow(/at most 0.5/);
+  });
+});

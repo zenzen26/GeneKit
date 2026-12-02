@@ -10,7 +10,7 @@ export type OptionDef =
 
 export type Options = Record<string, OptionValue>;
 
-export type Category = 'Sequence' | 'Central Dogma' | 'Motifs' | 'Alignment' | 'Primers' | 'Phylogeny' | 'Formats';
+export type Category = 'Sequence' | 'Central Dogma' | 'Motifs' | 'Alignment' | 'Primers' | 'Phylogeny' | 'Genetics' | 'Formats';
 
 export interface Tool {
   id: string;

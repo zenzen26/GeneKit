@@ -5,6 +5,7 @@ import { distanceMatrixTool } from './distance-matrix';
 import { findMotifTool } from './find-motif';
 import { genbankConvertTool } from './genbank-convert';
 import { hammingDistanceTool } from './hamming-distance';
+import { hardyWeinbergTool } from './hardy-weinberg';
 import { kmerCountsTool } from './kmer-counts';
 import { meltingTempTool } from './melting-temp';
 import { newickInfoTool } from './newick-info';
@@ -47,11 +48,12 @@ export const TOOLS: readonly Tool[] = [
   distanceMatrixTool,
   buildTreeTool,
   newickInfoTool,
+  hardyWeinbergTool,
   vcfViewerTool,
   genbankConvertTool,
 ];
 
-export const CATEGORIES: readonly Category[] = ['Sequence', 'Central Dogma', 'Motifs', 'Alignment', 'Primers', 'Phylogeny', 'Formats'];
+export const CATEGORIES: readonly Category[] = ['Sequence', 'Central Dogma', 'Motifs', 'Alignment', 'Primers', 'Phylogeny', 'Genetics', 'Formats'];
 
 const byId = new Map(TOOLS.map((tool) => [tool.id, tool]));
 
