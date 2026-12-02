@@ -1,0 +1,45 @@
+import { TOOLS } from './registry';
+
+export interface Entry {
+  id: string;
+  name: string;
+  description: string;
+  href: string;
+  group: string;
+}
+
+export const PAGE_ENTRIES: readonly Entry[] = [
+  { id: 'file-check', name: 'File Check', description: 'Statistics, quality and a preview for FASTQ, FASTA and VCF files of any size, plain or gzipped (.gz).', href: '#/file-check', group: 'More' },
+  { id: 'workflows', name: 'Workflows', description: 'Chain several tools in a row, such as clean, reverse-complement, translate.', href: '#/workflows', group: 'More' },
+  { id: 'reference', name: 'Reference', description: 'Genetic code and codon tables.', href: '#/reference', group: 'More' },
+];
+
+export const ENTRIES: readonly Entry[] = [
+  ...TOOLS.map((tool) => ({ id: tool.id, name: tool.name, description: tool.description, href: `#/tools/${tool.id}`, group: tool.category })),
+  ...PAGE_ENTRIES,
+];
+
+function score(entry: Entry, terms: readonly string[]): number {
+  const name = entry.name.toLowerCase();
+  const labels = `${entry.group} ${entry.id.replaceAll('-', ' ')}`.toLowerCase();
+  const description = entry.description.toLowerCase();
+  let total = 0;
+  for (const term of terms) {
+    if (name.startsWith(term)) total += 4;
+    else if (name.includes(term)) total += 3;
+    else if (labels.includes(term)) total += 2;
+    else if (description.includes(term)) total += 1;
+    else return 0;
+  }
+  return total;
+}
+
+export function searchEntries(entries: readonly Entry[], query: string): Entry[] {
+  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (terms.length === 0) return [...entries];
+  return entries
+    .map((entry, index) => ({ entry, index, points: score(entry, terms) }))
+    .filter(({ points }) => points > 0)
+    .sort((a, b) => b.points - a.points || a.index - b.index)
+    .map(({ entry }) => entry);
+}
