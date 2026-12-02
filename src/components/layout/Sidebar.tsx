@@ -138,6 +138,9 @@ export function Sidebar({ route, query, onQueryChange }: SidebarProps) {
                 ))}
               </Group>
             ))}
+            <Group heading="Mitochondria">
+              <NavLink href="#/mtdna" active={section === 'mtdna'} onNavigate={close}>Heteroplasmy Map</NavLink>
+            </Group>
             <Group heading="More">
               <NavLink href="#/file-check" active={section === 'file-check'} onNavigate={close}>File Check</NavLink>
               <NavLink href="#/workflows" active={section === 'workflows'} onNavigate={close}>Workflows</NavLink>

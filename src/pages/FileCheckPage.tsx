@@ -2,6 +2,7 @@ import { useId, useRef, useState, type DragEvent } from 'react';
 import { LengthChart } from '../components/charts/LengthChart';
 import { QualityChart } from '../components/charts/QualityChart';
 import { Button } from '../components/ui/Button';
+import { Stat } from '../components/ui/Stat';
 import { formatInteger, formatPercent, formatSize } from '../lib/format';
 import { ENCODING_LABELS, formatStatsReport } from '../lib/scanReport';
 import { useFileScan } from '../lib/useFileScan';
@@ -12,15 +13,6 @@ const ratio = new Intl.NumberFormat('en', { minimumFractionDigits: 2, maximumFra
 
 const KIND_LABELS = { fastq: 'FASTQ', fasta: 'FASTA', vcf: 'VCF', unknown: 'Unknown' } as const;
 const MAX_CHROMOSOMES = 12;
-
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-md border border-rule bg-card p-3">
-      <dt className="text-sm text-ink-soft">{label}</dt>
-      <dd className="mt-0.5 text-lg font-semibold tabular-nums">{value}</dd>
-    </div>
-  );
-}
 
 function Problem({ outcome, partial }: { outcome: StatsOutcome | PreviewOutcome; partial: string }) {
   if (!outcome.error) return null;
