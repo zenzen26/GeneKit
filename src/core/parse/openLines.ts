@@ -24,8 +24,8 @@ export function gunzipStream(): TransformStream<Uint8Array, Uint8Array> {
   });
 }
 
-/** Streams a file as lines, decompressing gzip when the file starts with the gzip signature. */
-export async function openLines(file: Blob, onProgress?: Progress) {
+/** Streams a file as text chunks, decompressing gzip when the file starts with the gzip signature. */
+export async function openText(file: Blob, onProgress?: Progress) {
   const magic = new Uint8Array(await file.slice(0, 2).arrayBuffer());
   const gzip = magic[0] === 0x1f && magic[1] === 0x8b;
 
@@ -46,5 +46,11 @@ export async function openLines(file: Blob, onProgress?: Progress) {
   let bytes: ReadableStream<Uint8Array> = file.stream().pipeThrough(counter);
   if (gzip) bytes = bytes.pipeThrough(gunzipStream());
   const text = bytes.pipeThrough(new TextDecoderStream() as unknown as TransformStream<Uint8Array, string>);
-  return { gzip, lines: streamLines(iterateStream(text)), finish: () => onProgress?.(file.size, file.size) };
+  return { gzip, chunks: iterateStream(text), finish: () => onProgress?.(file.size, file.size) };
+}
+
+/** Streams a file as lines, decompressing gzip when the file starts with the gzip signature. */
+export async function openLines(file: Blob, onProgress?: Progress) {
+  const { gzip, chunks, finish } = await openText(file, onProgress);
+  return { gzip, lines: streamLines(chunks), finish };
 }

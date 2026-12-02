@@ -5,6 +5,7 @@ import type { Tool } from './types';
 
 export const sixFrameTool: Tool = {
   id: 'six-frame',
+  maxTextChars: 20 * 1024 * 1024,
   name: 'Six-Frame Translation',
   category: 'Central Dogma',
   description: 'Translates all three forward and three reverse-strand reading frames. Stop codons show as *.',

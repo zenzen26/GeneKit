@@ -2,7 +2,7 @@ const TIMEOUT_MS = 20_000;
 
 export class FetchTextError extends Error {}
 
-export async function fetchTextWithLimit(rawUrl: string, maxBytes: number): Promise<string> {
+export async function fetchBlobWithLimit(rawUrl: string, maxBytes: number): Promise<Blob> {
   let url: URL;
   try {
     url = new URL(rawUrl.trim());
@@ -28,7 +28,7 @@ export async function fetchTextWithLimit(rawUrl: string, maxBytes: number): Prom
   if (declared > maxBytes) throw tooLarge();
 
   const reader = response.body?.getReader();
-  if (!reader) return response.text();
+  if (!reader) return response.blob();
   const chunks: Uint8Array[] = [];
   let total = 0;
   for (;;) {
@@ -41,5 +41,9 @@ export async function fetchTextWithLimit(rawUrl: string, maxBytes: number): Prom
     }
     chunks.push(value);
   }
-  return new TextDecoder().decode(await new Blob(chunks as BlobPart[]).arrayBuffer());
+  return new Blob(chunks as BlobPart[]);
+}
+
+export async function fetchTextWithLimit(rawUrl: string, maxBytes: number): Promise<string> {
+  return new TextDecoder().decode(await (await fetchBlobWithLimit(rawUrl, maxBytes)).arrayBuffer());
 }

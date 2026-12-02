@@ -21,6 +21,8 @@ export interface Tool {
   output: Kind;
   options?: readonly OptionDef[];
   fixedWidth?: boolean;
+  /** Longest input, in characters, this tool can handle. Set it for tools that use a lot of memory for their size. */
+  maxTextChars?: number;
   run(input: string, options: Options): string;
 }
 
@@ -41,6 +43,9 @@ function checkNumbers(tool: Tool, options: Options): void {
 export function runTool(tool: Tool, input: string, options: Options = {}): string {
   const merged = { ...defaultOptions(tool), ...options };
   checkNumbers(tool, merged);
+  if (tool.maxTextChars !== undefined && input.length > tool.maxTextChars) {
+    throw new Error(`${tool.name} takes up to ${Math.round(tool.maxTextChars / 1024 / 1024)} MB of text at a time, because its output is much larger than its input. Split the file first.`);
+  }
   return tool.run(input, merged);
 }
 
