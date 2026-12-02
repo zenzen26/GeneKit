@@ -1,0 +1,1899 @@
+[
+ {
+  "text": "LOCUS       TEST00000                814 bp    DNA     circular UNK 01-JAN-2024\nDEFINITION  Synthetic alpha transport conserved binding binding subunit\n            transport conserved subunit kinase.\nACCESSION   TEST00000\nVERSION     TEST00000.1\nKEYWORDS    .\nSOURCE      .\n  ORGANISM  Synthetic organism\n            .\nFEATURES             Location/Qualifiers\n     source          1..814\n                     /organism=\"Synthetic organism\"\n                     /mol_type=\"genomic DNA\"\n     misc_feature    complement(758..811)\n                     /gene=\"gene0\"\n                     /locus_tag=\"TEST_00000_0\"\n                     /note=\"transport putative domain protein conserved\n                     ribosomal beta membrane kinase\"\n     gene            <211..>282\n                     /gene=\"gene1\"\n                     /locus_tag=\"TEST_00000_1\"\n                     /note=\"membrane transport kinase conserved membrane domain\n                     domain regulator conserved membrane binding ribosomal\n                     conserved domain alpha regulator domain beta transport\n                     domain binding ribosomal kinase beta membrane transport\n                     kinase regulator transport membrane\"\n                     /pseudo=\"\"\n     CDS             739..814\n                     /gene=\"gene2\"\n                     /locus_tag=\"TEST_00000_2\"\n                     /note=\"conserved kinase domain ribosomal putative protein\n                     domain membrane kinase subunit binding hypothetical domain\n                     ribosomal ribosomal kinase putative ribosomal hypothetical\n                     conserved\"\n                     /product=\"beta putative ribosomal domain alpha\"\n                     /codon_start=1\n                     /transl_table=1\n                     /translation=\"NFNARINTVPAAYSQSMGLSIGNGN\"\n     CDS             join(283..297,600..624)\n                     /gene=\"gene3\"\n                     /locus_tag=\"TEST_00000_3\"\n                     /note=\"transport alpha kinase membrane protein\n                     hypothetical\"\n                     /pseudo=\"\"\n                     /product=\"ribosomal kinase kinase beta regulator\"\n                     /codon_start=1\n                     /transl_table=1\n                     /translation=\"KTSESLRIATGPS\"\n     CDS             complement(join(249..295,38..67))\n                     /gene=\"gene4\"\n                     /locus_tag=\"TEST_00000_4\"\n                     /note=\"conserved protein membrane conserved transport\n                     domain subunit kinase kinase conserved conserved\n                     hypothetical hypothetical binding kinase regulator membrane\n                     kinase binding regulator protein beta transport protein\n                     hypothetical alpha membrane\"\n                     /product=\"kinase conserved transport alpha subunit\"\n                     /codon_start=1\n                     /transl_table=1\n                     /translation=\"GSIRCKVHSCTLRFCPPALMPWCRQ\"\nORIGIN\n        1 tctctagacg tcctatacca taaaagaatt cgatctcgca gctatgaacc ttacatctta\n       61 tacttccaac cacacttatt acaacgttcc gatgtatggt tctcggcctc tagtaccggc\n      121 tatcacgaga ctaactttcg ctccggtcgc ctgcgtcggg caccgcatag ccaacggttt\n      181 catgacacca ccatttatgc agggggtcag ttatgcatta tgctgttaac atgtccacag\n      241 ggtactggcc ttgcctacac catggcataa gagctggcgg acaaaacctc agagtcaaca\n      301 gtactggcac gcaagcgccc catcaagtgt tctctcttcg agtcactaat cctcagtgac\n      361 ccacccgtcg cttgcgaggt tgctctagtg actttagcct ctcgcagtta aaacaatctg\n      421 taaactgcta gctatgattg actattaggc gtcgagtact gatttcgacg atgatagagg\n      481 ttggaagact ttactcaaaa tcccgactag aatcagaaga ttatatgtgc acgttcagaa\n      541 cacgcaaatt agcgtaaaca cgaaatgtta aaagcaactg tcacccgaaa gtaagcgagt\n      601 tacgaatcgc aaccggtccg tcgtgcgtgg caaatttctc aatctcatct tatgtacatc\n      661 aagacgcagt ctggctgata ataggccata aggggtcagg tcgtgccgta agaagaattc\n      721 gatatcagca taactccaaa cttcaacgcg cggattaata ccgtccctgc agcatacagt\n      781 cagtctatgg gtttgtctat cggtaacggc aacg\n//\nLOCUS       TEST00001                834 bp    DNA     circular UNK 01-JAN-2024\nDEFINITION  Synthetic hypothetical alpha regulator.\nACCESSION   TEST00001\nVERSION     TEST00001.1\nKEYWORDS    .\nSOURCE      .\n  ORGANISM  Synthetic organism\n            .\nFEATURES             Location/Qualifiers\n     source          1..834\n                     /organism=\"Synthetic organism\"\n                     /mol_type=\"genomic DNA\"\n     gene            join(54..105,279..335)\n                     /gene=\"gene0\"\n                     /locus_tag=\"TEST_00001_0\"\n                     /note=\"hypothetical domain putative subunit alpha subunit\n                     putative beta beta subunit membrane beta putative transport\n                     beta hypothetical protein binding putative domain membrane\n                     putative putative ribosomal hypothetical binding kinase\n                     protein regulator\"\n     CDS             complement(join(503..520,218..269))\n                     /gene=\"gene1\"\n                     /locus_tag=\"TEST_00001_1\"\n                     /note=\"protein kinase transport transport kinase binding\n                     protein beta alpha protein conserved conserved conserved\n                     beta regulator protein membrane ribosomal subunit kinase\n                     kinase kinase subunit beta putative subunit\"\n                     /pseudo=\"\"\n                     /product=\"conserved transport conserved protein ribosomal\n                     protein\"\n                     /codon_start=1\n                     /transl_table=1\n                     /translation=\"LCAVLP*PPSCSCT*YRTTRRIC\"\n     misc_feature    <656..>682\n                     /gene=\"gene2\"\n                     /locus_tag=\"TEST_00001_2\"\n                     /note=\"ribosomal ribosomal transport beta ribosomal alpha\n                     transport subunit hypothetical hypothetical transport\n                     domain beta membrane subunit binding kinase domain\"\nORIGIN\n        1 ggttgcgttt ctttggccac gaatcgtaac ttttgtctgc tccgcgtgca gtgtagcgtc\n       61 accgacgcag gtgcctcaac tcaggattct ttaatgcact acccttccat cgattcacga\n      121 aatgtcccct tttcgacaca tcatcggctt tctgactcct aaatgaaagg ggtcgcccgt\n      181 cctcggacga aaactacaca atgctcacgt aaatccctcc gatatcacgt acacgagcaa\n      241 ctagggggct atggaagtac ggcgcagaga gtgacgaccc attgcaccat ctgctcatag\n      301 atctgacttc cattaccgat ccagccagag caagagggcg tgaatcgccg gcggggaccc\n      361 ggcataatga cttcacgatt ttgtgcttct tgtaaacgac tccctgccct tgacctgagg\n      421 gctgacgctg cttggaccgc taataacctc attcccactg ttaccatata gatttacaca\n      481 agttactcaa cggctacatc acagcatatt ctacgcgtcg cacgtcatat acaacggcat\n      541 ggtagccata tcttcaccgc gatcccttta aaactcacgc tttgatgggt tcttgagcct\n      601 tgagctgcgc acaattttct agattctgca cttaattgtt tcgggggcaa caatacgatt\n      661 ctgacattta gtccaacctc tcgtgccggc acacgcttgg cttggaagac gttgcaagtt\n      721 tgttcaccag actagtttac gacgaaatag tgacgaaatt gcgaaccggt gcacagcaga\n      781 ggctgcgatc gaggctaccg cagcgcacac atactctatc tggcccgata tctt\n//\n",
+  "records": [
+   {
+    "id": "TEST00000.1",
+    "name": "TEST00000",
+    "description": "Synthetic alpha transport conserved binding binding subunit transport conserved subunit kinase",
+    "sequence": "TCTCTAGACGTCCTATACCATAAAAGAATTCGATCTCGCAGCTATGAACCTTACATCTTATACTTCCAACCACACTTATTACAACGTTCCGATGTATGGTTCTCGGCCTCTAGTACCGGCTATCACGAGACTAACTTTCGCTCCGGTCGCCTGCGTCGGGCACCGCATAGCCAACGGTTTCATGACACCACCATTTATGCAGGGGGTCAGTTATGCATTATGCTGTTAACATGTCCACAGGGTACTGGCCTTGCCTACACCATGGCATAAGAGCTGGCGGACAAAACCTCAGAGTCAACAGTACTGGCACGCAAGCGCCCCATCAAGTGTTCTCTCTTCGAGTCACTAATCCTCAGTGACCCACCCGTCGCTTGCGAGGTTGCTCTAGTGACTTTAGCCTCTCGCAGTTAAAACAATCTGTAAACTGCTAGCTATGATTGACTATTAGGCGTCGAGTACTGATTTCGACGATGATAGAGGTTGGAAGACTTTACTCAAAATCCCGACTAGAATCAGAAGATTATATGTGCACGTTCAGAACACGCAAATTAGCGTAAACACGAAATGTTAAAAGCAACTGTCACCCGAAAGTAAGCGAGTTACGAATCGCAACCGGTCCGTCGTGCGTGGCAAATTTCTCAATCTCATCTTATGTACATCAAGACGCAGTCTGGCTGATAATAGGCCATAAGGGGTCAGGTCGTGCCGTAAGAAGAATTCGATATCAGCATAACTCCAAACTTCAACGCGCGGATTAATACCGTCCCTGCAGCATACAGTCAGTCTATGGGTTTGTCTATCGGTAACGGCAACG",
+    "features": [
+     {
+      "type": "source",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 1,
+        "end": 814,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "organism": [
+        "Synthetic organism"
+       ],
+       "mol_type": [
+        "genomic DNA"
+       ]
+      },
+      "extracted": "TCTCTAGACGTCCTATACCATAAAAGAATTCGATCTCGCAGCTATGAACCTTACATCTTATACTTCCAACCACACTTATTACAACGTTCCGATGTATGGTTCTCGGCCTCTAGTACCGGCTATCACGAGACTAACTTTCGCTCCGGTCGCCTGCGTCGGGCACCGCATAGCCAACGGTTTCATGACACCACCATTTATGCAGGGGGTCAGTTATGCATTATGCTGTTAACATGTCCACAGGGTACTGGCCTTGCCTACACCATGGCATAAGAGCTGGCGGACAAAACCTCAGAGTCAACAGTACTGGCACGCAAGCGCCCCATCAAGTGTTCTCTCTTCGAGTCACTAATCCTCAGTGACCCACCCGTCGCTTGCGAGGTTGCTCTAGTGACTTTAGCCTCTCGCAGTTAAAACAATCTGTAAACTGCTAGCTATGATTGACTATTAGGCGTCGAGTACTGATTTCGACGATGATAGAGGTTGGAAGACTTTACTCAAAATCCCGACTAGAATCAGAAGATTATATGTGCACGTTCAGAACACGCAAATTAGCGTAAACACGAAATGTTAAAAGCAACTGTCACCCGAAAGTAAGCGAGTTACGAATCGCAACCGGTCCGTCGTGCGTGGCAAATTTCTCAATCTCATCTTATGTACATCAAGACGCAGTCTGGCTGATAATAGGCCATAAGGGGTCAGGTCGTGCCGTAAGAAGAATTCGATATCAGCATAACTCCAAACTTCAACGCGCGGATTAATACCGTCCCTGCAGCATACAGTCAGTCTATGGGTTTGTCTATCGGTAACGGCAACG"
+     },
+     {
+      "type": "misc_feature",
+      "strand": -1,
+      "parts": [
+       {
+        "start": 758,
+        "end": 811,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene0"
+       ],
+       "locus_tag": [
+        "TEST_00000_0"
+       ],
+       "note": [
+        "transport putative domain protein conserved ribosomal beta membrane kinase"
+       ]
+      },
+      "extracted": "TGCCGTTACCGATAGACAAACCCATAGACTGACTGTATGCTGCAGGGACGGTAT"
+     },
+     {
+      "type": "gene",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 211,
+        "end": 282,
+        "strand": 1,
+        "partialStart": true,
+        "partialEnd": true
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene1"
+       ],
+       "locus_tag": [
+        "TEST_00000_1"
+       ],
+       "note": [
+        "membrane transport kinase conserved membrane domain domain regulator conserved membrane binding ribosomal conserved domain alpha regulator domain beta transport domain binding ribosomal kinase beta membrane transport kinase regulator transport membrane"
+       ],
+       "pseudo": [
+        ""
+       ]
+      },
+      "extracted": "TTATGCATTATGCTGTTAACATGTCCACAGGGTACTGGCCTTGCCTACACCATGGCATAAGAGCTGGCGGAC"
+     },
+     {
+      "type": "CDS",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 739,
+        "end": 814,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene2"
+       ],
+       "locus_tag": [
+        "TEST_00000_2"
+       ],
+       "note": [
+        "conserved kinase domain ribosomal putative protein domain membrane kinase subunit binding hypothetical domain ribosomal ribosomal kinase putative ribosomal hypothetical conserved"
+       ],
+       "product": [
+        "beta putative ribosomal domain alpha"
+       ],
+       "codon_start": [
+        "1"
+       ],
+       "transl_table": [
+        "1"
+       ],
+       "translation": [
+        "NFNARINTVPAAYSQSMGLSIGNGN"
+       ]
+      },
+      "extracted": "AACTTCAACGCGCGGATTAATACCGTCCCTGCAGCATACAGTCAGTCTATGGGTTTGTCTATCGGTAACGGCAACG"
+     },
+     {
+      "type": "CDS",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 283,
+        "end": 297,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       },
+       {
+        "start": 600,
+        "end": 624,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene3"
+       ],
+       "locus_tag": [
+        "TEST_00000_3"
+       ],
+       "note": [
+        "transport alpha kinase membrane protein hypothetical"
+       ],
+       "pseudo": [
+        ""
+       ],
+       "product": [
+        "ribosomal kinase kinase beta regulator"
+       ],
+       "codon_start": [
+        "1"
+       ],
+       "transl_table": [
+        "1"
+       ],
+       "translation": [
+        "KTSESLRIATGPS"
+       ]
+      },
+      "extracted": "AAAACCTCAGAGTCATTACGAATCGCAACCGGTCCGTCGT"
+     },
+     {
+      "type": "CDS",
+      "strand": -1,
+      "parts": [
+       {
+        "start": 38,
+        "end": 67,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       },
+       {
+        "start": 249,
+        "end": 295,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene4"
+       ],
+       "locus_tag": [
+        "TEST_00000_4"
+       ],
+       "note": [
+        "conserved protein membrane conserved transport domain subunit kinase kinase conserved conserved hypothetical hypothetical binding kinase regulator membrane kinase binding regulator protein beta transport protein hypothetical alpha membrane"
+       ],
+       "product": [
+        "kinase conserved transport alpha subunit"
+       ],
+       "codon_start": [
+        "1"
+       ],
+       "transl_table": [
+        "1"
+       ],
+       "translation": [
+        "GSIRCKVHSCTLRFCPPALMPWCRQ"
+       ]
+      },
+      "extracted": "GGAAGTATAAGATGTAAGGTTCATAGCTGCACTCTGAGGTTTTGTCCGCCAGCTCTTATGCCATGGTGTAGGCAAGG"
+     }
+    ]
+   },
+   {
+    "id": "TEST00001.1",
+    "name": "TEST00001",
+    "description": "Synthetic hypothetical alpha regulator",
+    "sequence": "GGTTGCGTTTCTTTGGCCACGAATCGTAACTTTTGTCTGCTCCGCGTGCAGTGTAGCGTCACCGACGCAGGTGCCTCAACTCAGGATTCTTTAATGCACTACCCTTCCATCGATTCACGAAATGTCCCCTTTTCGACACATCATCGGCTTTCTGACTCCTAAATGAAAGGGGTCGCCCGTCCTCGGACGAAAACTACACAATGCTCACGTAAATCCCTCCGATATCACGTACACGAGCAACTAGGGGGCTATGGAAGTACGGCGCAGAGAGTGACGACCCATTGCACCATCTGCTCATAGATCTGACTTCCATTACCGATCCAGCCAGAGCAAGAGGGCGTGAATCGCCGGCGGGGACCCGGCATAATGACTTCACGATTTTGTGCTTCTTGTAAACGACTCCCTGCCCTTGACCTGAGGGCTGACGCTGCTTGGACCGCTAATAACCTCATTCCCACTGTTACCATATAGATTTACACAAGTTACTCAACGGCTACATCACAGCATATTCTACGCGTCGCACGTCATATACAACGGCATGGTAGCCATATCTTCACCGCGATCCCTTTAAAACTCACGCTTTGATGGGTTCTTGAGCCTTGAGCTGCGCACAATTTTCTAGATTCTGCACTTAATTGTTTCGGGGGCAACAATACGATTCTGACATTTAGTCCAACCTCTCGTGCCGGCACACGCTTGGCTTGGAAGACGTTGCAAGTTTGTTCACCAGACTAGTTTACGACGAAATAGTGACGAAATTGCGAACCGGTGCACAGCAGAGGCTGCGATCGAGGCTACCGCAGCGCACACATACTCTATCTGGCCCGATATCTT",
+    "features": [
+     {
+      "type": "source",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 1,
+        "end": 834,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "organism": [
+        "Synthetic organism"
+       ],
+       "mol_type": [
+        "genomic DNA"
+       ]
+      },
+      "extracted": "GGTTGCGTTTCTTTGGCCACGAATCGTAACTTTTGTCTGCTCCGCGTGCAGTGTAGCGTCACCGACGCAGGTGCCTCAACTCAGGATTCTTTAATGCACTACCCTTCCATCGATTCACGAAATGTCCCCTTTTCGACACATCATCGGCTTTCTGACTCCTAAATGAAAGGGGTCGCCCGTCCTCGGACGAAAACTACACAATGCTCACGTAAATCCCTCCGATATCACGTACACGAGCAACTAGGGGGCTATGGAAGTACGGCGCAGAGAGTGACGACCCATTGCACCATCTGCTCATAGATCTGACTTCCATTACCGATCCAGCCAGAGCAAGAGGGCGTGAATCGCCGGCGGGGACCCGGCATAATGACTTCACGATTTTGTGCTTCTTGTAAACGACTCCCTGCCCTTGACCTGAGGGCTGACGCTGCTTGGACCGCTAATAACCTCATTCCCACTGTTACCATATAGATTTACACAAGTTACTCAACGGCTACATCACAGCATATTCTACGCGTCGCACGTCATATACAACGGCATGGTAGCCATATCTTCACCGCGATCCCTTTAAAACTCACGCTTTGATGGGTTCTTGAGCCTTGAGCTGCGCACAATTTTCTAGATTCTGCACTTAATTGTTTCGGGGGCAACAATACGATTCTGACATTTAGTCCAACCTCTCGTGCCGGCACACGCTTGGCTTGGAAGACGTTGCAAGTTTGTTCACCAGACTAGTTTACGACGAAATAGTGACGAAATTGCGAACCGGTGCACAGCAGAGGCTGCGATCGAGGCTACCGCAGCGCACACATACTCTATCTGGCCCGATATCTT"
+     },
+     {
+      "type": "gene",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 54,
+        "end": 105,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       },
+       {
+        "start": 279,
+        "end": 335,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene0"
+       ],
+       "locus_tag": [
+        "TEST_00001_0"
+       ],
+       "note": [
+        "hypothetical domain putative subunit alpha subunit putative beta beta subunit membrane beta putative transport beta hypothetical protein binding putative domain membrane putative putative ribosomal hypothetical binding kinase protein regulator"
+       ]
+      },
+      "extracted": "TAGCGTCACCGACGCAGGTGCCTCAACTCAGGATTCTTTAATGCACTACCCTCCATTGCACCATCTGCTCATAGATCTGACTTCCATTACCGATCCAGCCAGAGCAAGA"
+     },
+     {
+      "type": "CDS",
+      "strand": -1,
+      "parts": [
+       {
+        "start": 218,
+        "end": 269,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       },
+       {
+        "start": 503,
+        "end": 520,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene1"
+       ],
+       "locus_tag": [
+        "TEST_00001_1"
+       ],
+       "note": [
+        "protein kinase transport transport kinase binding protein beta alpha protein conserved conserved conserved beta regulator protein membrane ribosomal subunit kinase kinase kinase subunit beta putative subunit"
+       ],
+       "pseudo": [
+        ""
+       ],
+       "product": [
+        "conserved transport conserved protein ribosomal protein"
+       ],
+       "codon_start": [
+        "1"
+       ],
+       "transl_table": [
+        "1"
+       ],
+       "translation": [
+        "LCAVLP*PPSCSCT*YRTTRRIC"
+       ]
+      },
+      "extracted": "CTCTGCGCCGTACTTCCATAGCCCCCTAGTTGCTCGTGTACGTGATATCGGACGACGCGTAGAATATGCT"
+     },
+     {
+      "type": "misc_feature",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 656,
+        "end": 682,
+        "strand": 1,
+        "partialStart": true,
+        "partialEnd": true
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene2"
+       ],
+       "locus_tag": [
+        "TEST_00001_2"
+       ],
+       "note": [
+        "ribosomal ribosomal transport beta ribosomal alpha transport subunit hypothetical hypothetical transport domain beta membrane subunit binding kinase domain"
+       ]
+      },
+      "extracted": "CGATTCTGACATTTAGTCCAACCTCTC"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "text": "LOCUS       TEST00010                719 bp    DNA     circular UNK 01-JAN-2024\nDEFINITION  Synthetic membrane hypothetical subunit transport putative kinase\n            subunit conserved kinase transport putative binding hypothetical\n            protein beta binding.\nACCESSION   TEST00010\nVERSION     TEST00010.2\nKEYWORDS    .\nSOURCE      .\n  ORGANISM  Synthetic organism\n            .\nFEATURES             Location/Qualifiers\n     source          1..719\n                     /organism=\"Synthetic organism\"\n                     /mol_type=\"genomic DNA\"\n     CDS             <6..>45\n                     /gene=\"gene0\"\n                     /locus_tag=\"TEST_00010_0\"\n                     /note=\"hypothetical domain transport beta putative subunit\n                     beta kinase kinase putative binding beta subunit protein\n                     putative regulator beta binding alpha hypothetical putative\n                     subunit binding binding transport domain\"\n                     /pseudo=\"\"\n                     /product=\"subunit alpha hypothetical\"\n                     /codon_start=1\n                     /transl_table=1\n                     /translation=\"WRPSDIKHSDRKS\"\n     CDS             complement(105..172)\n                     /gene=\"gene1\"\n                     /locus_tag=\"TEST_00010_1\"\n                     /note=\"alpha binding protein membrane conserved putative\n                     hypothetical subunit ribosomal binding putative domain beta\n                     ribosomal regulator conserved subunit regulator beta\n                     transport alpha binding beta beta hypothetical putative\n                     beta transport kinase\"\n                     /product=\"beta protein membrane hypothetical\"\n                     /codon_start=1\n                     /transl_table=1\n                     /translation=\"WSTRRYGPVLF**FTTVFVPKR\"\n     CDS             <423..>489\n                     /gene=\"gene2\"\n                     /locus_tag=\"TEST_00010_2\"\n                     /note=\"membrane putative binding membrane ribosomal kinase\n                     alpha kinase binding conserved subunit domain beta subunit\n                     membrane hypothetical conserved regulator membrane putative\n                     beta kinase kinase putative hypothetical kinase beta\"\n                     /product=\"conserved domain kinase ribosomal protein protein\n                     conserved beta alpha regulator beta binding beta putative\"\n                     /codon_start=1\n                     /transl_table=1\n                     /translation=\"RMLHFPSPHIASWRIRSSR*RG\"\n     CDS             32..129\n                     /gene=\"gene3\"\n                     /locus_tag=\"TEST_00010_3\"\n                     /note=\"binding kinase putative conserved kinase domain\n                     transport kinase membrane membrane membrane transport alpha\n                     protein binding hypothetical transport subunit conserved\n                     membrane domain regulator kinase kinase kinase beta\n                     ribosomal\"\n                     /product=\"binding subunit conserved regulator subunit\n                     transport alpha domain\"\n                     /codon_start=1\n                     /transl_table=1\n                     /translation=\"RQKIISRCRAPETS*A*DTV*GMIEPFGNKDR\"\nORIGIN\n        1 aaacttggcg cccaagtgac attaaacaca gcgacagaaa atcattagtc gttgcagggc\n       61 accagaaacc tcttaagcgt aggacactgt ctaagggatg attgagcctt ttgggaacaa\n      121 agaccgtggt gaattattag aaaagtaccg gaccataacg cctcgttgac catctttgct\n      181 attgccctat acgcgatttc gggactatcc gcccagactt gcctgaaacg gacatgctaa\n      241 ggtcgcagat aaacttgtag tcgaagatca tcgtcttcct gagcggatat ttgtatctaa\n      301 ggaacatccg tctgtcgtac ttagacccct tccccggagg ctttgcaagt ctcaactaag\n      361 tgagggtaac taacgggccg gatgccgatt agacacaacc gactcataga cgcgctctgt\n      421 cccgtatgct tcacttccct agtccccaca tagcaagttg gcgaatacgc agttctaggt\n      481 agcgtggcgg tcctggctaa ctcatgatcg ggactttccg gcgccaaatg tggacggcca\n      541 aatgcataac acgaaccatt ttagttcgac ctatagccat ttagcgtcaa ctccgctata\n      601 gaccccgacg aactttgtag gttcgaaacg gttgtaccgc cgagtgtaat atttgcaaca\n      661 tccggatgga ttaacgtagt ccggaatttc tatggaggaa caatattacc ggtcaggcg\n//\nLOCUS       TEST00011               1229 bp    DNA     linear   UNK 01-JAN-2024\nDEFINITION  Synthetic putative putative membrane beta subunit regulator beta\n            hypothetical transport transport regulator putative beta binding\n            regulator membrane ribosomal ribosomal protein binding hypothetical\n            conserved.\nACCESSION   TEST00011\nVERSION     TEST00011.1\nKEYWORDS    .\nSOURCE      .\n  ORGANISM  Synthetic organism\n            .\nFEATURES             Location/Qualifiers\n     source          1..1229\n                     /organism=\"Synthetic organism\"\n                     /mol_type=\"genomic DNA\"\n     CDS             <292..>364\n                     /gene=\"gene0\"\n                     /locus_tag=\"TEST_00011_0\"\n                     /note=\"putative membrane binding regulator domain membrane\n                     beta ribosomal subunit conserved hypothetical beta\n                     regulator\"\n                     /pseudo=\"\"\n                     /product=\"hypothetical alpha beta protein protein alpha\n                     putative transport conserved\"\n                     /codon_start=1\n                     /transl_table=1\n                     /translation=\"*AH*GWRSTLNVDLSITSSSCTVR\"\n     misc_feature    <614..>627\n                     /gene=\"gene1\"\n                     /locus_tag=\"TEST_00011_1\"\n                     /note=\"conserved membrane subunit subunit\"\n     misc_feature    <695..>707\n                     /gene=\"gene2\"\n                     /locus_tag=\"TEST_00011_2\"\n                     /note=\"kinase kinase domain beta alpha alpha transport\n                     membrane regulator regulator alpha alpha regulator\"\nORIGIN\n        1 atacgcgaac tgaggagtcc tagacacctc tttagatata tcctatttgc gcattagatc\n       61 gatcgtggcc tcacccctgt tgcaatccag tacgggctcc tgtctagtcg caaaaggccc\n      121 cagtgttaag ggcatttgac taatgattag agatgcggcg gggtacgtta gaccgctctg\n      181 gatctctgcc ggcatagacg gtgatatttg ctactggaac atcctaggtc cggctggagt\n      241 catcacagtg aattgccttc aatgacacaa gacatctacg tgcaggacgg gtaagctcat\n      301 tagggctggc gaagcacttt gaatgtggat ctctctatca cgagctcctc gtgtaccgtc\n      361 cgataccaaa gaacagccga tattacgttc tggaatcgac gagaccatat gatgacggtg\n      421 gtatatccac tgacctctca tcgcctgcta tcaccaaaca tgctctgtga atcgcctagc\n      481 aagtgtcctc atcgactgga tgaatgtgag acgttcggat gatggcaggt atggctagcg\n      541 tacctcgaag aaccactttc agacggaacc gtactgcatc ttggaggccg tatccaagtc\n      601 cgcaggaatt caagacaact atcggtaacc aacattatac cgccctgctg cggacatgat\n      661 tagtacaccc cgtccgtatt aggcagtagg ggccgttgct gcataggtta ctcggtccta\n      721 ggaacgagga gcagtgtagg cattcgtaat cctccgccgc cttcgagaat ttataagcaa\n      781 caggaagctt gaggcaaaca ggtttgctct ggtcggggaa aaattggact taatcgacaa\n      841 agagtatacg tactaaatgg caggtcccta tcgctaagaa gtgacgtcta agattatttt\n      901 ctgtaagttc gccccaccaa ccctcgtgag cccaggcaac cgggggcgag tttcgcctta\n      961 ctttacccgt agtcagaaat cggcaagcca tttttttcgc gcgtatgatc accccacgta\n     1021 gcggtcttcg gacttgtacg tacatctccg tggcatttat acactaatcc gcaggggagg\n     1081 ccggcaccta tagcgctagc taccgcgtcc gaggcgctta aggtccgtgt tggaacgccg\n     1141 ggactgcgtc tgctcttatg tcgtccgtcg aaagacttcg aagtttgcac gtttcctcct\n     1201 tgcgcaaccc ttgaagtata ccatgctta\n//\nLOCUS       TEST00012               1335 bp    DNA     linear   UNK 01-JAN-2024\nDEFINITION  Synthetic beta subunit protein.\nACCESSION   TEST00012\nVERSION     TEST00012.3\nKEYWORDS    .\nSOURCE      .\n  ORGANISM  Synthetic organism\n            .\nFEATURES             Location/Qualifiers\n     source          1..1335\n                     /organism=\"Synthetic organism\"\n                     /mol_type=\"genomic DNA\"\n     CDS             complement(627..763)\n                     /gene=\"gene0\"\n                     /locus_tag=\"TEST_00012_0\"\n                     /note=\"protein kinase subunit conserved protein transport\n                     binding putative ribosomal hypothetical protein\n                     hypothetical protein binding putative hypothetical\n                     transport alpha ribosomal alpha domain binding kinase\n                     protein\"\n                     /product=\"binding hypothetical beta\"\n                     /codon_start=1\n                     /transl_table=1\n                     /translation=\"NLGRLRNVTLRC*LSLYANTCVLQLSLTWEV*TLVEINNGIKSAY\n                     \"\n     CDS             756..813\n                     /gene=\"gene1\"\n                     /locus_tag=\"TEST_00012_1\"\n                     /note=\"alpha protein subunit hypothetical kinase conserved\n                     regulator ribosomal kinase hypothetical regulator domain\n                     hypothetical conserved alpha protein binding putative\n                     protein hypothetical hypothetical\"\n                     /product=\"hypothetical regulator domain membrane\n                     hypothetical beta transport putative\"\n                     /codon_start=1\n                     /transl_table=1\n                     /translation=\"PKFGKQKTILWLRYSTGEP\"\n     CDS             complement(join(993..1036,562..621))\n                     /gene=\"gene2\"\n                     /locus_tag=\"TEST_00012_2\"\n                     /note=\"ribosomal ribosomal ribosomal hypothetical kinase\n                     regulator alpha binding hypothetical membrane binding\n                     membrane protein subunit protein membrane conserved\n                     transport putative transport kinase\"\n                     /product=\"regulator binding kinase binding membrane kinase\n                     hypothetical hypothetical putative subunit binding\"\n                     /codon_start=1\n                     /transl_table=1\n                     /translation=\"QCRPSLKSVWNDTARWL*LYDHLESLVAQ*RLSV\"\n     gene            join(613..663,692..743)\n                     /gene=\"gene3\"\n                     /locus_tag=\"TEST_00012_3\"\n                     /note=\"protein putative protein putative alpha beta\n                     membrane regulator beta subunit regulator beta subunit\n                     kinase putative domain alpha putative hypothetical\n                     regulator binding binding\"\nORIGIN\n        1 tgcgccccat cgcgtacctg acatttaaga acttttcgat agcccccttt gagacccaat\n       61 cgtccggcaa cagtgctcca acagtctctt ttatgtggta aatgaatcga catctataac\n      121 ctccacgttt gggcttctat gacacggcct cgttcgtcta ctagccgacg aatctactcc\n      181 cgtagcattg tatagaatgt tcttaccctc gggataaatg cagcaacaat gtaggaaccc\n      241 cgcgaataat gaggtgcatc cgttttcgtg tcaggattac gagaccgtga cgaggcattt\n      301 tagcgacgta agctcccgat ggagacgtac caatgtttat gccccgatac tcaccgacgt\n      361 gcacgtgtag cgagtggttg tgtatgttta atacagtcta gccggacgga acgcgaacaa\n      421 ttcgtttggt tatcccaagt ccattaccgg cgacaagcca ggttaggaac tggtccaatt\n      481 aaaccttcaa attgttgtcc aacataaaca ccgagcacta gaatgaaacg actgataaag\n      541 cgccgctagg aggctttaag cgtacaatta tagccaacgc gcagtgtcat tccatacact\n      601 cttcagggat gggcggcact gattacttat aagcactttt gatgccatta ttaatttcaa\n      661 caagggttca tacttcccaa gttaaagaga gttgtaagac gcaagtgttg gcatacaagc\n      721 ttagctagca acgtagagtg acattccgaa gtcgacctaa gttcggcaag cagaagacaa\n      781 tattatggtt gcgatactca accggtgagc cgtaagaggg accaaggcaa caatttcatc\n      841 tacgggcatt cccaactgcc gtgaatttga atgctccgtc ctaatttttc ccccaggttc\n      901 gtcagaatag tgcgcggcac acgagtaata tataatctca ccgaaagaca atgtaccctg\n      961 gtgtctaatt ttagcttcat caacgtgtct tcgttacaga caggcgctac tgggcgacaa\n     1021 gggactctag atggtcagga gtttataaac tatgttcatc ttccgcactc atgcacgtcc\n     1081 cgctccggcc tacgctcaaa aaatgattcg atctaacctt ccacccccca aactttttat\n     1141 attgtcatga tgaccgttta cggcactcta gctgatgggt gccttcgctt ggcccatctg\n     1201 gcgcacaaca atgatgcatt cctattattc gattagcagg gtgatcggac aggatctact\n     1261 ttagccgcct gtgatggcgg aggggcatac gtaatctatt tagcataaat ccataaagac\n     1321 tggaaccatc gctga\n//\n",
+  "records": [
+   {
+    "id": "TEST00010.2",
+    "name": "TEST00010",
+    "description": "Synthetic membrane hypothetical subunit transport putative kinase subunit conserved kinase transport putative binding hypothetical protein beta binding",
+    "sequence": "AAACTTGGCGCCCAAGTGACATTAAACACAGCGACAGAAAATCATTAGTCGTTGCAGGGCACCAGAAACCTCTTAAGCGTAGGACACTGTCTAAGGGATGATTGAGCCTTTTGGGAACAAAGACCGTGGTGAATTATTAGAAAAGTACCGGACCATAACGCCTCGTTGACCATCTTTGCTATTGCCCTATACGCGATTTCGGGACTATCCGCCCAGACTTGCCTGAAACGGACATGCTAAGGTCGCAGATAAACTTGTAGTCGAAGATCATCGTCTTCCTGAGCGGATATTTGTATCTAAGGAACATCCGTCTGTCGTACTTAGACCCCTTCCCCGGAGGCTTTGCAAGTCTCAACTAAGTGAGGGTAACTAACGGGCCGGATGCCGATTAGACACAACCGACTCATAGACGCGCTCTGTCCCGTATGCTTCACTTCCCTAGTCCCCACATAGCAAGTTGGCGAATACGCAGTTCTAGGTAGCGTGGCGGTCCTGGCTAACTCATGATCGGGACTTTCCGGCGCCAAATGTGGACGGCCAAATGCATAACACGAACCATTTTAGTTCGACCTATAGCCATTTAGCGTCAACTCCGCTATAGACCCCGACGAACTTTGTAGGTTCGAAACGGTTGTACCGCCGAGTGTAATATTTGCAACATCCGGATGGATTAACGTAGTCCGGAATTTCTATGGAGGAACAATATTACCGGTCAGGCG",
+    "features": [
+     {
+      "type": "source",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 1,
+        "end": 719,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "organism": [
+        "Synthetic organism"
+       ],
+       "mol_type": [
+        "genomic DNA"
+       ]
+      },
+      "extracted": "AAACTTGGCGCCCAAGTGACATTAAACACAGCGACAGAAAATCATTAGTCGTTGCAGGGCACCAGAAACCTCTTAAGCGTAGGACACTGTCTAAGGGATGATTGAGCCTTTTGGGAACAAAGACCGTGGTGAATTATTAGAAAAGTACCGGACCATAACGCCTCGTTGACCATCTTTGCTATTGCCCTATACGCGATTTCGGGACTATCCGCCCAGACTTGCCTGAAACGGACATGCTAAGGTCGCAGATAAACTTGTAGTCGAAGATCATCGTCTTCCTGAGCGGATATTTGTATCTAAGGAACATCCGTCTGTCGTACTTAGACCCCTTCCCCGGAGGCTTTGCAAGTCTCAACTAAGTGAGGGTAACTAACGGGCCGGATGCCGATTAGACACAACCGACTCATAGACGCGCTCTGTCCCGTATGCTTCACTTCCCTAGTCCCCACATAGCAAGTTGGCGAATACGCAGTTCTAGGTAGCGTGGCGGTCCTGGCTAACTCATGATCGGGACTTTCCGGCGCCAAATGTGGACGGCCAAATGCATAACACGAACCATTTTAGTTCGACCTATAGCCATTTAGCGTCAACTCCGCTATAGACCCCGACGAACTTTGTAGGTTCGAAACGGTTGTACCGCCGAGTGTAATATTTGCAACATCCGGATGGATTAACGTAGTCCGGAATTTCTATGGAGGAACAATATTACCGGTCAGGCG"
+     },
+     {
+      "type": "CDS",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 6,
+        "end": 45,
+        "strand": 1,
+        "partialStart": true,
+        "partialEnd": true
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene0"
+       ],
+       "locus_tag": [
+        "TEST_00010_0"
+       ],
+       "note": [
+        "hypothetical domain transport beta putative subunit beta kinase kinase putative binding beta subunit protein putative regulator beta binding alpha hypothetical putative subunit binding binding transport domain"
+       ],
+       "pseudo": [
+        ""
+       ],
+       "product": [
+        "subunit alpha hypothetical"
+       ],
+       "codon_start": [
+        "1"
+       ],
+       "transl_table": [
+        "1"
+       ],
+       "translation": [
+        "WRPSDIKHSDRKS"
+       ]
+      },
+      "extracted": "TGGCGCCCAAGTGACATTAAACACAGCGACAGAAAATCAT"
+     },
+     {
+      "type": "CDS",
+      "strand": -1,
+      "parts": [
+       {
+        "start": 105,
+        "end": 172,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene1"
+       ],
+       "locus_tag": [
+        "TEST_00010_1"
+       ],
+       "note": [
+        "alpha binding protein membrane conserved putative hypothetical subunit ribosomal binding putative domain beta ribosomal regulator conserved subunit regulator beta transport alpha binding beta beta hypothetical putative beta transport kinase"
+       ],
+       "product": [
+        "beta protein membrane hypothetical"
+       ],
+       "codon_start": [
+        "1"
+       ],
+       "transl_table": [
+        "1"
+       ],
+       "translation": [
+        "WSTRRYGPVLF**FTTVFVPKR"
+       ]
+      },
+      "extracted": "TGGTCAACGAGGCGTTATGGTCCGGTACTTTTCTAATAATTCACCACGGTCTTTGTTCCCAAAAGGCT"
+     },
+     {
+      "type": "CDS",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 423,
+        "end": 489,
+        "strand": 1,
+        "partialStart": true,
+        "partialEnd": true
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene2"
+       ],
+       "locus_tag": [
+        "TEST_00010_2"
+       ],
+       "note": [
+        "membrane putative binding membrane ribosomal kinase alpha kinase binding conserved subunit domain beta subunit membrane hypothetical conserved regulator membrane putative beta kinase kinase putative hypothetical kinase beta"
+       ],
+       "product": [
+        "conserved domain kinase ribosomal protein protein conserved beta alpha regulator beta binding beta putative"
+       ],
+       "codon_start": [
+        "1"
+       ],
+       "transl_table": [
+        "1"
+       ],
+       "translation": [
+        "RMLHFPSPHIASWRIRSSR*RG"
+       ]
+      },
+      "extracted": "CGTATGCTTCACTTCCCTAGTCCCCACATAGCAAGTTGGCGAATACGCAGTTCTAGGTAGCGTGGCG"
+     },
+     {
+      "type": "CDS",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 32,
+        "end": 129,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene3"
+       ],
+       "locus_tag": [
+        "TEST_00010_3"
+       ],
+       "note": [
+        "binding kinase putative conserved kinase domain transport kinase membrane membrane membrane transport alpha protein binding hypothetical transport subunit conserved membrane domain regulator kinase kinase kinase beta ribosomal"
+       ],
+       "product": [
+        "binding subunit conserved regulator subunit transport alpha domain"
+       ],
+       "codon_start": [
+        "1"
+       ],
+       "transl_table": [
+        "1"
+       ],
+       "translation": [
+        "RQKIISRCRAPETS*A*DTV*GMIEPFGNKDR"
+       ]
+      },
+      "extracted": "CGACAGAAAATCATTAGTCGTTGCAGGGCACCAGAAACCTCTTAAGCGTAGGACACTGTCTAAGGGATGATTGAGCCTTTTGGGAACAAAGACCGTGG"
+     }
+    ]
+   },
+   {
+    "id": "TEST00011.1",
+    "name": "TEST00011",
+    "description": "Synthetic putative putative membrane beta subunit regulator beta hypothetical transport transport regulator putative beta binding regulator membrane ribosomal ribosomal protein binding hypothetical conserved",
+    "sequence": "ATACGCGAACTGAGGAGTCCTAGACACCTCTTTAGATATATCCTATTTGCGCATTAGATCGATCGTGGCCTCACCCCTGTTGCAATCCAGTACGGGCTCCTGTCTAGTCGCAAAAGGCCCCAGTGTTAAGGGCATTTGACTAATGATTAGAGATGCGGCGGGGTACGTTAGACCGCTCTGGATCTCTGCCGGCATAGACGGTGATATTTGCTACTGGAACATCCTAGGTCCGGCTGGAGTCATCACAGTGAATTGCCTTCAATGACACAAGACATCTACGTGCAGGACGGGTAAGCTCATTAGGGCTGGCGAAGCACTTTGAATGTGGATCTCTCTATCACGAGCTCCTCGTGTACCGTCCGATACCAAAGAACAGCCGATATTACGTTCTGGAATCGACGAGACCATATGATGACGGTGGTATATCCACTGACCTCTCATCGCCTGCTATCACCAAACATGCTCTGTGAATCGCCTAGCAAGTGTCCTCATCGACTGGATGAATGTGAGACGTTCGGATGATGGCAGGTATGGCTAGCGTACCTCGAAGAACCACTTTCAGACGGAACCGTACTGCATCTTGGAGGCCGTATCCAAGTCCGCAGGAATTCAAGACAACTATCGGTAACCAACATTATACCGCCCTGCTGCGGACATGATTAGTACACCCCGTCCGTATTAGGCAGTAGGGGCCGTTGCTGCATAGGTTACTCGGTCCTAGGAACGAGGAGCAGTGTAGGCATTCGTAATCCTCCGCCGCCTTCGAGAATTTATAAGCAACAGGAAGCTTGAGGCAAACAGGTTTGCTCTGGTCGGGGAAAAATTGGACTTAATCGACAAAGAGTATACGTACTAAATGGCAGGTCCCTATCGCTAAGAAGTGACGTCTAAGATTATTTTCTGTAAGTTCGCCCCACCAACCCTCGTGAGCCCAGGCAACCGGGGGCGAGTTTCGCCTTACTTTACCCGTAGTCAGAAATCGGCAAGCCATTTTTTTCGCGCGTATGATCACCCCACGTAGCGGTCTTCGGACTTGTACGTACATCTCCGTGGCATTTATACACTAATCCGCAGGGGAGGCCGGCACCTATAGCGCTAGCTACCGCGTCCGAGGCGCTTAAGGTCCGTGTTGGAACGCCGGGACTGCGTCTGCTCTTATGTCGTCCGTCGAAAGACTTCGAAGTTTGCACGTTTCCTCCTTGCGCAACCCTTGAAGTATACCATGCTTA",
+    "features": [
+     {
+      "type": "source",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 1,
+        "end": 1229,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "organism": [
+        "Synthetic organism"
+       ],
+       "mol_type": [
+        "genomic DNA"
+       ]
+      },
+      "extracted": "ATACGCGAACTGAGGAGTCCTAGACACCTCTTTAGATATATCCTATTTGCGCATTAGATCGATCGTGGCCTCACCCCTGTTGCAATCCAGTACGGGCTCCTGTCTAGTCGCAAAAGGCCCCAGTGTTAAGGGCATTTGACTAATGATTAGAGATGCGGCGGGGTACGTTAGACCGCTCTGGATCTCTGCCGGCATAGACGGTGATATTTGCTACTGGAACATCCTAGGTCCGGCTGGAGTCATCACAGTGAATTGCCTTCAATGACACAAGACATCTACGTGCAGGACGGGTAAGCTCATTAGGGCTGGCGAAGCACTTTGAATGTGGATCTCTCTATCACGAGCTCCTCGTGTACCGTCCGATACCAAAGAACAGCCGATATTACGTTCTGGAATCGACGAGACCATATGATGACGGTGGTATATCCACTGACCTCTCATCGCCTGCTATCACCAAACATGCTCTGTGAATCGCCTAGCAAGTGTCCTCATCGACTGGATGAATGTGAGACGTTCGGATGATGGCAGGTATGGCTAGCGTACCTCGAAGAACCACTTTCAGACGGAACCGTACTGCATCTTGGAGGCCGTATCCAAGTCCGCAGGAATTCAAGACAACTATCGGTAACCAACATTATACCGCCCTGCTGCGGACATGATTAGTACACCCCGTCCGTATTAGGCAGTAGGGGCCGTTGCTGCATAGGTTACTCGGTCCTAGGAACGAGGAGCAGTGTAGGCATTCGTAATCCTCCGCCGCCTTCGAGAATTTATAAGCAACAGGAAGCTTGAGGCAAACAGGTTTGCTCTGGTCGGGGAAAAATTGGACTTAATCGACAAAGAGTATACGTACTAAATGGCAGGTCCCTATCGCTAAGAAGTGACGTCTAAGATTATTTTCTGTAAGTTCGCCCCACCAACCCTCGTGAGCCCAGGCAACCGGGGGCGAGTTTCGCCTTACTTTACCCGTAGTCAGAAATCGGCAAGCCATTTTTTTCGCGCGTATGATCACCCCACGTAGCGGTCTTCGGACTTGTACGTACATCTCCGTGGCATTTATACACTAATCCGCAGGGGAGGCCGGCACCTATAGCGCTAGCTACCGCGTCCGAGGCGCTTAAGGTCCGTGTTGGAACGCCGGGACTGCGTCTGCTCTTATGTCGTCCGTCGAAAGACTTCGAAGTTTGCACGTTTCCTCCTTGCGCAACCCTTGAAGTATACCATGCTTA"
+     },
+     {
+      "type": "CDS",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 292,
+        "end": 364,
+        "strand": 1,
+        "partialStart": true,
+        "partialEnd": true
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene0"
+       ],
+       "locus_tag": [
+        "TEST_00011_0"
+       ],
+       "note": [
+        "putative membrane binding regulator domain membrane beta ribosomal subunit conserved hypothetical beta regulator"
+       ],
+       "pseudo": [
+        ""
+       ],
+       "product": [
+        "hypothetical alpha beta protein protein alpha putative transport conserved"
+       ],
+       "codon_start": [
+        "1"
+       ],
+       "transl_table": [
+        "1"
+       ],
+       "translation": [
+        "*AH*GWRSTLNVDLSITSSSCTVR"
+       ]
+      },
+      "extracted": "TAAGCTCATTAGGGCTGGCGAAGCACTTTGAATGTGGATCTCTCTATCACGAGCTCCTCGTGTACCGTCCGAT"
+     },
+     {
+      "type": "misc_feature",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 614,
+        "end": 627,
+        "strand": 1,
+        "partialStart": true,
+        "partialEnd": true
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene1"
+       ],
+       "locus_tag": [
+        "TEST_00011_1"
+       ],
+       "note": [
+        "conserved membrane subunit subunit"
+       ]
+      },
+      "extracted": "GACAACTATCGGTA"
+     },
+     {
+      "type": "misc_feature",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 695,
+        "end": 707,
+        "strand": 1,
+        "partialStart": true,
+        "partialEnd": true
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene2"
+       ],
+       "locus_tag": [
+        "TEST_00011_2"
+       ],
+       "note": [
+        "kinase kinase domain beta alpha alpha transport membrane regulator regulator alpha alpha regulator"
+       ]
+      },
+      "extracted": "GTTGCTGCATAGG"
+     }
+    ]
+   },
+   {
+    "id": "TEST00012.3",
+    "name": "TEST00012",
+    "description": "Synthetic beta subunit protein",
+    "sequence": "TGCGCCCCATCGCGTACCTGACATTTAAGAACTTTTCGATAGCCCCCTTTGAGACCCAATCGTCCGGCAACAGTGCTCCAACAGTCTCTTTTATGTGGTAAATGAATCGACATCTATAACCTCCACGTTTGGGCTTCTATGACACGGCCTCGTTCGTCTACTAGCCGACGAATCTACTCCCGTAGCATTGTATAGAATGTTCTTACCCTCGGGATAAATGCAGCAACAATGTAGGAACCCCGCGAATAATGAGGTGCATCCGTTTTCGTGTCAGGATTACGAGACCGTGACGAGGCATTTTAGCGACGTAAGCTCCCGATGGAGACGTACCAATGTTTATGCCCCGATACTCACCGACGTGCACGTGTAGCGAGTGGTTGTGTATGTTTAATACAGTCTAGCCGGACGGAACGCGAACAATTCGTTTGGTTATCCCAAGTCCATTACCGGCGACAAGCCAGGTTAGGAACTGGTCCAATTAAACCTTCAAATTGTTGTCCAACATAAACACCGAGCACTAGAATGAAACGACTGATAAAGCGCCGCTAGGAGGCTTTAAGCGTACAATTATAGCCAACGCGCAGTGTCATTCCATACACTCTTCAGGGATGGGCGGCACTGATTACTTATAAGCACTTTTGATGCCATTATTAATTTCAACAAGGGTTCATACTTCCCAAGTTAAAGAGAGTTGTAAGACGCAAGTGTTGGCATACAAGCTTAGCTAGCAACGTAGAGTGACATTCCGAAGTCGACCTAAGTTCGGCAAGCAGAAGACAATATTATGGTTGCGATACTCAACCGGTGAGCCGTAAGAGGGACCAAGGCAACAATTTCATCTACGGGCATTCCCAACTGCCGTGAATTTGAATGCTCCGTCCTAATTTTTCCCCCAGGTTCGTCAGAATAGTGCGCGGCACACGAGTAATATATAATCTCACCGAAAGACAATGTACCCTGGTGTCTAATTTTAGCTTCATCAACGTGTCTTCGTTACAGACAGGCGCTACTGGGCGACAAGGGACTCTAGATGGTCAGGAGTTTATAAACTATGTTCATCTTCCGCACTCATGCACGTCCCGCTCCGGCCTACGCTCAAAAAATGATTCGATCTAACCTTCCACCCCCCAAACTTTTTATATTGTCATGATGACCGTTTACGGCACTCTAGCTGATGGGTGCCTTCGCTTGGCCCATCTGGCGCACAACAATGATGCATTCCTATTATTCGATTAGCAGGGTGATCGGACAGGATCTACTTTAGCCGCCTGTGATGGCGGAGGGGCATACGTAATCTATTTAGCATAAATCCATAAAGACTGGAACCATCGCTGA",
+    "features": [
+     {
+      "type": "source",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 1,
+        "end": 1335,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "organism": [
+        "Synthetic organism"
+       ],
+       "mol_type": [
+        "genomic DNA"
+       ]
+      },
+      "extracted": "TGCGCCCCATCGCGTACCTGACATTTAAGAACTTTTCGATAGCCCCCTTTGAGACCCAATCGTCCGGCAACAGTGCTCCAACAGTCTCTTTTATGTGGTAAATGAATCGACATCTATAACCTCCACGTTTGGGCTTCTATGACACGGCCTCGTTCGTCTACTAGCCGACGAATCTACTCCCGTAGCATTGTATAGAATGTTCTTACCCTCGGGATAAATGCAGCAACAATGTAGGAACCCCGCGAATAATGAGGTGCATCCGTTTTCGTGTCAGGATTACGAGACCGTGACGAGGCATTTTAGCGACGTAAGCTCCCGATGGAGACGTACCAATGTTTATGCCCCGATACTCACCGACGTGCACGTGTAGCGAGTGGTTGTGTATGTTTAATACAGTCTAGCCGGACGGAACGCGAACAATTCGTTTGGTTATCCCAAGTCCATTACCGGCGACAAGCCAGGTTAGGAACTGGTCCAATTAAACCTTCAAATTGTTGTCCAACATAAACACCGAGCACTAGAATGAAACGACTGATAAAGCGCCGCTAGGAGGCTTTAAGCGTACAATTATAGCCAACGCGCAGTGTCATTCCATACACTCTTCAGGGATGGGCGGCACTGATTACTTATAAGCACTTTTGATGCCATTATTAATTTCAACAAGGGTTCATACTTCCCAAGTTAAAGAGAGTTGTAAGACGCAAGTGTTGGCATACAAGCTTAGCTAGCAACGTAGAGTGACATTCCGAAGTCGACCTAAGTTCGGCAAGCAGAAGACAATATTATGGTTGCGATACTCAACCGGTGAGCCGTAAGAGGGACCAAGGCAACAATTTCATCTACGGGCATTCCCAACTGCCGTGAATTTGAATGCTCCGTCCTAATTTTTCCCCCAGGTTCGTCAGAATAGTGCGCGGCACACGAGTAATATATAATCTCACCGAAAGACAATGTACCCTGGTGTCTAATTTTAGCTTCATCAACGTGTCTTCGTTACAGACAGGCGCTACTGGGCGACAAGGGACTCTAGATGGTCAGGAGTTTATAAACTATGTTCATCTTCCGCACTCATGCACGTCCCGCTCCGGCCTACGCTCAAAAAATGATTCGATCTAACCTTCCACCCCCCAAACTTTTTATATTGTCATGATGACCGTTTACGGCACTCTAGCTGATGGGTGCCTTCGCTTGGCCCATCTGGCGCACAACAATGATGCATTCCTATTATTCGATTAGCAGGGTGATCGGACAGGATCTACTTTAGCCGCCTGTGATGGCGGAGGGGCATACGTAATCTATTTAGCATAAATCCATAAAGACTGGAACCATCGCTGA"
+     },
+     {
+      "type": "CDS",
+      "strand": -1,
+      "parts": [
+       {
+        "start": 627,
+        "end": 763,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene0"
+       ],
+       "locus_tag": [
+        "TEST_00012_0"
+       ],
+       "note": [
+        "protein kinase subunit conserved protein transport binding putative ribosomal hypothetical protein hypothetical protein binding putative hypothetical transport alpha ribosomal alpha domain binding kinase protein"
+       ],
+       "product": [
+        "binding hypothetical beta"
+       ],
+       "codon_start": [
+        "1"
+       ],
+       "transl_table": [
+        "1"
+       ],
+       "translation": [
+        "NLGRLRNVTLRC*LSLYANTCVLQLSLTWEV*TLVEINNGIKSAY"
+       ]
+      },
+      "extracted": "AACTTAGGTCGACTTCGGAATGTCACTCTACGTTGCTAGCTAAGCTTGTATGCCAACACTTGCGTCTTACAACTCTCTTTAACTTGGGAAGTATGAACCCTTGTTGAAATTAATAATGGCATCAAAAGTGCTTATAA"
+     },
+     {
+      "type": "CDS",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 756,
+        "end": 813,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene1"
+       ],
+       "locus_tag": [
+        "TEST_00012_1"
+       ],
+       "note": [
+        "alpha protein subunit hypothetical kinase conserved regulator ribosomal kinase hypothetical regulator domain hypothetical conserved alpha protein binding putative protein hypothetical hypothetical"
+       ],
+       "product": [
+        "hypothetical regulator domain membrane hypothetical beta transport putative"
+       ],
+       "codon_start": [
+        "1"
+       ],
+       "transl_table": [
+        "1"
+       ],
+       "translation": [
+        "PKFGKQKTILWLRYSTGEP"
+       ]
+      },
+      "extracted": "CCTAAGTTCGGCAAGCAGAAGACAATATTATGGTTGCGATACTCAACCGGTGAGCCGT"
+     },
+     {
+      "type": "CDS",
+      "strand": -1,
+      "parts": [
+       {
+        "start": 562,
+        "end": 621,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       },
+       {
+        "start": 993,
+        "end": 1036,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene2"
+       ],
+       "locus_tag": [
+        "TEST_00012_2"
+       ],
+       "note": [
+        "ribosomal ribosomal ribosomal hypothetical kinase regulator alpha binding hypothetical membrane binding membrane protein subunit protein membrane conserved transport putative transport kinase"
+       ],
+       "product": [
+        "regulator binding kinase binding membrane kinase hypothetical hypothetical putative subunit binding"
+       ],
+       "codon_start": [
+        "1"
+       ],
+       "transl_table": [
+        "1"
+       ],
+       "translation": [
+        "QCRPSLKSVWNDTARWL*LYDHLESLVAQ*RLSV"
+       ]
+      },
+      "extracted": "CAGTGCCGCCCATCCCTGAAGAGTGTATGGAATGACACTGCGCGTTGGCTATAATTGTACGACCATCTAGAGTCCCTTGTCGCCCAGTAGCGCCTGTCTGTAAC"
+     },
+     {
+      "type": "gene",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 613,
+        "end": 663,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       },
+       {
+        "start": 692,
+        "end": 743,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene3"
+       ],
+       "locus_tag": [
+        "TEST_00012_3"
+       ],
+       "note": [
+        "protein putative protein putative alpha beta membrane regulator beta subunit regulator beta subunit kinase putative domain alpha putative hypothetical regulator binding binding"
+       ]
+      },
+      "extracted": "GCGGCACTGATTACTTATAAGCACTTTTGATGCCATTATTAATTTCAACAATTGTAAGACGCAAGTGTTGGCATACAAGCTTAGCTAGCAACGTAGAGTGACA"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "text": "LOCUS       TEST00020                364 bp    DNA     circular UNK 01-JAN-2024\nDEFINITION  Synthetic transport binding hypothetical membrane.\nACCESSION   TEST00020\nVERSION     TEST00020.1\nKEYWORDS    .\nSOURCE      .\n  ORGANISM  Synthetic organism\n            .\nFEATURES             Location/Qualifiers\n     source          1..364\n                     /organism=\"Synthetic organism\"\n                     /mol_type=\"genomic DNA\"\n     CDS             join(129..178,214..230)\n                     /gene=\"gene0\"\n                     /locus_tag=\"TEST_00020_0\"\n                     /note=\"conserved regulator conserved protein membrane beta\n                     domain transport conserved binding domain protein beta\n                     transport membrane regulator transport subunit beta protein\n                     beta transport transport ribosomal alpha\"\n                     /product=\"binding putative beta conserved domain conserved\n                     protein ribosomal membrane\"\n                     /codon_start=1\n                     /transl_table=1\n                     /translation=\"MPNISRVVYSTKHRLGKVGTDQ\"\nORIGIN\n        1 cgcgtatagg ggccgcctta ctgggcgctc gagtcagtag ataaagtaat ataacctatt\n       61 cggagttact ctgacgtgtg aggaacgcga cactaggtat tcgtctttga acgagcagga\n      121 ccccaacaat gccaaacatt tctcgtgtgg tctatagtac gaagcaccga ctggggaatc\n      181 ttaaaacgat cgccccacgt ctaactccat cagggtgggg acagatcaat gacacaggcg\n      241 cctctcacgt aaaaggcacc aggcaggaga cacatggcgt ggttacgggt tggagctgat\n      301 gtaacagaaa aggtcctatg cattaagtcc cggcggtata caagatccta gaaagtcgca\n      361 gagt\n//\nLOCUS       TEST00021               1021 bp    DNA     linear   UNK 01-JAN-2024\nDEFINITION  Synthetic subunit conserved domain putative domain protein subunit\n            beta hypothetical membrane subunit regulator binding putative\n            transport putative beta protein.\nACCESSION   TEST00021\nVERSION     TEST00021.1\nKEYWORDS    .\nSOURCE      .\n  ORGANISM  Synthetic organism\n            .\nFEATURES             Location/Qualifiers\n     source          1..1021\n                     /organism=\"Synthetic organism\"\n                     /mol_type=\"genomic DNA\"\n     misc_feature    <233..>281\n                     /gene=\"gene0\"\n                     /locus_tag=\"TEST_00021_0\"\n                     /note=\"binding beta beta binding protein ribosomal\n                     hypothetical conserved transport ribosomal alpha\"\n     gene            complement(245..271)\n                     /gene=\"gene1\"\n                     /locus_tag=\"TEST_00021_1\"\n                     /note=\"domain membrane binding transport regulator beta\n                     domain transport beta binding membrane beta beta putative\n                     domain alpha hypothetical transport hypothetical regulator\n                     domain membrane hypothetical putative binding membrane\n                     conserved beta\"\n     CDS             complement(join(746..787,220..230))\n                     /gene=\"gene2\"\n                     /locus_tag=\"TEST_00021_2\"\n                     /note=\"domain hypothetical regulator transport subunit\n                     conserved ribosomal membrane beta domain binding domain\n                     transport transport beta regulator subunit kinase regulator\n                     kinase conserved hypothetical\"\n                     /pseudo=\"\"\n                     /product=\"membrane conserved\"\n                     /codon_start=1\n                     /transl_table=1\n                     /translation=\"CPSI*KAGSVVV*RLTK\"\n     gene            <140..>167\n                     /gene=\"gene3\"\n                     /locus_tag=\"TEST_00021_3\"\n                     /note=\"putative kinase domain ribosomal membrane alpha\n                     transport domain kinase domain domain kinase regulator\n                     subunit putative beta putative\"\n     gene            join(335..371,891..939)\n                     /gene=\"gene4\"\n                     /locus_tag=\"TEST_00021_4\"\n                     /note=\"binding membrane subunit binding membrane kinase\n                     protein protein alpha\"\nORIGIN\n        1 gtaccgcggc ccgtctatga tccaatgaac ccgcttcatg cctgacaaag ttcactcgga\n       61 agaatgtacg cagagctctc cagacgggga tcgcaacgga ttcgagaatc ccacttacgc\n      121 cttcgcgccg tgcaacgtat gcttggcgtc atagactgag caaaacactg ggcgcctcgg\n      181 cagctcacaa gtcctaatag tcactttacg ctgcgtggga ttgacgggca cgttacaaat\n      241 aacgcggtag agtacccgtt caggccgcaa gctgtacact acaagtccgt gccggccgat\n      301 actacagtat ggtgtacgtt ggaaaacatt agcagggggc acatcgcgag tctggtcagt\n      361 caaacgtcga aggcattact cagatctcta tacctttttc cctaggtctg aacagcagca\n      421 catttgtcgc ccagttaata ttatgcgaga acaataagtg catccgaatg agttgttcgc\n      481 gactcattta gggatattcg ggtgggcgat tgggacgatg tgtcggattc ccgcgtcata\n      541 atgtcgaaag acgggccccc gctcttcgtt ctattgatta aatcacaagc atacgtataa\n      601 agcagcgcaa tgtggtacaa tgtacattca caattagatc cttctggtat atgtcctgag\n      661 tacttgagtt ccgagagtag cacgatccta ggtataatct atctaaggtg gatgttcagt\n      721 taccacttat tatcagcggg ttaacaactt agtcaatctt cagacgacga ctgatccagc\n      781 tttttagaaa ggtctctcac gccttctagc cggctgtctc tgacagagca cggactaatt\n      841 gccacgtccg cgcccaccta gtattcatgg gatgatctgc caacgcgacg actagcagca\n      901 gtaaactgtg agggctatcg ctacggttcc aggggaaaca ggacgcgacc cgtcaggcac\n      961 gtacgcgcgt gggcgctgtg ctgtcctaca tcttattgtt cggaatagct gtataaacgg\n     1021 a\n//\n",
+  "records": [
+   {
+    "id": "TEST00020.1",
+    "name": "TEST00020",
+    "description": "Synthetic transport binding hypothetical membrane",
+    "sequence": "CGCGTATAGGGGCCGCCTTACTGGGCGCTCGAGTCAGTAGATAAAGTAATATAACCTATTCGGAGTTACTCTGACGTGTGAGGAACGCGACACTAGGTATTCGTCTTTGAACGAGCAGGACCCCAACAATGCCAAACATTTCTCGTGTGGTCTATAGTACGAAGCACCGACTGGGGAATCTTAAAACGATCGCCCCACGTCTAACTCCATCAGGGTGGGGACAGATCAATGACACAGGCGCCTCTCACGTAAAAGGCACCAGGCAGGAGACACATGGCGTGGTTACGGGTTGGAGCTGATGTAACAGAAAAGGTCCTATGCATTAAGTCCCGGCGGTATACAAGATCCTAGAAAGTCGCAGAGT",
+    "features": [
+     {
+      "type": "source",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 1,
+        "end": 364,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "organism": [
+        "Synthetic organism"
+       ],
+       "mol_type": [
+        "genomic DNA"
+       ]
+      },
+      "extracted": "CGCGTATAGGGGCCGCCTTACTGGGCGCTCGAGTCAGTAGATAAAGTAATATAACCTATTCGGAGTTACTCTGACGTGTGAGGAACGCGACACTAGGTATTCGTCTTTGAACGAGCAGGACCCCAACAATGCCAAACATTTCTCGTGTGGTCTATAGTACGAAGCACCGACTGGGGAATCTTAAAACGATCGCCCCACGTCTAACTCCATCAGGGTGGGGACAGATCAATGACACAGGCGCCTCTCACGTAAAAGGCACCAGGCAGGAGACACATGGCGTGGTTACGGGTTGGAGCTGATGTAACAGAAAAGGTCCTATGCATTAAGTCCCGGCGGTATACAAGATCCTAGAAAGTCGCAGAGT"
+     },
+     {
+      "type": "CDS",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 129,
+        "end": 178,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       },
+       {
+        "start": 214,
+        "end": 230,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene0"
+       ],
+       "locus_tag": [
+        "TEST_00020_0"
+       ],
+       "note": [
+        "conserved regulator conserved protein membrane beta domain transport conserved binding domain protein beta transport membrane regulator transport subunit beta protein beta transport transport ribosomal alpha"
+       ],
+       "product": [
+        "binding putative beta conserved domain conserved protein ribosomal membrane"
+       ],
+       "codon_start": [
+        "1"
+       ],
+       "transl_table": [
+        "1"
+       ],
+       "translation": [
+        "MPNISRVVYSTKHRLGKVGTDQ"
+       ]
+      },
+      "extracted": "ATGCCAAACATTTCTCGTGTGGTCTATAGTACGAAGCACCGACTGGGGAAGGTGGGGACAGATCAAT"
+     }
+    ]
+   },
+   {
+    "id": "TEST00021.1",
+    "name": "TEST00021",
+    "description": "Synthetic subunit conserved domain putative domain protein subunit beta hypothetical membrane subunit regulator binding putative transport putative beta protein",
+    "sequence": "GTACCGCGGCCCGTCTATGATCCAATGAACCCGCTTCATGCCTGACAAAGTTCACTCGGAAGAATGTACGCAGAGCTCTCCAGACGGGGATCGCAACGGATTCGAGAATCCCACTTACGCCTTCGCGCCGTGCAACGTATGCTTGGCGTCATAGACTGAGCAAAACACTGGGCGCCTCGGCAGCTCACAAGTCCTAATAGTCACTTTACGCTGCGTGGGATTGACGGGCACGTTACAAATAACGCGGTAGAGTACCCGTTCAGGCCGCAAGCTGTACACTACAAGTCCGTGCCGGCCGATACTACAGTATGGTGTACGTTGGAAAACATTAGCAGGGGGCACATCGCGAGTCTGGTCAGTCAAACGTCGAAGGCATTACTCAGATCTCTATACCTTTTTCCCTAGGTCTGAACAGCAGCACATTTGTCGCCCAGTTAATATTATGCGAGAACAATAAGTGCATCCGAATGAGTTGTTCGCGACTCATTTAGGGATATTCGGGTGGGCGATTGGGACGATGTGTCGGATTCCCGCGTCATAATGTCGAAAGACGGGCCCCCGCTCTTCGTTCTATTGATTAAATCACAAGCATACGTATAAAGCAGCGCAATGTGGTACAATGTACATTCACAATTAGATCCTTCTGGTATATGTCCTGAGTACTTGAGTTCCGAGAGTAGCACGATCCTAGGTATAATCTATCTAAGGTGGATGTTCAGTTACCACTTATTATCAGCGGGTTAACAACTTAGTCAATCTTCAGACGACGACTGATCCAGCTTTTTAGAAAGGTCTCTCACGCCTTCTAGCCGGCTGTCTCTGACAGAGCACGGACTAATTGCCACGTCCGCGCCCACCTAGTATTCATGGGATGATCTGCCAACGCGACGACTAGCAGCAGTAAACTGTGAGGGCTATCGCTACGGTTCCAGGGGAAACAGGACGCGACCCGTCAGGCACGTACGCGCGTGGGCGCTGTGCTGTCCTACATCTTATTGTTCGGAATAGCTGTATAAACGGA",
+    "features": [
+     {
+      "type": "source",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 1,
+        "end": 1021,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "organism": [
+        "Synthetic organism"
+       ],
+       "mol_type": [
+        "genomic DNA"
+       ]
+      },
+      "extracted": "GTACCGCGGCCCGTCTATGATCCAATGAACCCGCTTCATGCCTGACAAAGTTCACTCGGAAGAATGTACGCAGAGCTCTCCAGACGGGGATCGCAACGGATTCGAGAATCCCACTTACGCCTTCGCGCCGTGCAACGTATGCTTGGCGTCATAGACTGAGCAAAACACTGGGCGCCTCGGCAGCTCACAAGTCCTAATAGTCACTTTACGCTGCGTGGGATTGACGGGCACGTTACAAATAACGCGGTAGAGTACCCGTTCAGGCCGCAAGCTGTACACTACAAGTCCGTGCCGGCCGATACTACAGTATGGTGTACGTTGGAAAACATTAGCAGGGGGCACATCGCGAGTCTGGTCAGTCAAACGTCGAAGGCATTACTCAGATCTCTATACCTTTTTCCCTAGGTCTGAACAGCAGCACATTTGTCGCCCAGTTAATATTATGCGAGAACAATAAGTGCATCCGAATGAGTTGTTCGCGACTCATTTAGGGATATTCGGGTGGGCGATTGGGACGATGTGTCGGATTCCCGCGTCATAATGTCGAAAGACGGGCCCCCGCTCTTCGTTCTATTGATTAAATCACAAGCATACGTATAAAGCAGCGCAATGTGGTACAATGTACATTCACAATTAGATCCTTCTGGTATATGTCCTGAGTACTTGAGTTCCGAGAGTAGCACGATCCTAGGTATAATCTATCTAAGGTGGATGTTCAGTTACCACTTATTATCAGCGGGTTAACAACTTAGTCAATCTTCAGACGACGACTGATCCAGCTTTTTAGAAAGGTCTCTCACGCCTTCTAGCCGGCTGTCTCTGACAGAGCACGGACTAATTGCCACGTCCGCGCCCACCTAGTATTCATGGGATGATCTGCCAACGCGACGACTAGCAGCAGTAAACTGTGAGGGCTATCGCTACGGTTCCAGGGGAAACAGGACGCGACCCGTCAGGCACGTACGCGCGTGGGCGCTGTGCTGTCCTACATCTTATTGTTCGGAATAGCTGTATAAACGGA"
+     },
+     {
+      "type": "misc_feature",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 233,
+        "end": 281,
+        "strand": 1,
+        "partialStart": true,
+        "partialEnd": true
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene0"
+       ],
+       "locus_tag": [
+        "TEST_00021_0"
+       ],
+       "note": [
+        "binding beta beta binding protein ribosomal hypothetical conserved transport ribosomal alpha"
+       ]
+      },
+      "extracted": "TTACAAATAACGCGGTAGAGTACCCGTTCAGGCCGCAAGCTGTACACTA"
+     },
+     {
+      "type": "gene",
+      "strand": -1,
+      "parts": [
+       {
+        "start": 245,
+        "end": 271,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene1"
+       ],
+       "locus_tag": [
+        "TEST_00021_1"
+       ],
+       "note": [
+        "domain membrane binding transport regulator beta domain transport beta binding membrane beta beta putative domain alpha hypothetical transport hypothetical regulator domain membrane hypothetical putative binding membrane conserved beta"
+       ]
+      },
+      "extracted": "CTTGCGGCCTGAACGGGTACTCTACCG"
+     },
+     {
+      "type": "CDS",
+      "strand": -1,
+      "parts": [
+       {
+        "start": 220,
+        "end": 230,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       },
+       {
+        "start": 746,
+        "end": 787,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene2"
+       ],
+       "locus_tag": [
+        "TEST_00021_2"
+       ],
+       "note": [
+        "domain hypothetical regulator transport subunit conserved ribosomal membrane beta domain binding domain transport transport beta regulator subunit kinase regulator kinase conserved hypothetical"
+       ],
+       "pseudo": [
+        ""
+       ],
+       "product": [
+        "membrane conserved"
+       ],
+       "codon_start": [
+        "1"
+       ],
+       "transl_table": [
+        "1"
+       ],
+       "translation": [
+        "CPSI*KAGSVVV*RLTK"
+       ]
+      },
+      "extracted": "TGCCCGTCAATCTAAAAAGCTGGATCAGTCGTCGTCTGAAGATTGACTAAGTT"
+     },
+     {
+      "type": "gene",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 140,
+        "end": 167,
+        "strand": 1,
+        "partialStart": true,
+        "partialEnd": true
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene3"
+       ],
+       "locus_tag": [
+        "TEST_00021_3"
+       ],
+       "note": [
+        "putative kinase domain ribosomal membrane alpha transport domain kinase domain domain kinase regulator subunit putative beta putative"
+       ]
+      },
+      "extracted": "TGCTTGGCGTCATAGACTGAGCAAAACA"
+     },
+     {
+      "type": "gene",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 335,
+        "end": 371,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       },
+       {
+        "start": 891,
+        "end": 939,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene4"
+       ],
+       "locus_tag": [
+        "TEST_00021_4"
+       ],
+       "note": [
+        "binding membrane subunit binding membrane kinase protein protein alpha"
+       ]
+      },
+      "extracted": "GGGGGCACATCGCGAGTCTGGTCAGTCAAACGTCGAAACTAGCAGCAGTAAACTGTGAGGGCTATCGCTACGGTTCCAGGGGAAAC"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "text": "LOCUS       TEST00030                804 bp    DNA     circular UNK 01-JAN-2024\nDEFINITION  Synthetic putative putative regulator kinase subunit beta putative\n            conserved transport beta regulator conserved subunit subunit.\nACCESSION   TEST00030\nVERSION     TEST00030.1\nKEYWORDS    .\nSOURCE      .\n  ORGANISM  Synthetic organism\n            .\nFEATURES             Location/Qualifiers\n     source          1..804\n                     /organism=\"Synthetic organism\"\n                     /mol_type=\"genomic DNA\"\n     misc_feature    complement(130..218)\n                     /gene=\"gene0\"\n                     /locus_tag=\"TEST_00030_0\"\n                     /note=\"kinase conserved subunit membrane conserved\n                     conserved putative domain binding kinase domain kinase beta\n                     transport regulator membrane ribosomal ribosomal\"\n     gene            complement(520..614)\n                     /gene=\"gene1\"\n                     /locus_tag=\"TEST_00030_1\"\n                     /note=\"regulator protein subunit kinase protein transport\n                     domain binding binding alpha domain membrane domain\"\nORIGIN\n        1 cgataacctg ggaagctcat tatgctggga acatgggtgt tttcggtcag attaactacc\n       61 gatgcggcga ggtttcgaga gacaaggccc agtcgttggt tgagcggact tccttaacgt\n      121 ggccggttcg atcgtgacat acgcctatag cctacacgat acgagtatag agaagcccag\n      181 acgaatcatg cctctcgacc agatgaaacc gaaatgccag attaaaactg gttttctccg\n      241 gtgtgaaact gcatctcgca tggtgggaga cgtaccagac tctgttcagc tgcgaggcgc\n      301 ggtatattag caataatata ccatacaggt aagttaatgc atagctgctc cttaatgtgg\n      361 ggttccgcat gtactccgca cggctggact tcgtgccggg gtattgaaag atctgccata\n      421 atgtacactt gagttttgat cggagtagat tgggggccgt actctgtcac ggtttgtgtt\n      481 ttagagactc cgagtagagt taacctgaca tgttcacata ggaaatcgtt gtcccgcacg\n      541 ctatgctctc gtctcagtta gacagaatga agctcgcgaa acatggtaca tcgaacgaca\n      601 aagtacaagg ttggtaaaag agtggccata cagcttatgt tcagtaagtg ttgatagcct\n      661 aacctctttc ctggcgttag agccccgaga gtctaggacc ggcgtacgcc atttatcgtt\n      721 catcagttcc ttccgtctcc ctagatgtac gagtgcaagg cgtgttaacg ctgtaccagc\n      781 actattgact ggcggcacaa ccca\n//\n",
+  "records": [
+   {
+    "id": "TEST00030.1",
+    "name": "TEST00030",
+    "description": "Synthetic putative putative regulator kinase subunit beta putative conserved transport beta regulator conserved subunit subunit",
+    "sequence": "CGATAACCTGGGAAGCTCATTATGCTGGGAACATGGGTGTTTTCGGTCAGATTAACTACCGATGCGGCGAGGTTTCGAGAGACAAGGCCCAGTCGTTGGTTGAGCGGACTTCCTTAACGTGGCCGGTTCGATCGTGACATACGCCTATAGCCTACACGATACGAGTATAGAGAAGCCCAGACGAATCATGCCTCTCGACCAGATGAAACCGAAATGCCAGATTAAAACTGGTTTTCTCCGGTGTGAAACTGCATCTCGCATGGTGGGAGACGTACCAGACTCTGTTCAGCTGCGAGGCGCGGTATATTAGCAATAATATACCATACAGGTAAGTTAATGCATAGCTGCTCCTTAATGTGGGGTTCCGCATGTACTCCGCACGGCTGGACTTCGTGCCGGGGTATTGAAAGATCTGCCATAATGTACACTTGAGTTTTGATCGGAGTAGATTGGGGGCCGTACTCTGTCACGGTTTGTGTTTTAGAGACTCCGAGTAGAGTTAACCTGACATGTTCACATAGGAAATCGTTGTCCCGCACGCTATGCTCTCGTCTCAGTTAGACAGAATGAAGCTCGCGAAACATGGTACATCGAACGACAAAGTACAAGGTTGGTAAAAGAGTGGCCATACAGCTTATGTTCAGTAAGTGTTGATAGCCTAACCTCTTTCCTGGCGTTAGAGCCCCGAGAGTCTAGGACCGGCGTACGCCATTTATCGTTCATCAGTTCCTTCCGTCTCCCTAGATGTACGAGTGCAAGGCGTGTTAACGCTGTACCAGCACTATTGACTGGCGGCACAACCCA",
+    "features": [
+     {
+      "type": "source",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 1,
+        "end": 804,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "organism": [
+        "Synthetic organism"
+       ],
+       "mol_type": [
+        "genomic DNA"
+       ]
+      },
+      "extracted": "CGATAACCTGGGAAGCTCATTATGCTGGGAACATGGGTGTTTTCGGTCAGATTAACTACCGATGCGGCGAGGTTTCGAGAGACAAGGCCCAGTCGTTGGTTGAGCGGACTTCCTTAACGTGGCCGGTTCGATCGTGACATACGCCTATAGCCTACACGATACGAGTATAGAGAAGCCCAGACGAATCATGCCTCTCGACCAGATGAAACCGAAATGCCAGATTAAAACTGGTTTTCTCCGGTGTGAAACTGCATCTCGCATGGTGGGAGACGTACCAGACTCTGTTCAGCTGCGAGGCGCGGTATATTAGCAATAATATACCATACAGGTAAGTTAATGCATAGCTGCTCCTTAATGTGGGGTTCCGCATGTACTCCGCACGGCTGGACTTCGTGCCGGGGTATTGAAAGATCTGCCATAATGTACACTTGAGTTTTGATCGGAGTAGATTGGGGGCCGTACTCTGTCACGGTTTGTGTTTTAGAGACTCCGAGTAGAGTTAACCTGACATGTTCACATAGGAAATCGTTGTCCCGCACGCTATGCTCTCGTCTCAGTTAGACAGAATGAAGCTCGCGAAACATGGTACATCGAACGACAAAGTACAAGGTTGGTAAAAGAGTGGCCATACAGCTTATGTTCAGTAAGTGTTGATAGCCTAACCTCTTTCCTGGCGTTAGAGCCCCGAGAGTCTAGGACCGGCGTACGCCATTTATCGTTCATCAGTTCCTTCCGTCTCCCTAGATGTACGAGTGCAAGGCGTGTTAACGCTGTACCAGCACTATTGACTGGCGGCACAACCCA"
+     },
+     {
+      "type": "misc_feature",
+      "strand": -1,
+      "parts": [
+       {
+        "start": 130,
+        "end": 218,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene0"
+       ],
+       "locus_tag": [
+        "TEST_00030_0"
+       ],
+       "note": [
+        "kinase conserved subunit membrane conserved conserved putative domain binding kinase domain kinase beta transport regulator membrane ribosomal ribosomal"
+       ]
+      },
+      "extracted": "GGCATTTCGGTTTCATCTGGTCGAGAGGCATGATTCGTCTGGGCTTCTCTATACTCGTATCGTGTAGGCTATAGGCGTATGTCACGATC"
+     },
+     {
+      "type": "gene",
+      "strand": -1,
+      "parts": [
+       {
+        "start": 520,
+        "end": 614,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene1"
+       ],
+       "locus_tag": [
+        "TEST_00030_1"
+       ],
+       "note": [
+        "regulator protein subunit kinase protein transport domain binding binding alpha domain membrane domain"
+       ]
+      },
+      "extracted": "CCAACCTTGTACTTTGTCGTTCGATGTACCATGTTTCGCGAGCTTCATTCTGTCTAACTGAGACGAGAGCATAGCGTGCGGGACAACGATTTCCT"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "text": "LOCUS       TEST00040                488 bp    DNA     circular UNK 01-JAN-2024\nDEFINITION  Synthetic binding protein domain membrane regulator protein membrane\n            putative regulator transport binding domain hypothetical ribosomal\n            domain kinase domain.\nACCESSION   TEST00040\nVERSION     TEST00040.3\nKEYWORDS    .\nSOURCE      .\n  ORGANISM  Synthetic organism\n            .\nFEATURES             Location/Qualifiers\n     source          1..488\n                     /organism=\"Synthetic organism\"\n                     /mol_type=\"genomic DNA\"\n     gene            join(42..64,375..414)\n                     /gene=\"gene0\"\n                     /locus_tag=\"TEST_00040_0\"\n                     /note=\"regulator ribosomal protein protein transport alpha\n                     domain domain hypothetical ribosomal\"\n     gene            complement(join(382..440,21..74))\n                     /gene=\"gene1\"\n                     /locus_tag=\"TEST_00040_1\"\n                     /note=\"conserved ribosomal alpha domain domain beta domain\n                     conserved conserved binding putative protein conserved\n                     protein membrane subunit alpha ribosomal alpha kinase\n                     subunit conserved binding beta hypothetical regulator\n                     binding\"\n     CDS             complement(276..404)\n                     /gene=\"gene2\"\n                     /locus_tag=\"TEST_00040_2\"\n                     /note=\"putative binding ribosomal regulator subunit\n                     regulator hypothetical transport subunit putative membrane\n                     ribosomal beta regulator\"\n                     /product=\"conserved membrane putative protein putative\n                     protein hypothetical hypothetical ribosomal hypothetical\"\n                     /codon_start=1\n                     /transl_table=1\n                     /translation=\"NKSIT*TRILLSHFGEFSGR*VVRLPWFDRLMLAVQHHVKRGQ\"\nORIGIN\n        1 gaagggtgta aacgctctgc caattgcgag atgtagcgtg gcgtttaagt tggctagtta\n       61 ggataattca tctttggtgc cagcaaagag gccctgcgtg tggtctttga tggggcggta\n      121 aacaaaattg gtaagattgg gcccagtcgg tgcgaggcag cctgtgccga tcatcatggc\n      181 ccatactgcc ctccttgatc ctgacgaagg gagatacacg cacatggtca aaactaatag\n      241 ttacacgccc tgagactaaa agcggaactc cttaattgac ctcttttgac atgatgctga\n      301 actgcaagca taagtcggtc gaaccacggt aaacgaacta cttatcgtcc tgagaattcc\n      361 ccgaaatggc tcaataggat tctagttcaa gtaatcgatt tattttgttt atcgggcgcc\n      421 ccctttatga ctctccatag tagaacggat cccaatattt gggctatata cgtaacttgg\n      481 gccaatta\n//\nLOCUS       TEST00041               1139 bp    DNA     linear   UNK 01-JAN-2024\nDEFINITION  Synthetic domain beta beta beta.\nACCESSION   TEST00041\nVERSION     TEST00041.1\nKEYWORDS    .\nSOURCE      .\n  ORGANISM  Synthetic organism\n            .\nFEATURES             Location/Qualifiers\n     source          1..1139\n                     /organism=\"Synthetic organism\"\n                     /mol_type=\"genomic DNA\"\n     gene            <594..>655\n                     /gene=\"gene0\"\n                     /locus_tag=\"TEST_00041_0\"\n                     /note=\"transport ribosomal conserved regulator domain alpha\n                     membrane hypothetical transport alpha protein putative\n                     domain kinase membrane subunit conserved kinase regulator\n                     transport transport\"\n     gene            complement(555..618)\n                     /gene=\"gene1\"\n                     /locus_tag=\"TEST_00041_1\"\n                     /note=\"membrane alpha hypothetical conserved transport\n                     kinase putative hypothetical ribosomal binding conserved\n                     protein beta putative domain kinase\"\n     gene            complement(join(795..827,390..414))\n                     /gene=\"gene2\"\n                     /locus_tag=\"TEST_00041_2\"\n                     /note=\"conserved domain subunit\"\n                     /pseudo=\"\"\nORIGIN\n        1 gtcttgcatc ggctgttaaa gtcctattga gttctcgata cgccctgata aaggcgccta\n       61 ccaccccatc aaggtgcggt gggatcactg caaatcctac tgtgtgtctg tccgactgca\n      121 gccataaaag cgaggactct tctcactatt atagggttaa aacgccttta aatcacaaac\n      181 atagaattaa gacttcaaca aacgcctacg cgccttttgg tccgctggaa gtttggacca\n      241 aaacgtgagc ggatacgtgt cttccgatat gacagtgacc atcctacagg gacaggctta\n      301 gcgacattcg ccatgaacgc catggtagtg tgcgtgaggg attttgattg actttacgct\n      361 taagggaata agcgaggctg ttagtaagcg aaggtgtcgc agtttaattg tgcatcgtgc\n      421 tctcacgttt ttcattctta caaccttgcg taggttacgg gcgttctcgg ggaaggtatt\n      481 tccatattac cccgggccct tctttccatt gaagacgaag tctatgttaa tttatgttgg\n      541 cctatcctct cccaaccgga ggaaaggttc gcccaatatc tatatcacgt ggatatatcc\n      601 tacttcccaa ggaggcagcc ccacccgttt cgggaacccc gcttaactta accattggac\n      661 ttgttacccg cgctgataaa acgcctctac aaccctagtt gtggcttcgg ggaggcgcat\n      721 tcgagctcac gcgaccgttc ttatgcgttt aggtcgtgca gggattttgg ccgattggga\n      781 acgagggaag cctccgctag cccttattaa gcaagctttt agggcgtatg gaaggtgttg\n      841 aaccatataa ttagaacaac tgtggaatgg gcgtacccac gaatatctcg actccttaca\n      901 tgtacatgag ttcctaccac aaaagtacga cgtcccacgt acgccggtgc ttcatgtctg\n      961 ctttttacta acttgatcca gtaaaccagt ctcacgtaat tgccgcggtt tgccggtact\n     1021 gttaagtcta accgcgctgc cgttcacgag atcattaaca cgctgactac cgaacgaaat\n     1081 cattcgtatg tacagaactg catagacact cccatacgct ctttgtatct caaatcatt\n//\nLOCUS       TEST00042                925 bp    DNA     linear   UNK 01-JAN-2024\nDEFINITION  Synthetic alpha beta transport regulator transport alpha regulator\n            transport subunit regulator conserved subunit beta conserved.\nACCESSION   TEST00042\nVERSION     TEST00042.1\nKEYWORDS    .\nSOURCE      .\n  ORGANISM  Synthetic organism\n            .\nFEATURES             Location/Qualifiers\n     source          1..925\n                     /organism=\"Synthetic organism\"\n                     /mol_type=\"genomic DNA\"\n     misc_feature    <370..>410\n                     /gene=\"gene0\"\n                     /locus_tag=\"TEST_00042_0\"\n                     /note=\"subunit kinase hypothetical conserved protein\n                     protein transport hypothetical subunit hypothetical\n                     conserved ribosomal membrane protein transport subunit\n                     conserved transport conserved hypothetical ribosomal\n                     protein beta transport hypothetical putative protein\n                     membrane regulator\"\n                     /pseudo=\"\"\n     CDS             <509..>577\n                     /gene=\"gene1\"\n                     /locus_tag=\"TEST_00042_1\"\n                     /note=\"putative regulator domain hypothetical subunit beta\n                     ribosomal beta regulator protein hypothetical regulator\n                     hypothetical domain ribosomal putative kinase subunit beta\n                     alpha hypothetical beta beta domain transport hypothetical\n                     putative protein\"\n                     /pseudo=\"\"\n                     /product=\"beta kinase hypothetical kinase alpha conserved\n                     protein membrane alpha ribosomal binding transport\"\n                     /codon_start=1\n                     /transl_table=1\n                     /translation=\"IFMAIYYSSEY*VHIMAFQAIGL\"\n     CDS             join(197..225,383..432)\n                     /gene=\"gene2\"\n                     /locus_tag=\"TEST_00042_2\"\n                     /note=\"ribosomal conserved subunit protein regulator domain\n                     protein subunit kinase conserved transport conserved domain\n                     putative hypothetical beta alpha ribosomal beta transport\"\n                     /pseudo=\"\"\n                     /product=\"protein domain\"\n                     /codon_start=1\n                     /transl_table=1\n                     /translation=\"SSYVKGKGLQ*DWFDFQYLLSTVGAS\"\n     gene            <874..>925\n                     /gene=\"gene3\"\n                     /locus_tag=\"TEST_00042_3\"\n                     /note=\"binding domain hypothetical conserved protein\n                     conserved ribosomal subunit hypothetical membrane ribosomal\n                     beta domain protein binding transport conserved transport\n                     subunit transport putative domain beta beta conserved beta\n                     beta protein\"\n                     /pseudo=\"\"\n     CDS             complement(560..708)\n                     /gene=\"gene4\"\n                     /locus_tag=\"TEST_00042_4\"\n                     /note=\"beta kinase protein conserved protein alpha\"\n                     /pseudo=\"\"\n                     /product=\"putative conserved putative transport subunit\n                     domain regulator subunit subunit putative\"\n                     /codon_start=1\n                     /transl_table=1\n                     /translation=\"KISRAIPGDP*AEVG*HGNYCEILCHCTSPGRIA*Y*TPITHYQS\n                     PIAW\"\nORIGIN\n        1 agaactaatg ctaccatcag tacggacacc atagtatcca tgacgagcgt aggatttaat\n       61 aatttcgggc atgatgagcc gcagtcccga aaggactgtc ccctggttcg cgtacgaaac\n      121 gaacaccttt accccgaccc cagctgtggg tgcagacgca tgcgctcagc ggtgttcgtt\n      181 gactctggtt cgatcctcat catatgtaaa aggcaaagga ttacagaagc ttgggcctcc\n      241 gtttccagtg aaccggattg agtgcgtcca gagactgctt tctacctgtg attgttccgg\n      301 tcatcctaac cactttgtat tatgtcccaa tcgttcactc gcgctgctca gtatagaaac\n      361 agagggtgag acacggggaa gcatgagact ggttcgactt tcagtacctc ttatcgactg\n      421 ttggagcctc acaggaattt ttgacctctt ttaagagatg gtatatatta cgctgtcttt\n      481 tctgcgcggg atcttagatg ccgcatgcat ttttatggcc atctactact cttcagaata\n      541 ctaggtgcac attatggcct tccaagctat cggactttgg tagtgagtga tcggagtcta\n      601 gtatcatgct atccgacccg ggctcgtgca gtgacacaga atttcgcagt aattaccgtg\n      661 ttatcccacc tccgctcaag gatctccagg aattgcccgg ctaattttga aaatttcgat\n      721 gtgtattgtt ttaaaccagt cagtgatatc ccagagaatc gctattataa gggatcgggt\n      781 atgcgccgat gcgcatttcg tgaccatgtg cttcactgag atgggagcac gcttcgcttc\n      841 gagtggcgac tgacctgcga actggtcgtg gcgaccgcag gtagagggtt ctcacgcggc\n      901 gcggcgtgcc gtggtcacaa gtaac\n//\n",
+  "records": [
+   {
+    "id": "TEST00040.3",
+    "name": "TEST00040",
+    "description": "Synthetic binding protein domain membrane regulator protein membrane putative regulator transport binding domain hypothetical ribosomal domain kinase domain",
+    "sequence": "GAAGGGTGTAAACGCTCTGCCAATTGCGAGATGTAGCGTGGCGTTTAAGTTGGCTAGTTAGGATAATTCATCTTTGGTGCCAGCAAAGAGGCCCTGCGTGTGGTCTTTGATGGGGCGGTAAACAAAATTGGTAAGATTGGGCCCAGTCGGTGCGAGGCAGCCTGTGCCGATCATCATGGCCCATACTGCCCTCCTTGATCCTGACGAAGGGAGATACACGCACATGGTCAAAACTAATAGTTACACGCCCTGAGACTAAAAGCGGAACTCCTTAATTGACCTCTTTTGACATGATGCTGAACTGCAAGCATAAGTCGGTCGAACCACGGTAAACGAACTACTTATCGTCCTGAGAATTCCCCGAAATGGCTCAATAGGATTCTAGTTCAAGTAATCGATTTATTTTGTTTATCGGGCGCCCCCTTTATGACTCTCCATAGTAGAACGGATCCCAATATTTGGGCTATATACGTAACTTGGGCCAATTA",
+    "features": [
+     {
+      "type": "source",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 1,
+        "end": 488,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "organism": [
+        "Synthetic organism"
+       ],
+       "mol_type": [
+        "genomic DNA"
+       ]
+      },
+      "extracted": "GAAGGGTGTAAACGCTCTGCCAATTGCGAGATGTAGCGTGGCGTTTAAGTTGGCTAGTTAGGATAATTCATCTTTGGTGCCAGCAAAGAGGCCCTGCGTGTGGTCTTTGATGGGGCGGTAAACAAAATTGGTAAGATTGGGCCCAGTCGGTGCGAGGCAGCCTGTGCCGATCATCATGGCCCATACTGCCCTCCTTGATCCTGACGAAGGGAGATACACGCACATGGTCAAAACTAATAGTTACACGCCCTGAGACTAAAAGCGGAACTCCTTAATTGACCTCTTTTGACATGATGCTGAACTGCAAGCATAAGTCGGTCGAACCACGGTAAACGAACTACTTATCGTCCTGAGAATTCCCCGAAATGGCTCAATAGGATTCTAGTTCAAGTAATCGATTTATTTTGTTTATCGGGCGCCCCCTTTATGACTCTCCATAGTAGAACGGATCCCAATATTTGGGCTATATACGTAACTTGGGCCAATTA"
+     },
+     {
+      "type": "gene",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 42,
+        "end": 64,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       },
+       {
+        "start": 375,
+        "end": 414,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene0"
+       ],
+       "locus_tag": [
+        "TEST_00040_0"
+       ],
+       "note": [
+        "regulator ribosomal protein protein transport alpha domain domain hypothetical ribosomal"
+       ]
+      },
+      "extracted": "CGTTTAAGTTGGCTAGTTAGGATTAGGATTCTAGTTCAAGTAATCGATTTATTTTGTTTATCG"
+     },
+     {
+      "type": "gene",
+      "strand": -1,
+      "parts": [
+       {
+        "start": 21,
+        "end": 74,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       },
+       {
+        "start": 382,
+        "end": 440,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene1"
+       ],
+       "locus_tag": [
+        "TEST_00040_1"
+       ],
+       "note": [
+        "conserved ribosomal alpha domain domain beta domain conserved conserved binding putative protein conserved protein membrane subunit alpha ribosomal alpha kinase subunit conserved binding beta hypothetical regulator binding"
+       ]
+      },
+      "extracted": "AAGATGAATTATCCTAACTAGCCAACTTAAACGCCACGCTACATCTCGCAATTGCTATGGAGAGTCATAAAGGGGGCGCCCGATAAACAAAATAAATCGATTACTTGAACTAG"
+     },
+     {
+      "type": "CDS",
+      "strand": -1,
+      "parts": [
+       {
+        "start": 276,
+        "end": 404,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene2"
+       ],
+       "locus_tag": [
+        "TEST_00040_2"
+       ],
+       "note": [
+        "putative binding ribosomal regulator subunit regulator hypothetical transport subunit putative membrane ribosomal beta regulator"
+       ],
+       "product": [
+        "conserved membrane putative protein putative protein hypothetical hypothetical ribosomal hypothetical"
+       ],
+       "codon_start": [
+        "1"
+       ],
+       "transl_table": [
+        "1"
+       ],
+       "translation": [
+        "NKSIT*TRILLSHFGEFSGR*VVRLPWFDRLMLAVQHHVKRGQ"
+       ]
+      },
+      "extracted": "AATAAATCGATTACTTGAACTAGAATCCTATTGAGCCATTTCGGGGAATTCTCAGGACGATAAGTAGTTCGTTTACCGTGGTTCGACCGACTTATGCTTGCAGTTCAGCATCATGTCAAAAGAGGTCAA"
+     }
+    ]
+   },
+   {
+    "id": "TEST00041.1",
+    "name": "TEST00041",
+    "description": "Synthetic domain beta beta beta",
+    "sequence": "GTCTTGCATCGGCTGTTAAAGTCCTATTGAGTTCTCGATACGCCCTGATAAAGGCGCCTACCACCCCATCAAGGTGCGGTGGGATCACTGCAAATCCTACTGTGTGTCTGTCCGACTGCAGCCATAAAAGCGAGGACTCTTCTCACTATTATAGGGTTAAAACGCCTTTAAATCACAAACATAGAATTAAGACTTCAACAAACGCCTACGCGCCTTTTGGTCCGCTGGAAGTTTGGACCAAAACGTGAGCGGATACGTGTCTTCCGATATGACAGTGACCATCCTACAGGGACAGGCTTAGCGACATTCGCCATGAACGCCATGGTAGTGTGCGTGAGGGATTTTGATTGACTTTACGCTTAAGGGAATAAGCGAGGCTGTTAGTAAGCGAAGGTGTCGCAGTTTAATTGTGCATCGTGCTCTCACGTTTTTCATTCTTACAACCTTGCGTAGGTTACGGGCGTTCTCGGGGAAGGTATTTCCATATTACCCCGGGCCCTTCTTTCCATTGAAGACGAAGTCTATGTTAATTTATGTTGGCCTATCCTCTCCCAACCGGAGGAAAGGTTCGCCCAATATCTATATCACGTGGATATATCCTACTTCCCAAGGAGGCAGCCCCACCCGTTTCGGGAACCCCGCTTAACTTAACCATTGGACTTGTTACCCGCGCTGATAAAACGCCTCTACAACCCTAGTTGTGGCTTCGGGGAGGCGCATTCGAGCTCACGCGACCGTTCTTATGCGTTTAGGTCGTGCAGGGATTTTGGCCGATTGGGAACGAGGGAAGCCTCCGCTAGCCCTTATTAAGCAAGCTTTTAGGGCGTATGGAAGGTGTTGAACCATATAATTAGAACAACTGTGGAATGGGCGTACCCACGAATATCTCGACTCCTTACATGTACATGAGTTCCTACCACAAAAGTACGACGTCCCACGTACGCCGGTGCTTCATGTCTGCTTTTTACTAACTTGATCCAGTAAACCAGTCTCACGTAATTGCCGCGGTTTGCCGGTACTGTTAAGTCTAACCGCGCTGCCGTTCACGAGATCATTAACACGCTGACTACCGAACGAAATCATTCGTATGTACAGAACTGCATAGACACTCCCATACGCTCTTTGTATCTCAAATCATT",
+    "features": [
+     {
+      "type": "source",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 1,
+        "end": 1139,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "organism": [
+        "Synthetic organism"
+       ],
+       "mol_type": [
+        "genomic DNA"
+       ]
+      },
+      "extracted": "GTCTTGCATCGGCTGTTAAAGTCCTATTGAGTTCTCGATACGCCCTGATAAAGGCGCCTACCACCCCATCAAGGTGCGGTGGGATCACTGCAAATCCTACTGTGTGTCTGTCCGACTGCAGCCATAAAAGCGAGGACTCTTCTCACTATTATAGGGTTAAAACGCCTTTAAATCACAAACATAGAATTAAGACTTCAACAAACGCCTACGCGCCTTTTGGTCCGCTGGAAGTTTGGACCAAAACGTGAGCGGATACGTGTCTTCCGATATGACAGTGACCATCCTACAGGGACAGGCTTAGCGACATTCGCCATGAACGCCATGGTAGTGTGCGTGAGGGATTTTGATTGACTTTACGCTTAAGGGAATAAGCGAGGCTGTTAGTAAGCGAAGGTGTCGCAGTTTAATTGTGCATCGTGCTCTCACGTTTTTCATTCTTACAACCTTGCGTAGGTTACGGGCGTTCTCGGGGAAGGTATTTCCATATTACCCCGGGCCCTTCTTTCCATTGAAGACGAAGTCTATGTTAATTTATGTTGGCCTATCCTCTCCCAACCGGAGGAAAGGTTCGCCCAATATCTATATCACGTGGATATATCCTACTTCCCAAGGAGGCAGCCCCACCCGTTTCGGGAACCCCGCTTAACTTAACCATTGGACTTGTTACCCGCGCTGATAAAACGCCTCTACAACCCTAGTTGTGGCTTCGGGGAGGCGCATTCGAGCTCACGCGACCGTTCTTATGCGTTTAGGTCGTGCAGGGATTTTGGCCGATTGGGAACGAGGGAAGCCTCCGCTAGCCCTTATTAAGCAAGCTTTTAGGGCGTATGGAAGGTGTTGAACCATATAATTAGAACAACTGTGGAATGGGCGTACCCACGAATATCTCGACTCCTTACATGTACATGAGTTCCTACCACAAAAGTACGACGTCCCACGTACGCCGGTGCTTCATGTCTGCTTTTTACTAACTTGATCCAGTAAACCAGTCTCACGTAATTGCCGCGGTTTGCCGGTACTGTTAAGTCTAACCGCGCTGCCGTTCACGAGATCATTAACACGCTGACTACCGAACGAAATCATTCGTATGTACAGAACTGCATAGACACTCCCATACGCTCTTTGTATCTCAAATCATT"
+     },
+     {
+      "type": "gene",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 594,
+        "end": 655,
+        "strand": 1,
+        "partialStart": true,
+        "partialEnd": true
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene0"
+       ],
+       "locus_tag": [
+        "TEST_00041_0"
+       ],
+       "note": [
+        "transport ribosomal conserved regulator domain alpha membrane hypothetical transport alpha protein putative domain kinase membrane subunit conserved kinase regulator transport transport"
+       ]
+      },
+      "extracted": "TATATCCTACTTCCCAAGGAGGCAGCCCCACCCGTTTCGGGAACCCCGCTTAACTTAACCAT"
+     },
+     {
+      "type": "gene",
+      "strand": -1,
+      "parts": [
+       {
+        "start": 555,
+        "end": 618,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene1"
+       ],
+       "locus_tag": [
+        "TEST_00041_1"
+       ],
+       "note": [
+        "membrane alpha hypothetical conserved transport kinase putative hypothetical ribosomal binding conserved protein beta putative domain kinase"
+       ]
+      },
+      "extracted": "CTGCCTCCTTGGGAAGTAGGATATATCCACGTGATATAGATATTGGGCGAACCTTTCCTCCGGT"
+     },
+     {
+      "type": "gene",
+      "strand": -1,
+      "parts": [
+       {
+        "start": 390,
+        "end": 414,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       },
+       {
+        "start": 795,
+        "end": 827,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene2"
+       ],
+       "locus_tag": [
+        "TEST_00041_2"
+       ],
+       "note": [
+        "conserved domain subunit"
+       ],
+       "pseudo": [
+        ""
+       ]
+      },
+      "extracted": "TGCACAATTAAACTGCGACACCTTCACGCCCTAAAAGCTTGCTTAATAAGGGCTAGCG"
+     }
+    ]
+   },
+   {
+    "id": "TEST00042.1",
+    "name": "TEST00042",
+    "description": "Synthetic alpha beta transport regulator transport alpha regulator transport subunit regulator conserved subunit beta conserved",
+    "sequence": "AGAACTAATGCTACCATCAGTACGGACACCATAGTATCCATGACGAGCGTAGGATTTAATAATTTCGGGCATGATGAGCCGCAGTCCCGAAAGGACTGTCCCCTGGTTCGCGTACGAAACGAACACCTTTACCCCGACCCCAGCTGTGGGTGCAGACGCATGCGCTCAGCGGTGTTCGTTGACTCTGGTTCGATCCTCATCATATGTAAAAGGCAAAGGATTACAGAAGCTTGGGCCTCCGTTTCCAGTGAACCGGATTGAGTGCGTCCAGAGACTGCTTTCTACCTGTGATTGTTCCGGTCATCCTAACCACTTTGTATTATGTCCCAATCGTTCACTCGCGCTGCTCAGTATAGAAACAGAGGGTGAGACACGGGGAAGCATGAGACTGGTTCGACTTTCAGTACCTCTTATCGACTGTTGGAGCCTCACAGGAATTTTTGACCTCTTTTAAGAGATGGTATATATTACGCTGTCTTTTCTGCGCGGGATCTTAGATGCCGCATGCATTTTTATGGCCATCTACTACTCTTCAGAATACTAGGTGCACATTATGGCCTTCCAAGCTATCGGACTTTGGTAGTGAGTGATCGGAGTCTAGTATCATGCTATCCGACCCGGGCTCGTGCAGTGACACAGAATTTCGCAGTAATTACCGTGTTATCCCACCTCCGCTCAAGGATCTCCAGGAATTGCCCGGCTAATTTTGAAAATTTCGATGTGTATTGTTTTAAACCAGTCAGTGATATCCCAGAGAATCGCTATTATAAGGGATCGGGTATGCGCCGATGCGCATTTCGTGACCATGTGCTTCACTGAGATGGGAGCACGCTTCGCTTCGAGTGGCGACTGACCTGCGAACTGGTCGTGGCGACCGCAGGTAGAGGGTTCTCACGCGGCGCGGCGTGCCGTGGTCACAAGTAAC",
+    "features": [
+     {
+      "type": "source",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 1,
+        "end": 925,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "organism": [
+        "Synthetic organism"
+       ],
+       "mol_type": [
+        "genomic DNA"
+       ]
+      },
+      "extracted": "AGAACTAATGCTACCATCAGTACGGACACCATAGTATCCATGACGAGCGTAGGATTTAATAATTTCGGGCATGATGAGCCGCAGTCCCGAAAGGACTGTCCCCTGGTTCGCGTACGAAACGAACACCTTTACCCCGACCCCAGCTGTGGGTGCAGACGCATGCGCTCAGCGGTGTTCGTTGACTCTGGTTCGATCCTCATCATATGTAAAAGGCAAAGGATTACAGAAGCTTGGGCCTCCGTTTCCAGTGAACCGGATTGAGTGCGTCCAGAGACTGCTTTCTACCTGTGATTGTTCCGGTCATCCTAACCACTTTGTATTATGTCCCAATCGTTCACTCGCGCTGCTCAGTATAGAAACAGAGGGTGAGACACGGGGAAGCATGAGACTGGTTCGACTTTCAGTACCTCTTATCGACTGTTGGAGCCTCACAGGAATTTTTGACCTCTTTTAAGAGATGGTATATATTACGCTGTCTTTTCTGCGCGGGATCTTAGATGCCGCATGCATTTTTATGGCCATCTACTACTCTTCAGAATACTAGGTGCACATTATGGCCTTCCAAGCTATCGGACTTTGGTAGTGAGTGATCGGAGTCTAGTATCATGCTATCCGACCCGGGCTCGTGCAGTGACACAGAATTTCGCAGTAATTACCGTGTTATCCCACCTCCGCTCAAGGATCTCCAGGAATTGCCCGGCTAATTTTGAAAATTTCGATGTGTATTGTTTTAAACCAGTCAGTGATATCCCAGAGAATCGCTATTATAAGGGATCGGGTATGCGCCGATGCGCATTTCGTGACCATGTGCTTCACTGAGATGGGAGCACGCTTCGCTTCGAGTGGCGACTGACCTGCGAACTGGTCGTGGCGACCGCAGGTAGAGGGTTCTCACGCGGCGCGGCGTGCCGTGGTCACAAGTAAC"
+     },
+     {
+      "type": "misc_feature",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 370,
+        "end": 410,
+        "strand": 1,
+        "partialStart": true,
+        "partialEnd": true
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene0"
+       ],
+       "locus_tag": [
+        "TEST_00042_0"
+       ],
+       "note": [
+        "subunit kinase hypothetical conserved protein protein transport hypothetical subunit hypothetical conserved ribosomal membrane protein transport subunit conserved transport conserved hypothetical ribosomal protein beta transport hypothetical putative protein membrane regulator"
+       ],
+       "pseudo": [
+        ""
+       ]
+      },
+      "extracted": "GACACGGGGAAGCATGAGACTGGTTCGACTTTCAGTACCTC"
+     },
+     {
+      "type": "CDS",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 509,
+        "end": 577,
+        "strand": 1,
+        "partialStart": true,
+        "partialEnd": true
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene1"
+       ],
+       "locus_tag": [
+        "TEST_00042_1"
+       ],
+       "note": [
+        "putative regulator domain hypothetical subunit beta ribosomal beta regulator protein hypothetical regulator hypothetical domain ribosomal putative kinase subunit beta alpha hypothetical beta beta domain transport hypothetical putative protein"
+       ],
+       "pseudo": [
+        ""
+       ],
+       "product": [
+        "beta kinase hypothetical kinase alpha conserved protein membrane alpha ribosomal binding transport"
+       ],
+       "codon_start": [
+        "1"
+       ],
+       "transl_table": [
+        "1"
+       ],
+       "translation": [
+        "IFMAIYYSSEY*VHIMAFQAIGL"
+       ]
+      },
+      "extracted": "ATTTTTATGGCCATCTACTACTCTTCAGAATACTAGGTGCACATTATGGCCTTCCAAGCTATCGGACTT"
+     },
+     {
+      "type": "CDS",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 197,
+        "end": 225,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       },
+       {
+        "start": 383,
+        "end": 432,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene2"
+       ],
+       "locus_tag": [
+        "TEST_00042_2"
+       ],
+       "note": [
+        "ribosomal conserved subunit protein regulator domain protein subunit kinase conserved transport conserved domain putative hypothetical beta alpha ribosomal beta transport"
+       ],
+       "pseudo": [
+        ""
+       ],
+       "product": [
+        "protein domain"
+       ],
+       "codon_start": [
+        "1"
+       ],
+       "transl_table": [
+        "1"
+       ],
+       "translation": [
+        "SSYVKGKGLQ*DWFDFQYLLSTVGAS"
+       ]
+      },
+      "extracted": "TCATCATATGTAAAAGGCAAAGGATTACAATGAGACTGGTTCGACTTTCAGTACCTCTTATCGACTGTTGGAGCCTCAC"
+     },
+     {
+      "type": "gene",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 874,
+        "end": 925,
+        "strand": 1,
+        "partialStart": true,
+        "partialEnd": true
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene3"
+       ],
+       "locus_tag": [
+        "TEST_00042_3"
+       ],
+       "note": [
+        "binding domain hypothetical conserved protein conserved ribosomal subunit hypothetical membrane ribosomal beta domain protein binding transport conserved transport subunit transport putative domain beta beta conserved beta beta protein"
+       ],
+       "pseudo": [
+        ""
+       ]
+      },
+      "extracted": "ACCGCAGGTAGAGGGTTCTCACGCGGCGCGGCGTGCCGTGGTCACAAGTAAC"
+     },
+     {
+      "type": "CDS",
+      "strand": -1,
+      "parts": [
+       {
+        "start": 560,
+        "end": 708,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene4"
+       ],
+       "locus_tag": [
+        "TEST_00042_4"
+       ],
+       "note": [
+        "beta kinase protein conserved protein alpha"
+       ],
+       "pseudo": [
+        ""
+       ],
+       "product": [
+        "putative conserved putative transport subunit domain regulator subunit subunit putative"
+       ],
+       "codon_start": [
+        "1"
+       ],
+       "transl_table": [
+        "1"
+       ],
+       "translation": [
+        "KISRAIPGDP*AEVG*HGNYCEILCHCTSPGRIA*Y*TPITHYQSPIAW"
+       ]
+      },
+      "extracted": "AAAATTAGCCGGGCAATTCCTGGAGATCCTTGAGCGGAGGTGGGATAACACGGTAATTACTGCGAAATTCTGTGTCACTGCACGAGCCCGGGTCGGATAGCATGATACTAGACTCCGATCACTCACTACCAAAGTCCGATAGCTTGGAA"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "text": "LOCUS       TEST00050               1003 bp    DNA     linear   UNK 01-JAN-2024\nDEFINITION  Synthetic regulator ribosomal domain membrane alpha putative\n            transport subunit hypothetical conserved putative subunit conserved\n            subunit conserved beta regulator membrane.\nACCESSION   TEST00050\nVERSION     TEST00050.3\nKEYWORDS    .\nSOURCE      .\n  ORGANISM  Synthetic organism\n            .\nFEATURES             Location/Qualifiers\n     source          1..1003\n                     /organism=\"Synthetic organism\"\n                     /mol_type=\"genomic DNA\"\n     misc_feature    complement(join(946..999,59..81))\n                     /gene=\"gene0\"\n                     /locus_tag=\"TEST_00050_0\"\n                     /note=\"hypothetical kinase protein transport beta membrane\n                     ribosomal kinase conserved putative membrane alpha domain\n                     alpha binding subunit\"\n     misc_feature    529..676\n                     /gene=\"gene1\"\n                     /locus_tag=\"TEST_00050_1\"\n                     /note=\"subunit regulator kinase putative subunit putative\n                     kinase putative alpha binding putative ribosomal conserved\n                     protein ribosomal ribosomal conserved subunit conserved\n                     subunit membrane binding domain binding ribosomal\n                     hypothetical subunit kinase beta\"\nORIGIN\n        1 gaggacgtat ttaaaaaaat catgtgactc accgttcaac ctgttcgcac tcgatccacc\n       61 cggttccggt ttagtagaga ccaggttcga tgaacgcaaa cgatgctccc cagacgaccc\n      121 ccggtgtgta ctagtaaatc ttcacaacca gaacaatcag atgcggcaag aatacgtgaa\n      181 aatctacgag ttttcatttg tcacgctcag tctcttctaa gcacatgtgc ataaggaatt\n      241 tcctgccttg ttctcgcgcc gcgaatgaga tttactctaa catccgctaa gtccaggtaa\n      301 acctaccccg taggagtggt taagaacgcc gaagatggtg caagacaaga cccacccttc\n      361 gatgctatta tgagctcgag taagttaggc gtgcgacttt gcgcggatca ttaatgcaaa\n      421 catggccaga atcagcccga tgtcttggaa cgtctatcgc aaaccagggc gcttcgctgt\n      481 ctcggatcaa acccaacccc agaaatgaac gcggtgcctc atgaagcgta tgattttttg\n      541 agacgccgct ttgatgatat attcgtatga tggataatat gtgtaaagac tagcatcacg\n      601 cgggcgtgta aaacgcagtt cgtggcgaag cacccaattg ggctagaagg actgttcgca\n      661 gtgcggaggg agagtatcag tacacaacca aggtcctgac atgtcttcta cgtggggccg\n      721 tctaaatttg aggccgagtg ttcataccct gtcatagacg agggagtgta atcacgtcgc\n      781 agtacacccg catgtcgaac agtgtcagcg ccgtatcccg ccgggtgtcg gatcccacag\n      841 cttgttccgc gaggccactc gcttatcaga catgggcaca cctatgacta gatctctata\n      901 tgaagctcga tcggaaagag cgccgactac agtgtagcta cagcgtttta acaagctccc\n      961 ttctaatacc ctgcgtaggt gtatcctgcg tttgtgccac gtg\n//\nLOCUS       TEST00051                698 bp    DNA     linear   UNK 01-JAN-2024\nDEFINITION  Synthetic beta transport hypothetical transport regulator ribosomal\n            protein subunit alpha binding beta alpha transport domain subunit\n            ribosomal regulator ribosomal subunit alpha protein beta.\nACCESSION   TEST00051\nVERSION     TEST00051.1\nKEYWORDS    .\nSOURCE      .\n  ORGANISM  Synthetic organism\n            .\nFEATURES             Location/Qualifiers\n     source          1..698\n                     /organism=\"Synthetic organism\"\n                     /mol_type=\"genomic DNA\"\n     CDS             complement(198..218)\n                     /gene=\"gene0\"\n                     /locus_tag=\"TEST_00051_0\"\n                     /note=\"conserved beta subunit protein membrane regulator\n                     alpha\"\n                     /product=\"protein putative binding beta beta conserved\"\n                     /codon_start=1\n                     /transl_table=1\n                     /translation=\"PGRRPSA\"\n     gene            <144..>220\n                     /gene=\"gene1\"\n                     /locus_tag=\"TEST_00051_1\"\n                     /note=\"domain hypothetical protein conserved conserved\n                     putative putative domain beta ribosomal putative putative\n                     alpha\"\n                     /pseudo=\"\"\n     misc_feature    199..331\n                     /gene=\"gene2\"\n                     /locus_tag=\"TEST_00051_2\"\n                     /note=\"subunit transport ribosomal domain\"\n     CDS             437..565\n                     /gene=\"gene3\"\n                     /locus_tag=\"TEST_00051_3\"\n                     /note=\"beta transport transport transport hypothetical\n                     conserved hypothetical conserved regulator conserved\n                     conserved domain beta transport\"\n                     /product=\"binding transport regulator kinase hypothetical\n                     domain beta putative kinase protein protein subunit\"\n                     /codon_start=1\n                     /transl_table=1\n                     /translation=\"AVDIECVLL*FQSLDA*SRSISQMWAR*SVSWSEDGARRCRCR\"\nORIGIN\n        1 tcagttgaaa tgccagctat gctaatgggt tcgccagcag cctatttagc tgcgcctctt\n       61 ttaatgttgt ctagtcacag gattaccctt tttacaccac acgatcgttc aggaggcttg\n      121 ggctttcttc agtttagtgc ggcgttctag tgctccttag gcaagactct cgcagctggc\n      181 caatagtcgc caaagggggc gcttggcctc cgtccggggc gctcggtatt tgtcgggctg\n      241 cttgccattc ctgttgtatg acgttgaccc taacaacgga gaaggcaaag tataatccat\n      301 atcttgatct attacttaat tggctccaca gaagagaaga agctcggtat tatactagag\n      361 cgagcagtaa ctgagcagga tgcatgaacc agataagtgt ccccgcgaaa gcatcagttt\n      421 accttagttg ggaccagctg ttgacattga gtgcgtcctg ctttgatttc aatctcttga\n      481 tgcatagtct cgcagcatca gtcaaatgtg ggccagatga tcggtcagct ggtccgaaga\n      541 cggagcccga cgctgccgct gtagataccg ctcggaagca ttcatagcga ccacatctaa\n      601 ttaatttttt aacggacgag tccacactct gtaaccgcca ctggattgat aaggccgtca\n      661 cgtaacgata agttcgatct ttatgcactg cactcccc\n//\n",
+  "records": [
+   {
+    "id": "TEST00050.3",
+    "name": "TEST00050",
+    "description": "Synthetic regulator ribosomal domain membrane alpha putative transport subunit hypothetical conserved putative subunit conserved subunit conserved beta regulator membrane",
+    "sequence": "GAGGACGTATTTAAAAAAATCATGTGACTCACCGTTCAACCTGTTCGCACTCGATCCACCCGGTTCCGGTTTAGTAGAGACCAGGTTCGATGAACGCAAACGATGCTCCCCAGACGACCCCCGGTGTGTACTAGTAAATCTTCACAACCAGAACAATCAGATGCGGCAAGAATACGTGAAAATCTACGAGTTTTCATTTGTCACGCTCAGTCTCTTCTAAGCACATGTGCATAAGGAATTTCCTGCCTTGTTCTCGCGCCGCGAATGAGATTTACTCTAACATCCGCTAAGTCCAGGTAAACCTACCCCGTAGGAGTGGTTAAGAACGCCGAAGATGGTGCAAGACAAGACCCACCCTTCGATGCTATTATGAGCTCGAGTAAGTTAGGCGTGCGACTTTGCGCGGATCATTAATGCAAACATGGCCAGAATCAGCCCGATGTCTTGGAACGTCTATCGCAAACCAGGGCGCTTCGCTGTCTCGGATCAAACCCAACCCCAGAAATGAACGCGGTGCCTCATGAAGCGTATGATTTTTTGAGACGCCGCTTTGATGATATATTCGTATGATGGATAATATGTGTAAAGACTAGCATCACGCGGGCGTGTAAAACGCAGTTCGTGGCGAAGCACCCAATTGGGCTAGAAGGACTGTTCGCAGTGCGGAGGGAGAGTATCAGTACACAACCAAGGTCCTGACATGTCTTCTACGTGGGGCCGTCTAAATTTGAGGCCGAGTGTTCATACCCTGTCATAGACGAGGGAGTGTAATCACGTCGCAGTACACCCGCATGTCGAACAGTGTCAGCGCCGTATCCCGCCGGGTGTCGGATCCCACAGCTTGTTCCGCGAGGCCACTCGCTTATCAGACATGGGCACACCTATGACTAGATCTCTATATGAAGCTCGATCGGAAAGAGCGCCGACTACAGTGTAGCTACAGCGTTTTAACAAGCTCCCTTCTAATACCCTGCGTAGGTGTATCCTGCGTTTGTGCCACGTG",
+    "features": [
+     {
+      "type": "source",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 1,
+        "end": 1003,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "organism": [
+        "Synthetic organism"
+       ],
+       "mol_type": [
+        "genomic DNA"
+       ]
+      },
+      "extracted": "GAGGACGTATTTAAAAAAATCATGTGACTCACCGTTCAACCTGTTCGCACTCGATCCACCCGGTTCCGGTTTAGTAGAGACCAGGTTCGATGAACGCAAACGATGCTCCCCAGACGACCCCCGGTGTGTACTAGTAAATCTTCACAACCAGAACAATCAGATGCGGCAAGAATACGTGAAAATCTACGAGTTTTCATTTGTCACGCTCAGTCTCTTCTAAGCACATGTGCATAAGGAATTTCCTGCCTTGTTCTCGCGCCGCGAATGAGATTTACTCTAACATCCGCTAAGTCCAGGTAAACCTACCCCGTAGGAGTGGTTAAGAACGCCGAAGATGGTGCAAGACAAGACCCACCCTTCGATGCTATTATGAGCTCGAGTAAGTTAGGCGTGCGACTTTGCGCGGATCATTAATGCAAACATGGCCAGAATCAGCCCGATGTCTTGGAACGTCTATCGCAAACCAGGGCGCTTCGCTGTCTCGGATCAAACCCAACCCCAGAAATGAACGCGGTGCCTCATGAAGCGTATGATTTTTTGAGACGCCGCTTTGATGATATATTCGTATGATGGATAATATGTGTAAAGACTAGCATCACGCGGGCGTGTAAAACGCAGTTCGTGGCGAAGCACCCAATTGGGCTAGAAGGACTGTTCGCAGTGCGGAGGGAGAGTATCAGTACACAACCAAGGTCCTGACATGTCTTCTACGTGGGGCCGTCTAAATTTGAGGCCGAGTGTTCATACCCTGTCATAGACGAGGGAGTGTAATCACGTCGCAGTACACCCGCATGTCGAACAGTGTCAGCGCCGTATCCCGCCGGGTGTCGGATCCCACAGCTTGTTCCGCGAGGCCACTCGCTTATCAGACATGGGCACACCTATGACTAGATCTCTATATGAAGCTCGATCGGAAAGAGCGCCGACTACAGTGTAGCTACAGCGTTTTAACAAGCTCCCTTCTAATACCCTGCGTAGGTGTATCCTGCGTTTGTGCCACGTG"
+     },
+     {
+      "type": "misc_feature",
+      "strand": -1,
+      "parts": [
+       {
+        "start": 59,
+        "end": 81,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       },
+       {
+        "start": 946,
+        "end": 999,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene0"
+       ],
+       "locus_tag": [
+        "TEST_00050_0"
+       ],
+       "note": [
+        "hypothetical kinase protein transport beta membrane ribosomal kinase conserved putative membrane alpha domain alpha binding subunit"
+       ]
+      },
+      "extracted": "GTCTCTACTAAACCGGAACCGGGTGGCACAAACGCAGGATACACCTACGCAGGGTATTAGAAGGGAGCTTGTTAAAA"
+     },
+     {
+      "type": "misc_feature",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 529,
+        "end": 676,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene1"
+       ],
+       "locus_tag": [
+        "TEST_00050_1"
+       ],
+       "note": [
+        "subunit regulator kinase putative subunit putative kinase putative alpha binding putative ribosomal conserved protein ribosomal ribosomal conserved subunit conserved subunit membrane binding domain binding ribosomal hypothetical subunit kinase beta"
+       ]
+      },
+      "extracted": "TATGATTTTTTGAGACGCCGCTTTGATGATATATTCGTATGATGGATAATATGTGTAAAGACTAGCATCACGCGGGCGTGTAAAACGCAGTTCGTGGCGAAGCACCCAATTGGGCTAGAAGGACTGTTCGCAGTGCGGAGGGAGAGTA"
+     }
+    ]
+   },
+   {
+    "id": "TEST00051.1",
+    "name": "TEST00051",
+    "description": "Synthetic beta transport hypothetical transport regulator ribosomal protein subunit alpha binding beta alpha transport domain subunit ribosomal regulator ribosomal subunit alpha protein beta",
+    "sequence": "TCAGTTGAAATGCCAGCTATGCTAATGGGTTCGCCAGCAGCCTATTTAGCTGCGCCTCTTTTAATGTTGTCTAGTCACAGGATTACCCTTTTTACACCACACGATCGTTCAGGAGGCTTGGGCTTTCTTCAGTTTAGTGCGGCGTTCTAGTGCTCCTTAGGCAAGACTCTCGCAGCTGGCCAATAGTCGCCAAAGGGGGCGCTTGGCCTCCGTCCGGGGCGCTCGGTATTTGTCGGGCTGCTTGCCATTCCTGTTGTATGACGTTGACCCTAACAACGGAGAAGGCAAAGTATAATCCATATCTTGATCTATTACTTAATTGGCTCCACAGAAGAGAAGAAGCTCGGTATTATACTAGAGCGAGCAGTAACTGAGCAGGATGCATGAACCAGATAAGTGTCCCCGCGAAAGCATCAGTTTACCTTAGTTGGGACCAGCTGTTGACATTGAGTGCGTCCTGCTTTGATTTCAATCTCTTGATGCATAGTCTCGCAGCATCAGTCAAATGTGGGCCAGATGATCGGTCAGCTGGTCCGAAGACGGAGCCCGACGCTGCCGCTGTAGATACCGCTCGGAAGCATTCATAGCGACCACATCTAATTAATTTTTTAACGGACGAGTCCACACTCTGTAACCGCCACTGGATTGATAAGGCCGTCACGTAACGATAAGTTCGATCTTTATGCACTGCACTCCCC",
+    "features": [
+     {
+      "type": "source",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 1,
+        "end": 698,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "organism": [
+        "Synthetic organism"
+       ],
+       "mol_type": [
+        "genomic DNA"
+       ]
+      },
+      "extracted": "TCAGTTGAAATGCCAGCTATGCTAATGGGTTCGCCAGCAGCCTATTTAGCTGCGCCTCTTTTAATGTTGTCTAGTCACAGGATTACCCTTTTTACACCACACGATCGTTCAGGAGGCTTGGGCTTTCTTCAGTTTAGTGCGGCGTTCTAGTGCTCCTTAGGCAAGACTCTCGCAGCTGGCCAATAGTCGCCAAAGGGGGCGCTTGGCCTCCGTCCGGGGCGCTCGGTATTTGTCGGGCTGCTTGCCATTCCTGTTGTATGACGTTGACCCTAACAACGGAGAAGGCAAAGTATAATCCATATCTTGATCTATTACTTAATTGGCTCCACAGAAGAGAAGAAGCTCGGTATTATACTAGAGCGAGCAGTAACTGAGCAGGATGCATGAACCAGATAAGTGTCCCCGCGAAAGCATCAGTTTACCTTAGTTGGGACCAGCTGTTGACATTGAGTGCGTCCTGCTTTGATTTCAATCTCTTGATGCATAGTCTCGCAGCATCAGTCAAATGTGGGCCAGATGATCGGTCAGCTGGTCCGAAGACGGAGCCCGACGCTGCCGCTGTAGATACCGCTCGGAAGCATTCATAGCGACCACATCTAATTAATTTTTTAACGGACGAGTCCACACTCTGTAACCGCCACTGGATTGATAAGGCCGTCACGTAACGATAAGTTCGATCTTTATGCACTGCACTCCCC"
+     },
+     {
+      "type": "CDS",
+      "strand": -1,
+      "parts": [
+       {
+        "start": 198,
+        "end": 218,
+        "strand": -1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene0"
+       ],
+       "locus_tag": [
+        "TEST_00051_0"
+       ],
+       "note": [
+        "conserved beta subunit protein membrane regulator alpha"
+       ],
+       "product": [
+        "protein putative binding beta beta conserved"
+       ],
+       "codon_start": [
+        "1"
+       ],
+       "transl_table": [
+        "1"
+       ],
+       "translation": [
+        "PGRRPSA"
+       ]
+      },
+      "extracted": "CCCGGACGGAGGCCAAGCGCC"
+     },
+     {
+      "type": "gene",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 144,
+        "end": 220,
+        "strand": 1,
+        "partialStart": true,
+        "partialEnd": true
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene1"
+       ],
+       "locus_tag": [
+        "TEST_00051_1"
+       ],
+       "note": [
+        "domain hypothetical protein conserved conserved putative putative domain beta ribosomal putative putative alpha"
+       ],
+       "pseudo": [
+        ""
+       ]
+      },
+      "extracted": "GTTCTAGTGCTCCTTAGGCAAGACTCTCGCAGCTGGCCAATAGTCGCCAAAGGGGGCGCTTGGCCTCCGTCCGGGGC"
+     },
+     {
+      "type": "misc_feature",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 199,
+        "end": 331,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene2"
+       ],
+       "locus_tag": [
+        "TEST_00051_2"
+       ],
+       "note": [
+        "subunit transport ribosomal domain"
+       ]
+      },
+      "extracted": "GCGCTTGGCCTCCGTCCGGGGCGCTCGGTATTTGTCGGGCTGCTTGCCATTCCTGTTGTATGACGTTGACCCTAACAACGGAGAAGGCAAAGTATAATCCATATCTTGATCTATTACTTAATTGGCTCCACAG"
+     },
+     {
+      "type": "CDS",
+      "strand": 1,
+      "parts": [
+       {
+        "start": 437,
+        "end": 565,
+        "strand": 1,
+        "partialStart": false,
+        "partialEnd": false
+       }
+      ],
+      "qualifiers": {
+       "gene": [
+        "gene3"
+       ],
+       "locus_tag": [
+        "TEST_00051_3"
+       ],
+       "note": [
+        "beta transport transport transport hypothetical conserved hypothetical conserved regulator conserved conserved domain beta transport"
+       ],
+       "product": [
+        "binding transport regulator kinase hypothetical domain beta putative kinase protein protein subunit"
+       ],
+       "codon_start": [
+        "1"
+       ],
+       "transl_table": [
+        "1"
+       ],
+       "translation": [
+        "AVDIECVLL*FQSLDA*SRSISQMWAR*SVSWSEDGARRCRCR"
+       ]
+      },
+      "extracted": "GCTGTTGACATTGAGTGCGTCCTGCTTTGATTTCAATCTCTTGATGCATAGTCTCGCAGCATCAGTCAAATGTGGGCCAGATGATCGGTCAGCTGGTCCGAAGACGGAGCCCGACGCTGCCGCTGTAGA"
+     }
+    ]
+   }
+  ]
+ }
+]

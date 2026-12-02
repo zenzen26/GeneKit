@@ -657,6 +657,99 @@ for n_records, names in ((60, ["s1", "s2"]), (80, ["tumour"]), (40, [])):
     }
     vcf_cases.append(parsed)
 
+from Bio.SeqFeature import AfterPosition, BeforePosition, CompoundLocation, FeatureLocation, SeqFeature
+
+WORDS = "putative hypothetical conserved membrane transport protein kinase binding domain subunit ribosomal regulator alpha beta".split()
+
+
+def sentence(n: int) -> str:
+    return " ".join(rng.choice(WORDS) for _ in range(n))
+
+
+def make_genbank_record(i: int):
+    length = rng.randint(300, 1500)
+    seq = random_seq("ACGT", length)
+    rec = SeqRecord(
+        Seq(seq),
+        id=f"TEST{i:05d}.{rng.randint(1, 3)}",
+        name=f"TEST{i:05d}",
+        description=f"Synthetic {sentence(rng.randint(3, 22))}",
+    )
+    rec.annotations = {
+        "molecule_type": "DNA",
+        "topology": rng.choice(["linear", "circular"]),
+        "organism": "Synthetic organism",
+        "date": "01-JAN-2024",
+        "accessions": [f"TEST{i:05d}"],
+        "sequence_version": 1,
+    }
+    rec.features.append(SeqFeature(FeatureLocation(0, length, strand=1), type="source", qualifiers={"organism": ["Synthetic organism"], "mol_type": ["genomic DNA"]}))
+    for k in range(rng.randint(1, 5)):
+        kind = rng.choice(["simple", "complement", "join", "complement_join", "partial"])
+        strand = -1 if kind.startswith("complement") else 1
+        if kind in ("join", "complement_join"):
+            a = rng.randint(0, length // 2 - 40)
+            b = a + rng.randint(9, 60)
+            c = rng.randint(b + 10, length - 30)
+            d = min(length, c + rng.randint(9, 60))
+            location = CompoundLocation([FeatureLocation(a, b, strand=strand), FeatureLocation(c, d, strand=strand)])
+        elif kind == "partial":
+            a = rng.randint(1, length - 50)
+            location = FeatureLocation(BeforePosition(a), AfterPosition(min(length, a + rng.randint(9, 80))), strand=1)
+        else:
+            a = rng.randint(0, length - 40)
+            location = FeatureLocation(a, min(length, a + rng.randint(9, 150)), strand=strand)
+        qualifiers = {"gene": [f"gene{k}"], "locus_tag": [f"TEST_{i:05d}_{k}"], "note": [sentence(rng.randint(2, 30))]}
+        if rng.random() < 0.3:
+            qualifiers["pseudo"] = [""]
+        feature_type = rng.choice(["gene", "CDS", "CDS", "misc_feature"])
+        if feature_type == "CDS":
+            extracted = location.extract(rec.seq)
+            usable = extracted[: 3 * (len(extracted) // 3)]
+            qualifiers["product"] = [sentence(rng.randint(2, 14))]
+            qualifiers["codon_start"] = ["1"]
+            qualifiers["transl_table"] = ["1"]
+            qualifiers["translation"] = [str(usable.translate(table=1, to_stop=False))]
+        rec.features.append(SeqFeature(location, type=feature_type, qualifiers=qualifiers))
+    return rec
+
+
+def load_genbank(text: str) -> list:
+    out = []
+    for r in SeqIO.parse(StringIO(text), "genbank"):
+        out.append({
+            "id": r.id,
+            "name": r.name,
+            "description": r.description,
+            "sequence": str(r.seq),
+            "features": [{
+                "type": f.type,
+                "strand": f.location.strand,
+                "parts": sorted(
+                    [{
+                        "start": int(p.start) + 1,
+                        "end": int(p.end),
+                        "strand": p.strand,
+                        "partialStart": isinstance(p.start, BeforePosition),
+                        "partialEnd": isinstance(p.end, AfterPosition),
+                    } for p in f.location.parts],
+                    key=lambda part: part["start"],
+                ),
+                "qualifiers": {k: list(v) for k, v in f.qualifiers.items()},
+                "extracted": str(f.extract(r.seq)),
+            } for f in r.features],
+        })
+    return out
+
+
+genbank_cases = []
+for group in range(6):
+    records = [make_genbank_record(group * 10 + j) for j in range(rng.randint(1, 3))]
+    buffer = StringIO()
+    SeqIO.write(records, buffer, "genbank")
+    text = buffer.getvalue()
+    genbank_cases.append({"text": text, "records": load_genbank(text)})
+
 dump("dna", dna)
 dump("gc", gc)
 dump("rna", rna)
@@ -684,5 +777,6 @@ dump("splice_introns", splice_intron_cases)
 dump("splice_ranges", splice_range_cases)
 dump("splice_sample", splice_sample)
 dump("vcf", vcf_cases)
+dump("genbank", genbank_cases)
 dump("meta", {"biopython": Bio.__version__, "vcfpy": importlib.metadata.version("vcfpy")})
 print(f"Biopython {Bio.__version__}: wrote fixtures to {OUT}")
