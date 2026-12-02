@@ -1,10 +1,14 @@
 import { useState } from 'react';
 import { SequenceInput } from '../components/sequence/SequenceInput';
+import { hasInput, useInputSources } from '../components/sequence/useInputSources';
 import { SequenceOutput } from '../components/sequence/SequenceOutput';
 import { Button } from '../components/ui/Button';
+import { formatSize } from '../lib/format';
+import { toResult, type ToolResult } from '../lib/toolResult';
+import { useToolJob } from '../lib/useToolJob';
 import { getTool } from '../tools/registry';
 import { PRESETS } from '../workflows/presets';
-import { RecipeError, runRecipe, type Recipe, type StepResult } from '../workflows/runner';
+import { RecipeError, runRecipe, type Recipe } from '../workflows/runner';
 
 const STEP_WORDS = ['First,', 'Then…', 'Finally,'];
 
@@ -14,13 +18,23 @@ function stepWord(index: number, total: number): string {
 }
 
 function RecipeRunner({ recipe }: { recipe: Recipe }) {
-  const [input, setInput] = useState('');
-  const [results, setResults] = useState<StepResult[]>([]);
+  const sources = useInputSources();
+  const [results, setResults] = useState<(ToolResult & { toolId: string })[]>([]);
   const [error, setError] = useState('');
+  const job = useToolJob();
+  const { active } = sources;
 
   function run() {
+    if (!active || !hasInput(active)) return;
+    if (active.kind === 'blob') {
+      setResults([]);
+      setError('');
+      job.start({ kind: 'recipe', steps: recipe.steps }, active.loaded.blob);
+      return;
+    }
+    job.reset();
     try {
-      setResults(runRecipe(recipe.steps, input));
+      setResults(runRecipe(recipe.steps, active.text).map((step) => ({ toolId: step.toolId, ...toResult(step.output) })));
       setError('');
     } catch (e) {
       setResults([]);
@@ -28,21 +42,32 @@ function RecipeRunner({ recipe }: { recipe: Recipe }) {
     }
   }
 
+  const busy = job.state.status === 'reading' || job.state.status === 'running';
+  const shown = job.state.status === 'done' ? job.state.outputs : results;
+  const problem = job.state.status === 'failed' ? job.state.message : job.state.status === 'cancelled' ? 'Cancelled.' : error;
+
   return (
     <section aria-labelledby="recipe-title" className="mt-8 border-t border-rule pt-6">
       <h2 id="recipe-title" className="text-xl font-semibold tracking-tight">{recipe.name}</h2>
       <div className="mt-4 grid gap-6 lg:grid-cols-2 lg:items-start">
         <div className="min-w-0 space-y-4">
-          <SequenceInput value={input} onChange={setInput} onRun={run} />
-          <Button variant="primary" onClick={run} disabled={!input.trim()} className="w-full sm:w-auto">Run Workflow</Button>
-          <div role="alert" className="text-sm text-danger">{error}</div>
+          <SequenceInput sources={sources} onRun={run} />
+          <div className="flex flex-wrap items-center gap-3">
+            <Button variant="primary" onClick={run} disabled={!hasInput(active) || busy} className="w-full sm:w-auto">Run Workflow</Button>
+            {busy && <Button onClick={job.cancel}>Cancel</Button>}
+            <span role="status" className="text-sm text-ink-soft">
+              {job.state.status === 'reading' && `Reading the file… ${formatSize(job.state.bytes)} of ${formatSize(job.state.total)}`}
+              {job.state.status === 'running' && 'Running the workflow…'}
+            </span>
+          </div>
+          <div role="alert" className="text-sm text-danger">{problem}</div>
         </div>
         <div className="min-w-0 space-y-4">
-          {results.map((result, i) => (
+          {shown.map((result, i) => (
             <SequenceOutput
               key={`${result.toolId}-${i}`}
               label={`${i + 1}. ${getTool(result.toolId)?.name ?? result.toolId}`}
-              output={result.output}
+              result={result}
               fixedWidth={getTool(result.toolId)?.fixedWidth}
             />
           ))}

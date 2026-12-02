@@ -1,7 +1,11 @@
 import { useId, useState } from 'react';
 import { SequenceInput } from '../components/sequence/SequenceInput';
+import { hasInput, useInputSources } from '../components/sequence/useInputSources';
 import { SequenceOutput } from '../components/sequence/SequenceOutput';
 import { Button } from '../components/ui/Button';
+import { formatInteger, formatSize } from '../lib/format';
+import { toResult, type ToolResult } from '../lib/toolResult';
+import { useToolJob } from '../lib/useToolJob';
 import { defaultOptions, runTool, type OptionDef, type OptionValue, type Tool } from '../tools/types';
 
 function OptionField({ option, value, onChange }: { option: OptionDef; value: OptionValue; onChange(value: OptionValue): void }) {
@@ -77,17 +81,36 @@ function OptionField({ option, value, onChange }: { option: OptionDef; value: Op
 }
 
 export default function ToolPage({ tool }: { tool: Tool }) {
-  const [input, setInput] = useState('');
+  const sources = useInputSources();
   const [options, setOptions] = useState(() => defaultOptions(tool));
-  const [result, setResult] = useState<{ output: string } | { error: string } | null>(null);
+  const [result, setResult] = useState<{ result: ToolResult } | { error: string } | null>(null);
+  const job = useToolJob();
+  const { active } = sources;
 
   function run() {
+    if (!active || !hasInput(active)) return;
+    if (active.kind === 'blob') {
+      setResult(null);
+      job.start({ kind: 'tool', toolId: tool.id, options }, active.loaded.blob);
+      return;
+    }
+    job.reset();
     try {
-      setResult({ output: runTool(tool, input, options) });
+      setResult({ result: toResult(runTool(tool, active.text, options)) });
     } catch (error) {
       setResult({ error: error instanceof Error ? error.message : String(error) });
     }
   }
+
+  const busy = job.state.status === 'reading' || job.state.status === 'running';
+  const outcome: { result: ToolResult } | { error: string } | null =
+    job.state.status === 'done'
+      ? { result: job.state.outputs[0] }
+      : job.state.status === 'failed'
+        ? { error: job.state.message }
+        : job.state.status === 'cancelled'
+          ? { error: 'Cancelled.' }
+          : result;
 
   return (
     <>
@@ -96,7 +119,7 @@ export default function ToolPage({ tool }: { tool: Tool }) {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2 lg:items-start">
         <div className="min-w-0 space-y-4">
-          <SequenceInput value={input} onChange={setInput} onRun={run} />
+          <SequenceInput sources={sources} onRun={run} />
           {tool.options && (
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               {tool.options.map((option) => (
@@ -109,12 +132,21 @@ export default function ToolPage({ tool }: { tool: Tool }) {
               ))}
             </div>
           )}
-          <Button variant="primary" onClick={run} disabled={!input.trim()} className="w-full sm:w-auto">Run</Button>
-          <div role="alert" className="text-sm text-danger">{result && 'error' in result ? result.error : ''}</div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button variant="primary" onClick={run} disabled={!hasInput(active) || busy} className="w-full sm:w-auto">Run</Button>
+            {busy && <Button onClick={job.cancel}>Cancel</Button>}
+            <span role="status" className="text-sm text-ink-soft">
+              {job.state.status === 'reading' &&
+                `Reading the file… ${formatSize(job.state.bytes)} of ${formatSize(job.state.total)}`}
+              {job.state.status === 'running' && 'Running the tool…'}
+              {job.state.status === 'done' && `Done. The output has ${formatInteger(job.state.outputs[0].characters)} characters.`}
+            </span>
+          </div>
+          <div role="alert" className="text-sm text-danger">{outcome && 'error' in outcome ? outcome.error : ''}</div>
         </div>
         <div className="min-w-0">
-          {result && 'output' in result ? (
-            <SequenceOutput output={result.output} fixedWidth={tool.fixedWidth} />
+          {outcome && 'result' in outcome ? (
+            <SequenceOutput result={outcome.result} fixedWidth={tool.fixedWidth} />
           ) : (
             <p className="hidden pt-8 text-sm text-ink-soft lg:block">
               Output appears here.

@@ -1,30 +1,79 @@
 import { useId, useRef, useState, type DragEvent, type FormEvent, type KeyboardEvent } from 'react';
-import { fetchTextWithLimit } from '../../lib/fetchText';
-import { MAX_INPUT_BYTES, formatBytes } from '../../lib/limits';
+import { readPreview } from '../../core/parse/preview';
+import { fetchBlobWithLimit } from '../../lib/fetchText';
+import { formatSize } from '../../lib/format';
+import { MAX_LARGE_FILE_BYTES } from '../../lib/limits';
 import { Button } from '../ui/Button';
+import type { InputMode, InputSources, LoadedInput } from './useInputSources';
+
+const MODES: readonly { mode: InputMode; label: string }[] = [
+  { mode: 'paste', label: 'Paste' },
+  { mode: 'file', label: 'Load File' },
+  { mode: 'url', label: 'From URL' },
+];
+
+async function toLoaded(name: string, blob: Blob): Promise<LoadedInput> {
+  const { text, truncated } = await readPreview(blob);
+  return { name, size: blob.size, blob, preview: text, previewTruncated: truncated };
+}
+
+function nameFromUrl(rawUrl: string): string {
+  try {
+    const last = new URL(rawUrl.trim()).pathname.split('/').filter(Boolean).pop();
+    return last ? decodeURIComponent(last) : new URL(rawUrl.trim()).hostname;
+  } catch {
+    return 'download';
+  }
+}
+
+function LoadedPanel({ loaded, onRemove, removeLabel }: { loaded: LoadedInput; onRemove(): void; removeLabel: string }) {
+  return (
+    <div className="rounded-md border border-rule bg-card">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule p-3">
+        <p className="min-w-0 text-sm">
+          <span className="font-medium break-all">{loaded.name}</span> <span className="text-ink-soft">· {formatSize(loaded.size)}</span>
+        </p>
+        <Button onClick={onRemove}>{removeLabel}</Button>
+      </div>
+      <pre
+        aria-label={`Preview of ${loaded.name}`}
+        className="max-h-48 overflow-auto p-3 font-mono text-sm break-all whitespace-pre-wrap lg:max-h-64"
+      >
+        {loaded.preview || '(empty file)'}
+      </pre>
+      <p className="border-t border-rule p-3 text-sm text-ink-soft text-pretty">
+        {loaded.previewTruncated ? 'Showing the start of the file. ' : ''}The whole file is read in the background when you run the tool.
+      </p>
+    </div>
+  );
+}
 
 interface SequenceInputProps {
-  value: string;
-  onChange(value: string): void;
+  sources: InputSources;
   onRun?(): void;
 }
 
-export function SequenceInput({ value, onChange, onRun }: SequenceInputProps) {
+export function SequenceInput({ sources, onRun }: SequenceInputProps) {
   const id = useId();
   const fileInput = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState('');
-  const [showUrl, setShowUrl] = useState(false);
   const [url, setUrl] = useState('');
   const [fetching, setFetching] = useState(false);
+  const { mode, setMode, text, setText, file, setFile, url: fetched, setUrl: setFetched } = sources;
 
-  async function load(file: File | undefined) {
-    if (!file) return;
-    if (file.size > MAX_INPUT_BYTES) {
-      setMessage(`${file.name} is larger than ${formatBytes(MAX_INPUT_BYTES)}. Use SeqKit or Biopython for files this big.`);
+  async function load(chosen: File | undefined) {
+    if (!chosen) return;
+    if (chosen.size > MAX_LARGE_FILE_BYTES) {
+      setMessage(`${chosen.name} is larger than ${formatSize(MAX_LARGE_FILE_BYTES)}. Use SeqKit or Biopython for files this big.`);
       return;
     }
     setMessage('');
-    onChange(await file.text());
+    try {
+      setFile(await toLoaded(chosen.name, chosen));
+      setMode('file');
+    } catch (error) {
+      setMessage(`${chosen.name} could not be read: ${error instanceof Error ? error.message : String(error)}`);
+    }
   }
 
   async function loadUrl(event: FormEvent) {
@@ -32,7 +81,7 @@ export function SequenceInput({ value, onChange, onRun }: SequenceInputProps) {
     setFetching(true);
     setMessage('');
     try {
-      onChange(await fetchTextWithLimit(url, MAX_INPUT_BYTES));
+      setFetched(await toLoaded(nameFromUrl(url), await fetchBlobWithLimit(url, MAX_LARGE_FILE_BYTES)));
     } catch (error) {
       setMessage(error instanceof Error ? error.message : String(error));
     } finally {
@@ -50,69 +99,111 @@ export function SequenceInput({ value, onChange, onRun }: SequenceInputProps) {
   }
 
   return (
-    <div>
+    <div onDrop={onDrop} onDragOver={(event) => event.preventDefault()}>
       <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-        <label htmlFor={id} className="text-sm font-medium">Input</label>
-        <div className="flex gap-2">
-          <Button aria-expanded={showUrl} aria-controls={`${id}-url`} onClick={() => setShowUrl((open) => !open)}>
-            From URL…
-          </Button>
-          <Button onClick={() => fileInput.current?.click()}>Load File…</Button>
+        <span id={`${id}-label`} className="text-sm font-medium">Input</span>
+        <div role="group" aria-labelledby={`${id}-label`} className="flex gap-1.5">
+          {MODES.map(({ mode: option, label }) => (
+            <button
+              key={option}
+              type="button"
+              aria-pressed={mode === option}
+              onClick={() => {
+                setMode(option);
+                setMessage('');
+              }}
+              className={`rounded-md border px-3 py-1.5 text-sm font-medium transition-colors ${
+                mode === option ? 'border-ink bg-ink text-white' : 'border-rule bg-card text-ink hover:border-ink'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
-        <input
-          ref={fileInput}
-          type="file"
-          accept=".fa,.fasta,.fna,.fas,.txt,.seq"
-          className="hidden"
-          aria-label="Load a sequence file"
-          onChange={(event) => {
-            void load(event.target.files?.[0]);
-            event.target.value = '';
-          }}
-        />
       </div>
 
-      {showUrl && (
-        <form id={`${id}-url`} onSubmit={(event) => void loadUrl(event)} className="mb-3 rounded-md border border-rule bg-card p-3">
-          <label htmlFor={`${id}-url-field`} className="text-sm font-medium">File URL</label>
-          <div className="mt-1.5 flex gap-2">
-            <input
-              id={`${id}-url-field`}
-              name="url"
-              type="url"
-              inputMode="url"
-              required
-              value={url}
-              onChange={(event) => setUrl(event.target.value)}
-              autoComplete="off"
-              spellCheck={false}
-              placeholder="https://raw.githubusercontent.com/…/sequence.fasta"
-              className="min-w-0 flex-1 rounded-md border border-rule bg-paper px-3 py-2 font-mono text-sm"
-            />
-            <Button type="submit" variant="primary" disabled={fetching || !url.trim()}>
-              {fetching ? 'Fetching…' : 'Fetch'}
-            </Button>
-          </div>
-          <p className="mt-2 text-sm text-ink-soft text-pretty">
-            Your browser requests the link directly from that site, so the site sees the request. It only works for sites
-            that allow cross-origin requests, such as raw GitHub files.
-          </p>
-        </form>
+      {mode === 'paste' && (
+        <>
+          <label htmlFor={id} className="sr-only">Pasted sequence</label>
+          <textarea
+            id={id}
+            name="sequence"
+            value={text}
+            onChange={(event) => setText(event.target.value)}
+            onKeyDown={onKeyDown}
+            spellCheck={false}
+            autoComplete="off"
+            placeholder="Paste a sequence or FASTA, or drop a file here…"
+            className="h-48 w-full resize-y rounded-md border border-rule bg-card p-3 font-mono text-sm break-all lg:h-80"
+          />
+        </>
       )}
 
-      <textarea
-        id={id}
-        name="sequence"
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        onDrop={onDrop}
-        onDragOver={(event) => event.preventDefault()}
-        onKeyDown={onKeyDown}
-        spellCheck={false}
-        autoComplete="off"
-        placeholder="Paste a sequence or FASTA, or drop a file here…"
-        className="h-48 w-full resize-y rounded-md border border-rule bg-card p-3 font-mono text-sm break-all lg:h-80"
-      />
+      {mode === 'file' && (
+        <>
+          <input
+            ref={fileInput}
+            type="file"
+            accept=".fa,.fasta,.fna,.fas,.txt,.seq,.gb,.gbk,.vcf,.nwk,.tree,.gz"
+            className="hidden"
+            aria-label="Load a sequence file"
+            onChange={(event) => {
+              void load(event.target.files?.[0]);
+              event.target.value = '';
+            }}
+          />
+          {file ? (
+            <LoadedPanel loaded={file} onRemove={() => { setFile(null); setMessage(''); }} removeLabel="Remove File" />
+          ) : (
+            <div className="flex flex-col items-start gap-3 rounded-md border border-rule bg-card p-4">
+              <Button variant="primary" onClick={() => fileInput.current?.click()}>Choose a File…</Button>
+              <p className="text-sm text-ink-soft text-pretty">
+                Or drop a file here. FASTA, GenBank, VCF, Newick and plain text work, and so does gzip (.gz). Files are read in
+                the background, so large ones are fine.
+              </p>
+            </div>
+          )}
+        </>
+      )}
+
+      {mode === 'url' && (
+        <>
+          <form onSubmit={(event) => void loadUrl(event)} className="rounded-md border border-rule bg-card p-3">
+            <label htmlFor={`${id}-url-field`} className="text-sm font-medium">File URL</label>
+            <div className="mt-1.5 flex gap-2">
+              <input
+                id={`${id}-url-field`}
+                name="url"
+                type="url"
+                inputMode="url"
+                required
+                value={url}
+                onChange={(event) => setUrl(event.target.value)}
+                autoComplete="off"
+                spellCheck={false}
+                placeholder="https://raw.githubusercontent.com/…/sequence.fasta"
+                className="min-w-0 flex-1 rounded-md border border-rule bg-paper px-3 py-2 font-mono text-sm"
+              />
+              <Button type="submit" variant="primary" disabled={fetching || !url.trim()}>
+                {fetching ? 'Fetching…' : 'Fetch'}
+              </Button>
+            </div>
+            <p className="mt-2 text-sm text-ink-soft text-pretty">
+              Your browser requests the link directly from that site, so the site sees the request. It only works for sites
+              that allow cross-origin requests, such as raw GitHub files.
+            </p>
+          </form>
+          {fetched && (
+            <div className="mt-3">
+              <LoadedPanel loaded={fetched} onRemove={() => { setFetched(null); setMessage(''); }} removeLabel="Remove Download" />
+            </div>
+          )}
+        </>
+      )}
+
+      {mode !== 'paste' && text.trim() !== '' && (
+        <p className="mt-2 text-sm text-ink-soft">Your pasted text is kept. Choose Paste to use it again.</p>
+      )}
       <p role="status" className="mt-1 min-h-5 text-sm text-danger">{message}</p>
     </div>
   );
