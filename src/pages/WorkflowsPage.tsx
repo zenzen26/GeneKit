@@ -79,7 +79,7 @@ export default function WorkflowsPage({ recipeId }: { recipeId?: string }) {
             <a
               href={`#/workflows/${recipe.id}`}
               aria-current={recipe.id === recipeId ? 'true' : undefined}
-              className="ml-auto rounded-md bg-accent px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-strong"
+              className="ml-auto rounded-md bg-ink px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-ink-hover"
             >
               Start
             </a>

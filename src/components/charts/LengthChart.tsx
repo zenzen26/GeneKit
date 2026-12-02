@@ -49,7 +49,7 @@ export function LengthChart({ histogram }: { histogram: [number, number][] }) {
         {bars.map((bar, i) => {
           const height = (bar.count / top) * innerHeight;
           return (
-            <rect key={bar.from} x={MARGIN.left + i * slot + 1} y={MARGIN.top + innerHeight - height} width={Math.max(slot - 2, 1)} height={height} className="fill-accent">
+            <rect key={bar.from} x={MARGIN.left + i * slot + 1} y={MARGIN.top + innerHeight - height} width={Math.max(slot - 2, 1)} height={height} className="fill-ink/75">
               <title>{`${number.format(bar.from)}${bar.to > bar.from ? `–${number.format(bar.to)}` : ''}: ${number.format(bar.count)} reads`}</title>
             </rect>
           );

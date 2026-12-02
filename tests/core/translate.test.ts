@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import translations from '../fixtures/translate.json';
 import tables from '../fixtures/tables.json';
+import aminoAcidCodes from '../fixtures/amino_acid_codes.json';
+import { AMINO_ACIDS } from '../../src/core/tables/aminoAcids';
 import { GENETIC_CODES } from '../../src/core/tables/codons';
 import { translate } from '../../src/core/translate/translate';
 
@@ -44,5 +46,19 @@ describe('genetic code tables match Biopython', () => {
     }
     expect(forward).toEqual(reference.forward);
     expect(stops.sort()).toEqual(reference.stops);
+  });
+});
+
+describe('amino acid table matches Biopython three-letter codes', () => {
+  it('has the same letters and codes', () => {
+    expect(Object.fromEntries(AMINO_ACIDS.map(({ letter, three }) => [letter, three]))).toEqual(
+      Object.fromEntries(Object.entries(aminoAcidCodes).sort(([a], [b]) => a.localeCompare(b))),
+    );
+  });
+
+  it('gives every amino acid a name and covers all amino acids in the standard code', () => {
+    expect(AMINO_ACIDS.every(({ name }) => name.length > 2)).toBe(true);
+    const encoded = new Set(Object.values(GENETIC_CODES.standard.codons).filter((aa) => aa !== '*'));
+    expect(new Set(AMINO_ACIDS.map(({ letter }) => letter))).toEqual(encoded);
   });
 });

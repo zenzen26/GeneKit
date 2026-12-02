@@ -1,6 +1,7 @@
 import { Disclaimer } from './components/layout/Disclaimer';
 import { Sidebar } from './components/layout/Sidebar';
 import { useHashRoute } from './lib/useHashRoute';
+import AboutPage from './pages/AboutPage';
 import FileCheckPage from './pages/FileCheckPage';
 import Home from './pages/Home';
 import ReferencePage from './pages/ReferencePage';
@@ -28,7 +29,8 @@ function Page({ route }: { route: string[] }) {
   }
   if (section === 'file-check') return <FileCheckPage />;
   if (section === 'workflows') return <WorkflowsPage recipeId={id} />;
-  if (section === 'reference') return <ReferencePage />;
+  if (section === 'about') return <AboutPage />;
+  if (section === 'reference') return <ReferencePage codeKey={id} />;
   return <NotFound />;
 }
 

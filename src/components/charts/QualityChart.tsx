@@ -29,7 +29,10 @@ export function QualityChart({ values, capped }: { values: number[]; capped: boo
           </g>
         ))}
         {[20, 30].map((threshold) => (
-          <line key={threshold} x1={MARGIN.left} x2={WIDTH - MARGIN.right} y1={y(threshold)} y2={y(threshold)} className="stroke-ink-soft" strokeWidth={1} strokeDasharray="4 4" />
+          <g key={threshold}>
+            <line x1={MARGIN.left} x2={WIDTH - MARGIN.right} y1={y(threshold)} y2={y(threshold)} className="stroke-ink-soft/60" strokeWidth={1} />
+            <text x={WIDTH - MARGIN.right - 4} y={y(threshold) - 4} textAnchor="end" className="fill-ink-soft text-[11px]">{`Q${threshold}`}</text>
+          </g>
         ))}
         {values.length === 1 ? (
           <circle cx={x(0)} cy={y(values[0])} r={4} className="fill-accent" />
@@ -41,7 +44,7 @@ export function QualityChart({ values, capped }: { values: number[]; capped: boo
         <text x={MARGIN.left + innerWidth / 2} y={HEIGHT - 8} textAnchor="middle" className="fill-ink-soft text-[11px]">Position in read</text>
       </svg>
       <figcaption className="text-sm text-ink-soft">
-        Mean Phred quality by position. Dashed lines mark Q20 and Q30.
+        Mean Phred quality by position. The Q20 and Q30 lines mark 1 error in 100 and 1 in 1,000 bases.
         {capped && ' Only the first 2,000 positions are tracked.'}
       </figcaption>
     </figure>

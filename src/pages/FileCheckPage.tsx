@@ -185,7 +185,7 @@ export default function FileCheckPage() {
         <div
           onDrop={onDrop}
           onDragOver={(event) => event.preventDefault()}
-          className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-dashed border-rule bg-card p-4"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-rule bg-card p-4"
         >
           <div className="min-w-0">
             <p className="text-sm font-medium">{file ? file.name : 'Drop a file here, or choose one'}</p>
@@ -233,7 +233,7 @@ export default function FileCheckPage() {
         <div role="status" aria-live="polite" className="min-h-6 text-sm">
           {state.status === 'running' && (
             <div className="flex items-center gap-3">
-              <progress value={state.task === 'stats' ? percent : undefined} max={100} aria-label="Progress" className="h-2 w-full max-w-md accent-accent" />
+              <progress value={state.task === 'stats' ? percent : undefined} max={100} aria-label="Progress" className="h-2 w-full max-w-md accent-ink" />
               <span className="tabular-nums text-ink-soft">
                 {state.task === 'stats' ? `${percent}%` : 'Reading…'} · {formatSize(state.bytes)} of {formatSize(state.total)}
               </span>

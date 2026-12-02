@@ -8,6 +8,7 @@ import Bio
 from Bio import Align, SeqIO, Restriction
 from Bio.Data import CodonTable
 from Bio.Seq import Seq
+from Bio.Data.IUPACData import protein_letters_1to3
 from Bio.SeqUtils import gc_fraction, molecular_weight, nt_search
 
 OUT = Path(__file__).resolve().parent.parent / "tests" / "fixtures"
@@ -331,6 +332,8 @@ scan_fasta = [
     make_fasta("protein", 12, 20, 200, "ACDEFGHIKLMNPQRSTVWY"),
 ]
 
+amino_acid_codes = {k: v for k, v in sorted(protein_letters_1to3.items()) if k in "ACDEFGHIKLMNPQRSTVWY"}
+
 dump("dna", dna)
 dump("gc", gc)
 dump("rna", rna)
@@ -349,5 +352,6 @@ dump("alignments", alignments)
 dump("mass", mass)
 dump("scan_fastq", scan_fastq)
 dump("scan_fasta", scan_fasta)
+dump("amino_acid_codes", amino_acid_codes)
 dump("meta", {"biopython": Bio.__version__})
 print(f"Biopython {Bio.__version__}: wrote fixtures to {OUT}")

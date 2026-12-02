@@ -14,7 +14,7 @@ function OptionField({ option, value, onChange }: { option: OptionDef; value: Op
           name={option.id}
           checked={value === true}
           onChange={(event) => onChange(event.target.checked)}
-          className="size-4 accent-accent"
+          className="size-4 accent-ink"
         />
         {option.label}
       </label>
@@ -116,7 +116,7 @@ export default function ToolPage({ tool }: { tool: Tool }) {
           {result && 'output' in result ? (
             <SequenceOutput output={result.output} fixedWidth={tool.fixedWidth} />
           ) : (
-            <p className="hidden rounded-md border border-dashed border-rule p-6 text-sm text-ink-soft lg:block">
+            <p className="hidden pt-8 text-sm text-ink-soft lg:block">
               Output appears here.
             </p>
           )}

@@ -1,8 +1,8 @@
 import type { ButtonHTMLAttributes } from 'react';
 
 const VARIANTS = {
-  primary: 'bg-accent text-white hover:bg-accent-strong',
-  secondary: 'border border-rule bg-card text-ink hover:border-accent hover:text-accent-strong',
+  primary: 'bg-ink text-white hover:bg-ink-hover',
+  secondary: 'border border-rule bg-card text-ink hover:border-ink',
 } as const;
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

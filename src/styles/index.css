@@ -4,14 +4,16 @@
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", monospace;
 
-  --color-paper: #fbfaf7;
+  --color-paper: #fafafa;
   --color-card: #ffffff;
-  --color-ink: #1c2420;
-  --color-ink-soft: #55615a;
-  --color-rule: #e3dfd5;
-  --color-accent: #0f766e;
-  --color-accent-strong: #115e59;
-  --color-accent-soft: #e6f4f1;
+  --color-ink: #171717;
+  --color-ink-hover: #404040;
+  --color-ink-soft: #525252;
+  --color-rule: #e5e5e5;
+  --color-soft: #f0f0f0;
+  --color-accent: #1d4ed8;
+  --color-accent-strong: #1e40af;
+  --color-accent-soft: #eff4ff;
   --color-danger: #b42318;
 }
 

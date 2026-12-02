@@ -8,7 +8,7 @@ function NavLink({ href, active, onNavigate, children }: { href: string; active:
       onClick={onNavigate}
       aria-current={active ? 'page' : undefined}
       className={`block rounded-md px-3 py-2 text-sm transition-colors md:py-1.5 ${
-        active ? 'bg-accent-soft font-medium text-accent-strong' : 'text-ink-soft hover:bg-accent-soft/60 hover:text-ink'
+        active ? 'bg-soft font-medium text-ink' : 'text-ink-soft hover:bg-soft hover:text-ink'
       }`}
     >
       {children}
@@ -65,6 +65,7 @@ export function Sidebar({ route }: { route: string[] }) {
           <NavLink href="#/file-check" active={section === 'file-check'} onNavigate={close}>File Check</NavLink>
           <NavLink href="#/workflows" active={section === 'workflows'} onNavigate={close}>Workflows</NavLink>
           <NavLink href="#/reference" active={section === 'reference'} onNavigate={close}>Reference</NavLink>
+          <NavLink href="#/about" active={section === 'about'} onNavigate={close}>About</NavLink>
         </div>
       </div>
     </nav>
