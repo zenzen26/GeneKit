@@ -1,4 +1,4 @@
-export type Kind = 'nucleotide' | 'protein' | 'report' | 'any';
+export type Kind = 'nucleotide' | 'protein' | 'tree' | 'report' | 'any';
 
 export type OptionValue = string | boolean | number;
 
@@ -10,7 +10,7 @@ export type OptionDef =
 
 export type Options = Record<string, OptionValue>;
 
-export type Category = 'Sequence' | 'Central Dogma' | 'Motifs' | 'Alignment' | 'Primers' | 'Formats';
+export type Category = 'Sequence' | 'Central Dogma' | 'Motifs' | 'Alignment' | 'Primers' | 'Phylogeny' | 'Formats';
 
 export interface Tool {
   id: string;

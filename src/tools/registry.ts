@@ -1,10 +1,13 @@
+import { buildTreeTool } from './build-tree';
 import { cleanSequenceTool } from './clean-sequence';
 import { consensusProfileTool } from './consensus-profile';
+import { distanceMatrixTool } from './distance-matrix';
 import { findMotifTool } from './find-motif';
 import { genbankConvertTool } from './genbank-convert';
 import { hammingDistanceTool } from './hamming-distance';
 import { kmerCountsTool } from './kmer-counts';
 import { meltingTempTool } from './melting-temp';
+import { newickInfoTool } from './newick-info';
 import { orfFinderTool } from './orf-finder';
 import { pairwiseAlignmentTool } from './pairwise-alignment';
 import { primerCheckTool } from './primer-check';
@@ -41,11 +44,14 @@ export const TOOLS: readonly Tool[] = [
   consensusProfileTool,
   meltingTempTool,
   primerCheckTool,
+  distanceMatrixTool,
+  buildTreeTool,
+  newickInfoTool,
   vcfViewerTool,
   genbankConvertTool,
 ];
 
-export const CATEGORIES: readonly Category[] = ['Sequence', 'Central Dogma', 'Motifs', 'Alignment', 'Primers', 'Formats'];
+export const CATEGORIES: readonly Category[] = ['Sequence', 'Central Dogma', 'Motifs', 'Alignment', 'Primers', 'Phylogeny', 'Formats'];
 
 const byId = new Map(TOOLS.map((tool) => [tool.id, tool]));
 

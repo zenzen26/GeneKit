@@ -26,6 +26,12 @@ export const PRESETS: readonly Recipe[] = [
     steps: [{ toolId: 'clean-sequence' }, { toolId: 'orf-finder' }, { toolId: 'protein-mass' }],
   },
   {
+    id: 'build-tree-describe',
+    name: 'Build Tree, Describe It',
+    description: 'Build a tree from an alignment, then list its leaves and the distances between them.',
+    steps: [{ toolId: 'build-tree' }, { toolId: 'newick-info' }],
+  },
+  {
     id: 'clean-summarise',
     name: 'Clean and Summarise',
     description: 'Tidy a sequence, then get its type, length, GC content and composition.',

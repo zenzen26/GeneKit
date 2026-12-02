@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { getTool } from '../../src/tools/registry';
 import { runTool } from '../../src/tools/types';
+import { leafDistances, parseNewick } from '../../src/core/phylo/newick';
+import { PRESETS } from '../../src/workflows/presets';
+import { runRecipe } from '../../src/workflows/runner';
 
 const run = (id: string, input: string, options = {}) => runTool(getTool(id)!, input, options);
 
@@ -400,5 +403,85 @@ describe('find-motif with mismatches', () => {
 
   it('rejects an allowance outside 0 to 10', () => {
     expect(() => run('find-motif', 'ACGT', { pattern: 'AC', mismatches: 11 })).toThrow(/Allowed mismatches must be a number between 0 and 10/);
+  });
+});
+
+describe('distance-matrix', () => {
+  const fasta = '>a\nAAAAAAAAAA\n>b\nAAAAAAAAAT\n>c\nAAAAAATTTT';
+
+  it('gives a tab-separated p-distance matrix', () => {
+    expect(run('distance-matrix', fasta)).toBe(
+      ['p-distance, 3 sequences, 10 sites', '', '\ta\tb\tc', 'a\t0.0000\t0.1000\t0.4000', 'b\t0.1000\t0.0000\t0.3000', 'c\t0.4000\t0.3000\t0.0000'].join('\n'),
+    );
+  });
+
+  it('applies the Jukes-Cantor correction and writes NA when it is undefined', () => {
+    expect(run('distance-matrix', fasta, { model: 'jc' })).toContain('a\t0.0000\t0.1073\t');
+    expect(run('distance-matrix', '>a\nAAAA\n>b\nCCCC', { model: 'jc' })).toContain('a\t0.0000\tNA');
+  });
+
+  it('asks for aligned FASTA records', () => {
+    expect(() => run('distance-matrix', 'ACGT')).toThrow(/two sequences as FASTA/);
+    expect(() => run('distance-matrix', '>a\nACGT\n>b\nACG')).toThrow(/aligned to the same length/);
+  });
+});
+
+describe('build-tree', () => {
+  const fasta = '>a\nAAAAAAAAAA\n>b\nAAAAAAAAAT\n>c\nAAAAAATTTT\n>d\nAAAAAAATTT';
+
+  it('gives a Newick tree with every sequence as a leaf', () => {
+    const tree = run('build-tree', fasta, { model: 'p' });
+    expect(tree).toMatch(/^\(.*\);$/);
+    for (const name of ['a', 'b', 'c', 'd']) expect(tree).toMatch(new RegExp(`[(,]${name}:`));
+  });
+
+  it('reproduces the distances exactly for three sequences with neighbour-joining', () => {
+    const tree = run('build-tree', '>a\nAAAAAAAAAA\n>b\nAAAAAAAAAT\n>c\nAAAAAATTTT', { method: 'nj', model: 'p' });
+    const { names, values } = leafDistances(parseNewick(tree));
+    const at = (x: string, y: string) => values[names.indexOf(x)][names.indexOf(y)];
+    expect(at('a', 'b')).toBeCloseTo(0.1, 5);
+    expect(at('a', 'c')).toBeCloseTo(0.4, 5);
+    expect(at('b', 'c')).toBeCloseTo(0.3, 5);
+  });
+
+  it('gives a rooted tree with UPGMA', () => {
+    expect(run('build-tree', '>a\nAAAA\n>b\nAAAT', { method: 'upgma', model: 'p' })).toBe('(a:0.125,b:0.125);');
+  });
+
+  it('explains when Jukes-Cantor cannot be used', () => {
+    expect(() => run('build-tree', '>a\nAAAA\n>b\nCCCC', { model: 'jc' })).toThrow(/too different for the Jukes-Cantor correction.*Try p-distance/);
+  });
+
+  it('feeds the Newick Info tool in a workflow', () => {
+    const results = runRecipe(PRESETS.find((p) => p.id === 'build-tree-describe')!.steps, fasta);
+    expect(results[0].output).toMatch(/;$/);
+    expect(results[1].output).toContain('Leaves: 4');
+  });
+});
+
+describe('newick-info', () => {
+  const tree = '((A:1,B:2)X:3,(C,D:4):5,E:6);';
+
+  it('summarises the tree and lists the leaf distances', () => {
+    const report = run('newick-info', tree);
+    expect(report).toContain('Leaves: 5');
+    expect(report).toContain('Internal nodes: 3');
+    expect(report).toContain('Total branch length: 21');
+    expect(report).toContain('Branches without a length: 1 (counted as 0)');
+    expect(report).toContain('Leaf names: A, B, C, D, E');
+    expect(report).toContain('A\t0\t3\t9\t13\t10');
+  });
+
+  it('skips the distance table for large trees', () => {
+    const big = `(${Array.from({ length: 31 }, (_, i) => `L${i}:1`).join(',')});`;
+    const report = run('newick-info', big);
+    expect(report).toContain('Leaves: 31');
+    expect(report).toContain('distance table is shown for trees with up to 30 leaves');
+    expect(report).not.toContain('Distance between leaves');
+  });
+
+  it('explains a malformed tree', () => {
+    expect(() => run('newick-info', '(A,B')).toThrow(/Newick error at character .*parentheses are closed/);
+    expect(() => run('newick-info', '')).toThrow(/Enter a tree/);
   });
 });
