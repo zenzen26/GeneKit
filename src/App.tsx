@@ -1,13 +1,14 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Disclaimer } from './components/layout/Disclaimer';
 import { Sidebar } from './components/layout/Sidebar';
 import { useHashRoute } from './lib/useHashRoute';
-import AboutPage from './pages/AboutPage';
-import FileCheckPage from './pages/FileCheckPage';
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const FileCheckPage = lazy(() => import('./pages/FileCheckPage'));
 import Home from './pages/Home';
-import { AminoAcidLookupPage, CodonLookupPage } from './pages/LookupPage';
-import ToolPage from './pages/ToolPage';
-import WorkflowsPage from './pages/WorkflowsPage';
+const CodonLookupPage = lazy(() => import('./pages/LookupPage').then((m) => ({ default: m.CodonLookupPage })));
+const AminoAcidLookupPage = lazy(() => import('./pages/LookupPage').then((m) => ({ default: m.AminoAcidLookupPage })));
+const ToolPage = lazy(() => import('./pages/ToolPage'));
+const WorkflowsPage = lazy(() => import('./pages/WorkflowsPage'));
 import { getTool } from './tools/registry';
 
 function NotFound() {
@@ -63,7 +64,9 @@ export default function App() {
         <main id="main-content" tabIndex={-1} className="flex min-w-0 flex-1 flex-col p-4 outline-none sm:p-6 lg:p-10">
           <div className="mx-auto flex w-full max-w-screen-2xl flex-1 flex-col">
             <div className="flex-1">
-              <Page route={route} query={query} onQueryChange={setQuery} />
+              <Suspense fallback={<p role="status" className="text-ink-soft">Loading…</p>}>
+                <Page route={route} query={query} onQueryChange={setQuery} />
+              </Suspense>
             </div>
             <Disclaimer />
           </div>
