@@ -21,7 +21,9 @@ export function detectType(sequence: string): SequenceType {
   const hasT = chars.has('T');
   const hasU = chars.has('U');
   const nucleotideLike = [...chars].every((c) => NUCLEOTIDE_CODES.has(c));
-  const unambiguous = [...sequence].filter((c) => 'ACGTUN'.includes(c)).length / sequence.length;
+  let plain = 0;
+  for (const c of sequence) if ('ACGTUN'.includes(c)) plain++;
+  const unambiguous = plain / sequence.length;
   if (nucleotideLike && unambiguous >= 0.9) return hasT && hasU ? 'unknown' : hasU ? 'rna' : 'dna';
   if ([...chars].every((c) => PROTEIN_CODES.has(c))) return 'protein';
   return 'unknown';
