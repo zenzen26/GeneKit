@@ -134,7 +134,7 @@ export function Sidebar({ route, query, onQueryChange }: SidebarProps) {
               <Heading>More</Heading>
               <NavLink href="#/file-check" active={section === 'file-check'} onNavigate={close}>File Check</NavLink>
               <NavLink href="#/workflows" active={section === 'workflows'} onNavigate={close}>Workflows</NavLink>
-              <NavLink href="#/reference" active={section === 'reference'} onNavigate={close}>Reference</NavLink>
+              <NavLink href="#/lookup" active={section === 'lookup'} onNavigate={close}>Codon or Amino Acid Lookup</NavLink>
             </div>
             <div className="mt-5">
               <Heading>About</Heading>

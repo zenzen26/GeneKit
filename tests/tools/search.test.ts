@@ -42,7 +42,8 @@ describe('search entries', () => {
   });
 
   it('finds the pages as well as the tools', () => {
-    expect(names('codon')).toEqual(expect.arrayContaining(['Reference']));
+    expect(names('codon')).toEqual(expect.arrayContaining(['Codon or Amino Acid Lookup']));
+    expect(names('amino')).toEqual(expect.arrayContaining(['Codon or Amino Acid Lookup']));
     expect(names('chain')).toEqual(expect.arrayContaining(['Workflows']));
   });
 

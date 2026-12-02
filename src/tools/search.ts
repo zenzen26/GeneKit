@@ -11,7 +11,7 @@ export interface Entry {
 export const PAGE_ENTRIES: readonly Entry[] = [
   { id: 'file-check', name: 'File Check', description: 'Statistics, quality and a preview for FASTQ, FASTA and VCF files of any size, plain or gzipped (.gz).', href: '#/file-check', group: 'More' },
   { id: 'workflows', name: 'Workflows', description: 'Chain several tools in a row, such as clean, reverse-complement, translate.', href: '#/workflows', group: 'More' },
-  { id: 'reference', name: 'Reference', description: 'Genetic code and codon tables.', href: '#/reference', group: 'More' },
+  { id: 'lookup', name: 'Codon or Amino Acid Lookup', description: 'Look up a codon or an amino acid by name, three-letter or one-letter code, with codon tables for the standard and mitochondrial genetic codes.', href: '#/lookup', group: 'More' },
 ];
 
 export const ENTRIES: readonly Entry[] = [
