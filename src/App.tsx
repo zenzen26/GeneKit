@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Disclaimer } from './components/layout/Disclaimer';
 import { Sidebar } from './components/layout/Sidebar';
 import { useHashRoute } from './lib/useHashRoute';
@@ -20,9 +21,9 @@ function NotFound() {
   );
 }
 
-function Page({ route }: { route: string[] }) {
+function Page({ route, query, onQueryChange }: { route: string[]; query: string; onQueryChange(query: string): void }) {
   const [section, id] = route;
-  if (!section) return <Home />;
+  if (!section) return <Home query={query} onQueryChange={onQueryChange} />;
   if (section === 'tools') {
     const tool = id ? getTool(id) : undefined;
     return tool ? <ToolPage key={tool.id} tool={tool} /> : <NotFound />;
@@ -36,6 +37,7 @@ function Page({ route }: { route: string[] }) {
 
 export default function App() {
   const route = useHashRoute();
+  const [query, setQuery] = useState('');
   return (
     <>
       <a
@@ -49,11 +51,11 @@ export default function App() {
         Skip to Main Content
       </a>
       <div className="flex min-h-dvh flex-col md:flex-row">
-        <Sidebar route={route} />
+        <Sidebar route={route} query={query} onQueryChange={setQuery} />
         <main id="main-content" tabIndex={-1} className="flex min-w-0 flex-1 flex-col p-4 outline-none sm:p-6 lg:p-10">
           <div className="mx-auto flex w-full max-w-screen-2xl flex-1 flex-col">
             <div className="flex-1">
-              <Page route={route} />
+              <Page route={route} query={query} onQueryChange={setQuery} />
             </div>
             <Disclaimer />
           </div>
