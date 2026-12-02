@@ -186,3 +186,41 @@ describe('consensus-profile', () => {
     );
   });
 });
+
+describe('melting-temp', () => {
+  it('reports Tm, length and GC for nearest-neighbour by default', () => {
+    expect(run('melting-temp', 'GCTAGATCGCTAGGATCCTAGA')).toBe('Tm: 52.0 °C\nLength: 22 bases\nGC content: 50.00%');
+  });
+
+  it('supports the Wallace rule', () => {
+    expect(run('melting-temp', 'ATGCATGC', { method: 'wallace' })).toContain('Tm: 24.0 °C');
+  });
+
+  it('responds to the salt and oligo concentrations', () => {
+    const base = run('melting-temp', 'GCTAGATCGCTAGGATCCTAGA');
+    expect(run('melting-temp', 'GCTAGATCGCTAGGATCCTAGA', { sodiumMm: 150 })).not.toBe(base);
+  });
+
+  it('labels each FASTA record', () => {
+    expect(run('melting-temp', '>fwd\nGCTAGATCGCTAGGATCCTAGA\n>rev\nGATCGCTAGCTAGGCTAGCTAC')).toMatch(/^# fwd\nTm: 52\.0 °C[\s\S]*# rev\nTm: 53\.9 °C/);
+  });
+
+  it('explains unsupported input and bad numbers', () => {
+    expect(() => run('melting-temp', 'ACGN')).toThrow(/Only A, C, G and T/);
+    expect(() => run('melting-temp', 'ACGTACGT', { sodiumMm: 0 })).toThrow(/Sodium \(mM\) must be a number between/);
+  });
+});
+
+describe('primer-check', () => {
+  it('summarises a primer that passes everything', () => {
+    const report = run('primer-check', 'GCTAGATCGCTAGGATCCTAGA');
+    expect(report).toMatch(/^All checks passed\./);
+    expect(report.match(/^OK/gm)).toHaveLength(5);
+  });
+
+  it('counts the checks that need attention', () => {
+    const report = run('primer-check', 'GGGGCCCCGG');
+    expect(report).toMatch(/^5 of 5 checks need attention\./);
+    expect(report).toContain('Check  Length 18 to 30: 10 bases');
+  });
+});

@@ -3,8 +3,10 @@ import { consensusProfileTool } from './consensus-profile';
 import { findMotifTool } from './find-motif';
 import { hammingDistanceTool } from './hamming-distance';
 import { kmerCountsTool } from './kmer-counts';
+import { meltingTempTool } from './melting-temp';
 import { orfFinderTool } from './orf-finder';
 import { pairwiseAlignmentTool } from './pairwise-alignment';
+import { primerCheckTool } from './primer-check';
 import { proteinMassTool } from './protein-mass';
 import { restrictionSitesTool } from './restriction-sites';
 import { reverseComplementTool } from './reverse-complement';
@@ -33,9 +35,11 @@ export const TOOLS: readonly Tool[] = [
   hammingDistanceTool,
   tsTvTool,
   consensusProfileTool,
+  meltingTempTool,
+  primerCheckTool,
 ];
 
-export const CATEGORIES: readonly Category[] = ['Sequence', 'Central Dogma', 'Motifs', 'Alignment'];
+export const CATEGORIES: readonly Category[] = ['Sequence', 'Central Dogma', 'Motifs', 'Alignment', 'Primers'];
 
 const byId = new Map(TOOLS.map((tool) => [tool.id, tool]));
 
