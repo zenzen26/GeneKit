@@ -191,3 +191,45 @@ describe('reading calls', () => {
     expect(isMitoContig('chr1')).toBe(false);
   });
 });
+
+describe('the example file', () => {
+  it('is read cleanly and every REF base matches the rCRS', async () => {
+    const { EXAMPLE_VCF } = await import('../../src/core/mtdna/example');
+    const set = await readMtCalls(EXAMPLE_VCF.split('\n'));
+    expect(set.calls).toHaveLength(13);
+    for (const call of set.calls) expect(annotateCall(call).refMatchesRcrs, `${call.position}`).toBe(true);
+  });
+});
+
+describe('summary and geometry', () => {
+  it('groups allele fractions into bands', async () => {
+    const { fractionBand } = await import('../../src/core/mtdna/summary');
+    expect([1, 0.95, 0.949, 0.1, 0.099, 0, null].map(fractionBand)).toEqual([
+      'homoplasmic', 'homoplasmic', 'heteroplasmic', 'heteroplasmic', 'low-level', 'low-level', 'unknown',
+    ]);
+  });
+
+  it('summarises and exports variants', async () => {
+    const { summarise, variantsToTsv } = await import('../../src/core/mtdna/summary');
+    const { EXAMPLE_VCF } = await import('../../src/core/mtdna/example');
+    const variants = (await readMtCalls(EXAMPLE_VCF.split('\n'))).calls.map(annotateCall);
+    const summary = summarise(variants);
+    expect(summary.total).toBe(13);
+    expect(summary.byBand).toEqual({ homoplasmic: 7, heteroplasmic: 4, 'low-level': 2, unknown: 0 });
+    const tsv = variantsToTsv(variants).split('\n');
+    expect(tsv).toHaveLength(14);
+    expect(tsv[0].split('\t')).toHaveLength(11);
+    expect(tsv.find((row) => row.includes('A3243G'))).toContain('MT-TL1');
+  });
+
+  it('places position 1 at the top and runs clockwise', async () => {
+    const { angleOf, polar } = await import('../../src/core/mtdna/geometry');
+    const top = polar({ x: 0, y: 0 }, 10, angleOf(1));
+    expect(top.x).toBeCloseTo(0);
+    expect(top.y).toBeCloseTo(-10);
+    const bottom = polar({ x: 0, y: 0 }, 10, angleOf(1 + RCRS_LENGTH / 2));
+    expect(bottom.y).toBeCloseTo(10);
+    const quarter = polar({ x: 0, y: 0 }, 10, angleOf(1 + RCRS_LENGTH / 4));
+    expect(quarter.x).toBeCloseTo(10);
+  });
+});
