@@ -51,9 +51,16 @@ Known differences from Biopython:
 
 - A sequence mixing T and U is an error here, because it is almost always a typo.
 - RNA is detected from a U; a sequence without U needs the Alphabet option.
-- Melting temperature models sodium only. Magnesium is not included, so results differ from Biopython when magnesium is used.
 - Restriction sites cover palindromic enzymes only.
 - Primer Check applies common rules of thumb. It is not a substitute for a design tool such as Primer3.
+
+## Limitations
+
+**Melting temperature and magnesium.** Tm is the temperature at which half of a DNA duplex comes apart, and salt raises it. GeneKit lets you set sodium only (default 50 mM). Real PCR buffers also contain magnesium, typically 1.5 to 3 mM, which raises Tm further. If you give Biopython a magnesium value, its answer will be higher than GeneKit's. With no magnesium the two match exactly, as tested on 150 primers. Practically, GeneKit is fine for comparing primers with each other under the same settings. For a real PCR buffer, expect the true Tm to be somewhat higher than shown.
+
+**VCF filters and missing fields.** Suppose you set "Minimum depth 50" and one variant has no depth recorded anywhere (no `DP` in INFO, none in the first sample). GeneKit can't show that it meets the threshold, so it leaves it out instead of guessing. The same applies to allele fraction and to a `.` QUAL. To see those variants, set that filter to 0 (off). This is deliberate: including unknowns would quietly pass variants you meant to filter out.
+
+**GenBank locations.** Each feature has a location string such as `complement(join(100..200,300..400))`. GeneKit understands plain ranges, single bases, partial markers `<` and `>`, `complement(...)`, `join(...)` and `order(...)`. It doesn't understand rarer forms like `bond(...)`, between-base `5^6`, uncertain positions like `10.20`, or references to other records like `J00194.1:100..202`. For those it still shows the original text in the feature table, but it can't work out coordinates. So it can't cut out that feature's sequence, and the proteins option falls back to the file's `/translation` qualifier when there is one.
 
 ## Getting started
 
