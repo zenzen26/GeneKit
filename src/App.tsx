@@ -48,11 +48,13 @@ export default function App() {
       >
         Skip to Main Content
       </a>
-      <div className="min-h-dvh md:flex">
+      <div className="flex min-h-dvh flex-col md:flex-row">
         <Sidebar route={route} />
-        <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 p-4 outline-none sm:p-6 lg:p-10">
-          <div className="mx-auto w-full max-w-screen-2xl">
-            <Page route={route} />
+        <main id="main-content" tabIndex={-1} className="flex min-w-0 flex-1 flex-col p-4 outline-none sm:p-6 lg:p-10">
+          <div className="mx-auto flex w-full max-w-screen-2xl flex-1 flex-col">
+            <div className="flex-1">
+              <Page route={route} />
+            </div>
             <Disclaimer />
           </div>
         </main>
