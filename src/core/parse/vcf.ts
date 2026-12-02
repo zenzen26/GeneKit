@@ -50,7 +50,8 @@ function parseValue(raw: string, def: VcfFieldDef | undefined): VcfValue {
   if (def.type === 'Flag') return true;
   if (raw === '.' && def.number !== '1') return [];
   const values = raw.split(',').map((part) => convert(part, def.type));
-  return def.number === '1' ? values[0] : values;
+  // Some callers (mutserve) declare Number=1 but write one value per allele. Keep them all instead of dropping the rest.
+  return def.number === '1' && values.length === 1 ? values[0] : values;
 }
 
 export function createVcfReader() {

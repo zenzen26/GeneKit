@@ -147,6 +147,26 @@ describe('reading calls', () => {
     ]);
   });
 
+  it('handles mutserve rows where AF is declared as one value but lists one per allele, or is a lone value for the second alt', async () => {
+    const mutserve = [
+      '##fileformat=VCFv4.2',
+      '##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">',
+      '##FORMAT=<ID=AF,Number=1,Type=String,Description="Inferred Allele Frequency of top (non-reference) allele">',
+      '##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Read Depth">',
+      '#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	S1	S2',
+      'chrM	3107	.	N	C,T,G	.	PASS	.	GT:AF:DP	2/1:0.632,0.364:250	0',
+      'chrM	195	.	T	A,C	.	PASS	.	GT:AF:DP	2:0.999:12288	0',
+      'chrM	13789	.	T	C,G	.	PASS	.	GT:AF:DP	0/2:0.01:11778	0',
+    ];
+    const set = await readMtCalls(mutserve);
+    expect(set.calls.map((c) => [c.position, c.alt, c.alleleFraction])).toEqual([
+      [3107, 'C', 0.632],
+      [3107, 'T', 0.364],
+      [195, 'C', 0.999],
+      [13789, 'G', 0.01],
+    ]);
+  });
+
   it('treats a homozygous alternative genotype without a fraction as 100%', async () => {
     const set = await readMtCalls(vcf(['chrM\t73\t.\tA\tG\t.\t.\t.\tGT\t1/1\t0/0']));
     expect(set.calls).toEqual([{ sample: 'S1', position: 73, ref: 'A', alt: 'G', alleleFraction: 1, depth: null, filter: null }]);

@@ -42,16 +42,17 @@ function number(value: VcfValue | undefined): number | null {
   return typeof parsed === 'number' && Number.isFinite(parsed) ? parsed : null;
 }
 
-function pick(value: VcfValue | undefined, altIndex: number): number | null {
+/** One value per alternative allele. A lone value belongs to the alt when there is only one alt to give it to. */
+function pick(value: VcfValue | undefined, altIndex: number, onlyAlt: boolean): number | null {
   if (Array.isArray(value)) return number(value[altIndex] ?? undefined);
-  return altIndex === 0 ? number(value) : null;
+  return altIndex === 0 || onlyAlt ? number(value) : null;
 }
 
-function alleleFractionFor(record: VcfRecord, call: Record<string, VcfValue> | undefined, altIndex: number): number | null {
+function alleleFractionFor(record: VcfRecord, call: Record<string, VcfValue> | undefined, altIndex: number, onlyAlt: boolean): number | null {
   const sources = call ? [call, record.info] : [record.info];
   for (const source of sources) {
     for (const key of FRACTION_KEYS) {
-      const fraction = pick(source[key], altIndex);
+      const fraction = pick(source[key], altIndex, onlyAlt);
       if (fraction !== null) return fraction;
     }
   }
@@ -88,7 +89,8 @@ function callsFromRecord(record: VcfRecord, header: VcfHeader): MtCall[] {
       const call = name ? record.samples[name] : undefined;
       if (name && !call) continue;
       const carried = call ? carriedAlts(call.GT) : null;
-      const fraction = alleleFractionFor(record, call, altIndex);
+      const onlyAlt = record.alt.length === 1 || (carried !== null && carried.size === 1);
+      const fraction = alleleFractionFor(record, call, altIndex, onlyAlt);
       if (carried ? !carried.has(altIndex) : fraction === 0) continue;
       const homozygous = carried !== null && fraction === null && typeof call?.GT === 'string' && !call.GT.includes('0') && !call.GT.includes('.');
       calls.push({
