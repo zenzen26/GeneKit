@@ -1,9 +1,31 @@
-import { alignGlobal, alignLocal, type Alignment } from '../core/align/pairwise';
+import { alignGlobal, alignLocal, alignSemiGlobal, type Alignment } from '../core/align/pairwise';
 import { readFastaRecords } from './applyToRecords';
 import { formatInteger, formatPercent } from '../lib/format';
 import type { Tool } from './types';
 
 const BLOCK = 60;
+
+const MODE_LABELS = {
+  global: 'Global alignment',
+  local: 'Local alignment',
+  fit: 'Fitting alignment',
+  overlap: 'Overlap alignment',
+} as const;
+
+type Mode = keyof typeof MODE_LABELS;
+
+function coveredRegion(alignment: Alignment): { first: [number, number]; second: [number, number] } | null {
+  const { a, b } = alignment;
+  const both = [...a].map((c, i) => c !== '-' && b[i] !== '-');
+  const from = both.indexOf(true);
+  const to = both.lastIndexOf(true);
+  if (from === -1) return null;
+  const letters = (text: string, end: number) => [...text.slice(0, end)].filter((c) => c !== '-').length;
+  return {
+    first: [letters(a, from) + 1, letters(a, to + 1)],
+    second: [letters(b, from) + 1, letters(b, to + 1)],
+  };
+}
 
 function formatBlocks(alignment: Alignment, nameA: string, nameB: string): string {
   const width = Math.max(nameA.length, nameB.length, 1);
@@ -35,7 +57,7 @@ export const pairwiseAlignmentTool: Tool = {
   name: 'Pairwise Alignment',
   category: 'Alignment',
   description:
-    'Aligns two sequences (Needleman-Wunsch for global, Smith-Waterman for local) with a simple match, mismatch and linear gap score. Paste two FASTA records.',
+    'Aligns two sequences with a simple match, mismatch and linear gap score: global (Needleman-Wunsch), local (Smith-Waterman), fitting (the second sequence aligned inside the first, with no penalty for the first sequence overhanging) or overlap (overhang free at both ends, for joining reads). Paste two FASTA records.',
   input: 'any',
   output: 'report',
   fixedWidth: true,
@@ -47,6 +69,8 @@ export const pairwiseAlignmentTool: Tool = {
       choices: [
         { value: 'global', label: 'Global (end to end)' },
         { value: 'local', label: 'Local (best matching region)' },
+        { value: 'fit', label: 'Fitting (second sequence inside the first)' },
+        { value: 'overlap', label: 'Overlap (free ends on both)' },
       ],
       default: 'global',
     },
@@ -58,12 +82,23 @@ export const pairwiseAlignmentTool: Tool = {
     const records = readFastaRecords(input, 2);
     const [first, second] = records;
     const scoring = { match: Number(options.match), mismatch: Number(options.mismatch), gap: Number(options.gap) };
-    const alignment = (options.mode === 'local' ? alignLocal : alignGlobal)(first.sequence, second.sequence, scoring);
+    const requested = String(options.mode);
+    const mode = (requested in MODE_LABELS ? requested : 'global') as Mode;
+    const alignment =
+      mode === 'local'
+        ? alignLocal(first.sequence, second.sequence, scoring)
+        : mode === 'fit'
+          ? alignSemiGlobal(first.sequence, second.sequence, scoring, 'a')
+          : mode === 'overlap'
+            ? alignSemiGlobal(first.sequence, second.sequence, scoring, 'both')
+            : alignGlobal(first.sequence, second.sequence, scoring);
+    const region = mode === 'fit' || mode === 'overlap' ? coveredRegion(alignment) : null;
 
     const columns = alignment.a.length;
     const identical = [...alignment.a].filter((c, i) => c !== '-' && c === alignment.b[i]).length;
     const summary = [
-      `${options.mode === 'local' ? 'Local' : 'Global'} alignment, score ${formatInteger(alignment.score)}`,
+      `${MODE_LABELS[mode]}, score ${formatInteger(alignment.score)}`,
+      region ? `Aligned part: positions ${region.first[0]}-${region.first[1]} of the first sequence, ${region.second[0]}-${region.second[1]} of the second` : '',
       columns ? `Identity: ${formatInteger(identical)}/${formatInteger(columns)} (${formatPercent(identical / columns)})` : 'No matching region.',
       records.length > 2 ? `Aligned the first two of ${records.length} records.` : '',
     ].filter(Boolean);

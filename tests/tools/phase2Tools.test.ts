@@ -357,3 +357,28 @@ describe('vcf-viewer without transversions', () => {
     expect(report).toContain('Ts/Tv of the matching SNVs: not defined (2 transitions, 0 transversions)');
   });
 });
+
+describe('pairwise-alignment semiglobal modes', () => {
+  const fasta = '>text\nTTTACGTTT\n>motif\nACG';
+
+  it('fits the second sequence inside the first and says where', () => {
+    const report = run('pairwise-alignment', fasta, { mode: 'fit' });
+    expect(report).toContain('Fitting alignment, score 6');
+    expect(report).toContain('Aligned part: positions 4-6 of the first sequence, 1-3 of the second');
+    expect(report).toContain('text      1 TTTACGTTT 9\n               |||   \nmotif     1 ---ACG--- 3');
+  });
+
+  it('charges for the overhang in global mode, which fitting does not', () => {
+    expect(run('pairwise-alignment', fasta)).toContain('Global alignment, score -6');
+  });
+
+  it('overlaps two reads end to end', () => {
+    const report = run('pairwise-alignment', '>r1\nAAAACGTACGT\n>r2\nACGTACGTTTT', { mode: 'overlap' });
+    expect(report).toContain('Overlap alignment, score 16');
+    expect(report).toContain('Aligned part: positions 4-11 of the first sequence, 1-8 of the second');
+  });
+
+  it('still labels local mode', () => {
+    expect(run('pairwise-alignment', fasta, { mode: 'local' })).toContain('Local alignment, score 6');
+  });
+});
