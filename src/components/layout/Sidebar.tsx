@@ -23,6 +23,15 @@ function Heading({ children }: { children: string }) {
   return <h2 className="px-3 pb-1 text-xs font-semibold tracking-wider text-ink-soft uppercase">{children}</h2>;
 }
 
+function Group({ heading, children }: { heading: string; children: ReactNode }) {
+  return (
+    <div className="mt-4 border-t border-rule pt-4">
+      <Heading>{heading}</Heading>
+      {children}
+    </div>
+  );
+}
+
 interface SidebarProps {
   route: string[];
   query: string;
@@ -121,29 +130,29 @@ export function Sidebar({ route, query, onQueryChange }: SidebarProps) {
           <>
             <NavLink href="#/" active={!section} onNavigate={close}>Home</NavLink>
             {CATEGORIES.map((category) => (
-              <div key={category} className="mt-5">
-                <Heading>{category}</Heading>
+              <Group key={category} heading={category}>
                 {TOOLS.filter((tool) => tool.category === category).map((tool) => (
                   <NavLink key={tool.id} href={`#/tools/${tool.id}`} active={section === 'tools' && id === tool.id} onNavigate={close}>
                     {tool.name}
                   </NavLink>
                 ))}
-              </div>
+              </Group>
             ))}
-            <div className="mt-5">
-              <Heading>More</Heading>
+            <Group heading="More">
               <NavLink href="#/file-check" active={section === 'file-check'} onNavigate={close}>File Check</NavLink>
               <NavLink href="#/workflows" active={section === 'workflows'} onNavigate={close}>Workflows</NavLink>
-              <NavLink href="#/lookup" active={section === 'lookup'} onNavigate={close}>Codon or Amino Acid Lookup</NavLink>
-            </div>
-            <div className="mt-5">
-              <Heading>About</Heading>
+            </Group>
+            <Group heading="Lookup Tables">
+              <NavLink href="#/codons" active={section === 'codons'} onNavigate={close}>Codon Lookup</NavLink>
+              <NavLink href="#/amino-acids" active={section === 'amino-acids'} onNavigate={close}>Amino Acid Lookup</NavLink>
+            </Group>
+            <Group heading="About">
               {ABOUT_SECTIONS.map(({ id: sectionId, title }) => (
                 <NavLink key={sectionId} href={`#/about/${sectionId}`} active={section === 'about' && (id ?? ABOUT_SECTIONS[0].id) === sectionId} onNavigate={close}>
                   {title}
                 </NavLink>
               ))}
-            </div>
+            </Group>
           </>
         )}
       </div>
