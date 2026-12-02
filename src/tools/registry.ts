@@ -1,5 +1,7 @@
 import { cleanSequenceTool } from './clean-sequence';
+import { consensusProfileTool } from './consensus-profile';
 import { findMotifTool } from './find-motif';
+import { hammingDistanceTool } from './hamming-distance';
 import { kmerCountsTool } from './kmer-counts';
 import { orfFinderTool } from './orf-finder';
 import { pairwiseAlignmentTool } from './pairwise-alignment';
@@ -10,6 +12,7 @@ import { reversePalindromesTool } from './reverse-palindromes';
 import { sequenceInfoTool } from './sequence-info';
 import { sixFrameTool } from './six-frame';
 import { transcribeTool } from './transcribe';
+import { tsTvTool } from './ts-tv';
 import { translateTool } from './translate';
 import type { Category, Tool } from './types';
 
@@ -27,6 +30,9 @@ export const TOOLS: readonly Tool[] = [
   restrictionSitesTool,
   kmerCountsTool,
   pairwiseAlignmentTool,
+  hammingDistanceTool,
+  tsTvTool,
+  consensusProfileTool,
 ];
 
 export const CATEGORIES: readonly Category[] = ['Sequence', 'Central Dogma', 'Motifs', 'Alignment'];

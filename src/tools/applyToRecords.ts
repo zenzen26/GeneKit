@@ -28,3 +28,12 @@ export function applyToRecords(input: string, fn: (sequence: string) => string, 
 export function flatMapRecords(input: string, fn: (record: SequenceRecord) => FastaRecord[]): string {
   return formatFasta(readRecords(input).flatMap(fn));
 }
+
+export function readFastaRecords(input: string, minimum: number): SequenceRecord[] {
+  const records = isFasta(input) ? readRecords(input) : [];
+  if (records.length < minimum) {
+    const count = minimum === 2 ? 'two sequences' : `at least ${minimum} sequences`;
+    throw new Error(`Paste ${count} as FASTA, each starting with a ">" header line.`);
+  }
+  return records;
+}

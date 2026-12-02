@@ -1,5 +1,5 @@
 import { alignGlobal, alignLocal, type Alignment } from '../core/align/pairwise';
-import { readRecords } from './applyToRecords';
+import { readFastaRecords } from './applyToRecords';
 import { formatInteger, formatPercent } from '../lib/format';
 import type { Tool } from './types';
 
@@ -55,10 +55,7 @@ export const pairwiseAlignmentTool: Tool = {
     { id: 'gap', label: 'Gap', type: 'number', default: -2, min: -100, max: 100 },
   ],
   run: (input, options) => {
-    const records = readRecords(input);
-    if (!input.trimStart().startsWith('>') || records.length < 2) {
-      throw new Error('Paste two sequences as FASTA, each starting with a ">" header line.');
-    }
+    const records = readFastaRecords(input, 2);
     const [first, second] = records;
     const scoring = { match: Number(options.match), mismatch: Number(options.mismatch), gap: Number(options.gap) };
     const alignment = (options.mode === 'local' ? alignLocal : alignGlobal)(first.sequence, second.sequence, scoring);

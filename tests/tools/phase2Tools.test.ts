@@ -146,3 +146,43 @@ describe('protein-mass', () => {
     expect(() => run('protein-mass', 'MAXK')).toThrow(/"X" is not a standard amino acid/);
   });
 });
+
+describe('hamming-distance', () => {
+  it('reports the distance, share and positions', () => {
+    expect(run('hamming-distance', '>a\nACGTACGT\n>b\nACCTACGA')).toBe(
+      'a and b\nHamming distance: 2 of 8 positions (25.00%)\nDiffering positions: 3, 8',
+    );
+  });
+
+  it('says nothing about positions when the sequences are identical', () => {
+    expect(run('hamming-distance', '>a\nACGT\n>b\nACGT')).toBe('a and b\nHamming distance: 0 of 4 positions (0.00%)');
+  });
+
+  it('abbreviates a long position list', () => {
+    const report = run('hamming-distance', `>a\n${'A'.repeat(80)}\n>b\n${'C'.repeat(80)}`);
+    expect(report).toContain('and 30 more');
+  });
+
+  it('asks for two FASTA records and equal lengths', () => {
+    expect(() => run('hamming-distance', 'ACGT')).toThrow(/two sequences as FASTA/);
+    expect(() => run('hamming-distance', '>a\nACGT\n>b\nACG')).toThrow(/equal length/);
+  });
+});
+
+describe('ts-tv', () => {
+  it('reports counts and ratio', () => {
+    expect(run('ts-tv', '>a\nAGCT\n>b\nGACA')).toBe('a and b\nTransitions: 2\nTransversions: 1\nTs/Tv ratio: 2.00');
+  });
+
+  it('explains when there are no transversions', () => {
+    expect(run('ts-tv', '>a\nAG\n>b\nGA')).toContain('not defined (no transversions)');
+  });
+});
+
+describe('consensus-profile', () => {
+  it('lists the consensus and one count row per base', () => {
+    expect(run('consensus-profile', '>a\nATCC\n>b\nAGCC\n>c\nATCA')).toBe(
+      'Consensus: ATCC\nA: 3 0 0 1\nC: 0 0 3 2\nG: 0 1 0 0\nT: 0 2 0 0',
+    );
+  });
+});
