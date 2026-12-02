@@ -780,6 +780,29 @@ for i in range(120):
                 "score": semi_aligner(overhang, match, mismatch, gap).score(x, y),
             })
 
+from Bio.Data.IUPACData import ambiguous_dna_values
+
+APPROX_PATTERNS = ["GAATTC", "RAATTY", "ACGTACGT", "GCNNGC", "AAAA", "WSW", "CCGG", "TTGACA"]
+
+
+def windows_with_mismatches(text: str, pattern: str, limit: int = 3) -> list:
+    sets = [ambiguous_dna_values[c] for c in pattern]
+    out = []
+    for start in range(len(text) - len(pattern) + 1):
+        mismatches = sum(1 for k, c in enumerate(text[start:start + len(pattern)]) if c not in sets[k])
+        if mismatches <= limit:
+            out.append([start, mismatches])
+    return out
+
+
+approx_cases = []
+for s in [random_seq("ACGT", rng.randint(1, 250)) for _ in range(50)]:
+    rc = str(Seq(s).reverse_complement())
+    approx_cases.append({
+        "seq": s,
+        "hits": {p: {"forward": windows_with_mismatches(s, p), "reverse": windows_with_mismatches(rc, p)} for p in APPROX_PATTERNS},
+    })
+
 dump("dna", dna)
 dump("gc", gc)
 dump("rna", rna)
@@ -809,5 +832,6 @@ dump("splice_sample", splice_sample)
 dump("vcf", vcf_cases)
 dump("genbank", genbank_cases)
 dump("semiglobal", semiglobal_cases)
+dump("motif_approx", approx_cases)
 dump("meta", {"biopython": Bio.__version__, "vcfpy": importlib.metadata.version("vcfpy")})
 print(f"Biopython {Bio.__version__}: wrote fixtures to {OUT}")
