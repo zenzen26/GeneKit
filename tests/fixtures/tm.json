@@ -1,0 +1,1052 @@
+[
+ {
+  "seq": "CACAAGCGTGTTCATGGAAA",
+  "sodiumMm": 150,
+  "oligoNm": 500,
+  "nn": 60.98604930509197,
+  "wallace": 58.0
+ },
+ {
+  "seq": "GATAGTTCTCAGAGGTACCGGATTCCA",
+  "sodiumMm": 150,
+  "oligoNm": 500,
+  "nn": 66.03948704237933,
+  "wallace": 80.0
+ },
+ {
+  "seq": "CCTGGTTCGCACCCTATAGT",
+  "sodiumMm": 150,
+  "oligoNm": 25,
+  "nn": 58.43623700417629,
+  "wallace": 62.0
+ },
+ {
+  "seq": "AGACTTACACTAGTTCATGGCCCGATCACC",
+  "sodiumMm": 100,
+  "oligoNm": 250,
+  "nn": 67.11804347130072,
+  "wallace": 90.0
+ },
+ {
+  "seq": "CCTTTGGCTTCGCACTAAGTCTAGGTCTTGTGTATTATGGGAGAAGCAGTT",
+  "sodiumMm": 100,
+  "oligoNm": 500,
+  "nn": 73.56568064707056,
+  "wallace": 148.0
+ },
+ {
+  "seq": "AGCGACAGGCCGCGTCAGGGTCGGCGACC",
+  "sodiumMm": 150,
+  "oligoNm": 250,
+  "nn": 81.53233176837017,
+  "wallace": 102.0
+ },
+ {
+  "seq": "TGACAACCTAGCTGACAACAACAAAATCATGATGTAAGGTCGTGATTACCCG",
+  "sodiumMm": 50,
+  "oligoNm": 500,
+  "nn": 69.3027913182002,
+  "wallace": 148.0
+ },
+ {
+  "seq": "AAAAACGGGTGGCATAGGGATGTGCACGCGCTGGTA",
+  "sodiumMm": 150,
+  "oligoNm": 50,
+  "nn": 76.39970311290415,
+  "wallace": 112.0
+ },
+ {
+  "seq": "TGAAGCCGAGAGAGCTTGATCGTAGGGTAAGG",
+  "sodiumMm": 50,
+  "oligoNm": 250,
+  "nn": 65.8223524889354,
+  "wallace": 98.0
+ },
+ {
+  "seq": "TTGA",
+  "sodiumMm": 150,
+  "oligoNm": 250,
+  "nn": -57.115230301557546,
+  "wallace": 10.0
+ },
+ {
+  "seq": "TGCCGGTTTTGACTCAGTCGGTAATGAGGAACAACGGCACACCTTAGGCGAGAC",
+  "sodiumMm": 20,
+  "oligoNm": 50,
+  "nn": 68.8094145275744,
+  "wallace": 166.0
+ },
+ {
+  "seq": "GGCGGACATGCTCCT",
+  "sodiumMm": 50,
+  "oligoNm": 50,
+  "nn": 50.88970782785378,
+  "wallace": 50.0
+ },
+ {
+  "seq": "ACAAGTCATCTCGTCCATCCTTCTACAGAGTTTTCGTGACCC",
+  "sodiumMm": 100,
+  "oligoNm": 500,
+  "nn": 72.09579924776256,
+  "wallace": 124.0
+ },
+ {
+  "seq": "ATCTTCATTTTCTTGTCCAAA",
+  "sodiumMm": 20,
+  "oligoNm": 500,
+  "nn": 45.163161013123215,
+  "wallace": 54.0
+ },
+ {
+  "seq": "CCCAATATTTTTATTAGGCGCGAATAAGAGCCATTGGTGATGAGTGG",
+  "sodiumMm": 50,
+  "oligoNm": 250,
+  "nn": 67.42266133929229,
+  "wallace": 134.0
+ },
+ {
+  "seq": "TGCAG",
+  "sodiumMm": 100,
+  "oligoNm": 500,
+  "nn": -11.564252773190503,
+  "wallace": 16.0
+ },
+ {
+  "seq": "CGGTATTTACCCGTTTAAAAC",
+  "sodiumMm": 50,
+  "oligoNm": 25,
+  "nn": 47.62626930678641,
+  "wallace": 58.0
+ },
+ {
+  "seq": "CACTGCGTAATACTTCCTCAAGACATAGGGAA",
+  "sodiumMm": 150,
+  "oligoNm": 500,
+  "nn": 68.15706543248484,
+  "wallace": 92.0
+ },
+ {
+  "seq": "GAGCCGAATCGAGATCGCACCACAGAAATTCCAAGTTGCCAGG",
+  "sodiumMm": 100,
+  "oligoNm": 250,
+  "nn": 75.04825393491859,
+  "wallace": 132.0
+ },
+ {
+  "seq": "ATACTCAACTCGAATGCATTCCTGGCCTGTTCTTCGACTTCTG",
+  "sodiumMm": 150,
+  "oligoNm": 500,
+  "nn": 74.69269107491408,
+  "wallace": 126.0
+ },
+ {
+  "seq": "ACACAACCTCCGGAACAAATGGGTACTAGGGAGGCGGTTTGGTAGTGGCGTACCG",
+  "sodiumMm": 20,
+  "oligoNm": 500,
+  "nn": 70.97366585990397,
+  "wallace": 172.0
+ },
+ {
+  "seq": "GCCTTAATCAGAGTCAAATT",
+  "sodiumMm": 50,
+  "oligoNm": 25,
+  "nn": 45.376378261553384,
+  "wallace": 54.0
+ },
+ {
+  "seq": "CCGTATTTACA",
+  "sodiumMm": 20,
+  "oligoNm": 25,
+  "nn": 17.72048131385344,
+  "wallace": 30.0
+ },
+ {
+  "seq": "CAGCAAAGTAGGGTATTAGGTCGCTAGACCTGATTCATG",
+  "sodiumMm": 50,
+  "oligoNm": 25,
+  "nn": 63.52238379063215,
+  "wallace": 114.0
+ },
+ {
+  "seq": "AAAGAATCCCACCCGAAGGAGTCGCCTCTCACCGAAACTCACT",
+  "sodiumMm": 50,
+  "oligoNm": 250,
+  "nn": 71.90782987859433,
+  "wallace": 132.0
+ },
+ {
+  "seq": "AGACGGCAACAA",
+  "sodiumMm": 100,
+  "oligoNm": 250,
+  "nn": 43.866628953858594,
+  "wallace": 36.0
+ },
+ {
+  "seq": "CCGTTCGCTTTTTTATAGCTCTCATGTAGTACGCGTCTCTGCGTG",
+  "sodiumMm": 100,
+  "oligoNm": 250,
+  "nn": 73.08647244195828,
+  "wallace": 134.0
+ },
+ {
+  "seq": "CATAATGGGTCGTAACCGATTGCTGTCCAGACTAGTCTCG",
+  "sodiumMm": 20,
+  "oligoNm": 500,
+  "nn": 63.270734821599206,
+  "wallace": 120.0
+ },
+ {
+  "seq": "GAGACTCGATTACGGACGCAAACTGG",
+  "sodiumMm": 50,
+  "oligoNm": 50,
+  "nn": 60.4252824473553,
+  "wallace": 80.0
+ },
+ {
+  "seq": "CTCGTTATGCCGAACACGCAAGTATCCCCGGTCCGTGACGAACACCCCGTTACCG",
+  "sodiumMm": 150,
+  "oligoNm": 50,
+  "nn": 81.7961624481216,
+  "wallace": 176.0
+ },
+ {
+  "seq": "AAGGGGGGCGCCA",
+  "sodiumMm": 100,
+  "oligoNm": 500,
+  "nn": 60.099053188389746,
+  "wallace": 46.0
+ },
+ {
+  "seq": "TTGTCAAATGCCTGATTTTTTACTCGCTGTGGACAGCATAGGGTTTTTGGGGCCGCG",
+  "sodiumMm": 50,
+  "oligoNm": 50,
+  "nn": 73.18043234717749,
+  "wallace": 170.0
+ },
+ {
+  "seq": "TCGAAAGAGCTGGCGGTGCTTGAACTCCCACTAGGTACGACACCCTAGTCCCTCCCCGCT",
+  "sodiumMm": 150,
+  "oligoNm": 500,
+  "nn": 84.52861078430931,
+  "wallace": 192.0
+ },
+ {
+  "seq": "GCTCGCGGAAGGC",
+  "sodiumMm": 50,
+  "oligoNm": 500,
+  "nn": 53.89156224210518,
+  "wallace": 46.0
+ },
+ {
+  "seq": "TCACATACC",
+  "sodiumMm": 150,
+  "oligoNm": 25,
+  "nn": 15.970272227770977,
+  "wallace": 26.0
+ },
+ {
+  "seq": "TTACCCTAAGGCCTATCAAGGAGAAATTGCCTGTATATGCTACCGTATCCACCTGCCTTC",
+  "sodiumMm": 50,
+  "oligoNm": 250,
+  "nn": 71.36218000743435,
+  "wallace": 176.0
+ },
+ {
+  "seq": "ATCGGATGGTAACCCCCGCGCGCTATGATTCCTGGTCCTAATGACTACCAGTTTCATG",
+  "sodiumMm": 100,
+  "oligoNm": 50,
+  "nn": 76.79151156625227,
+  "wallace": 176.0
+ },
+ {
+  "seq": "ATTCAC",
+  "sodiumMm": 100,
+  "oligoNm": 50,
+  "nn": -17.083631109138878,
+  "wallace": 16.0
+ },
+ {
+  "seq": "GCG",
+  "sodiumMm": 150,
+  "oligoNm": 50,
+  "nn": -56.82380478001039,
+  "wallace": 12.0
+ },
+ {
+  "seq": "CTCAGTTGTCATCCCCCAATAGGATTGCAAGT",
+  "sodiumMm": 100,
+  "oligoNm": 250,
+  "nn": 67.53219605315365,
+  "wallace": 94.0
+ },
+ {
+  "seq": "CCCATGGTCCGCCAATCTGTTCATCGTTGAACGTCACAA",
+  "sodiumMm": 150,
+  "oligoNm": 25,
+  "nn": 74.04479222736677,
+  "wallace": 118.0
+ },
+ {
+  "seq": "GAGCACCGGTCATTGGCAAGCTCTAGTTCACGGCATAGTGGCT",
+  "sodiumMm": 50,
+  "oligoNm": 500,
+  "nn": 73.34456200736452,
+  "wallace": 134.0
+ },
+ {
+  "seq": "ATTCCCTCGCAACTTAAGTGGCAGCTCATGTATAG",
+  "sodiumMm": 20,
+  "oligoNm": 500,
+  "nn": 60.72738654758422,
+  "wallace": 102.0
+ },
+ {
+  "seq": "CATCGATA",
+  "sodiumMm": 50,
+  "oligoNm": 25,
+  "nn": 1.758199743669195,
+  "wallace": 22.0
+ },
+ {
+  "seq": "CTGGCCCCATTGTTCTTCCAAAAAGATATATGCCCTCCTCCATGGCAAGACCGATTCCCA",
+  "sodiumMm": 100,
+  "oligoNm": 500,
+  "nn": 78.01200698102332,
+  "wallace": 180.0
+ },
+ {
+  "seq": "GACTCCCCGATCAATGTCTGGTAGTATCACTGTGCCAG",
+  "sodiumMm": 150,
+  "oligoNm": 50,
+  "nn": 72.29548866203493,
+  "wallace": 116.0
+ },
+ {
+  "seq": "CTCG",
+  "sodiumMm": 20,
+  "oligoNm": 50,
+  "nn": -43.78442310886399,
+  "wallace": 14.0
+ },
+ {
+  "seq": "AGTTATATCCAATTCGGCGACGACCGAAACTAGTTCTATTCAGATC",
+  "sodiumMm": 150,
+  "oligoNm": 500,
+  "nn": 72.49489076227343,
+  "wallace": 130.0
+ },
+ {
+  "seq": "GTTAAACGCCCTTCGGGCGCTGTTGCCTTCCGTACTG",
+  "sodiumMm": 20,
+  "oligoNm": 500,
+  "nn": 68.04296250068222,
+  "wallace": 118.0
+ },
+ {
+  "seq": "AGGATCTTGCGGTGCTCGAGTTTCTT",
+  "sodiumMm": 50,
+  "oligoNm": 500,
+  "nn": 63.71054212214108,
+  "wallace": 78.0
+ },
+ {
+  "seq": "TTAGAAGTCTGTCACACGGCAAGCCGATGAGAGTGCTGTGAATAGAAACA",
+  "sodiumMm": 150,
+  "oligoNm": 50,
+  "nn": 75.52864109727363,
+  "wallace": 146.0
+ },
+ {
+  "seq": "AGAGTCATTTTATCATTTTTTTTGCAGAGAACGTCAATTTGC",
+  "sodiumMm": 20,
+  "oligoNm": 50,
+  "nn": 56.92387013348764,
+  "wallace": 110.0
+ },
+ {
+  "seq": "GACAGCTTCCGTTAATAAAATACCTGTAGTCTTATGCAGGGCGGAAGG",
+  "sodiumMm": 20,
+  "oligoNm": 250,
+  "nn": 63.72120897108772,
+  "wallace": 140.0
+ },
+ {
+  "seq": "CATGCATATACGGATGGGTAAATGAGATCTGTTGTACA",
+  "sodiumMm": 100,
+  "oligoNm": 250,
+  "nn": 66.59528710377583,
+  "wallace": 106.0
+ },
+ {
+  "seq": "CACCGCACCTAATCTCAGTCAGAGCCTTATCCATGATCGCCCATTACT",
+  "sodiumMm": 20,
+  "oligoNm": 25,
+  "nn": 64.56114537364613,
+  "wallace": 144.0
+ },
+ {
+  "seq": "ACCCTCCAGGTTTTGGTCCAACTTGCTTG",
+  "sodiumMm": 50,
+  "oligoNm": 50,
+  "nn": 63.47815344155089,
+  "wallace": 88.0
+ },
+ {
+  "seq": "CCCTTCTCTTATCC",
+  "sodiumMm": 20,
+  "oligoNm": 250,
+  "nn": 34.72955429761265,
+  "wallace": 42.0
+ },
+ {
+  "seq": "AAACATCGCACTTCATGTTATAATACTTGAGC",
+  "sodiumMm": 50,
+  "oligoNm": 250,
+  "nn": 58.96032692456038,
+  "wallace": 86.0
+ },
+ {
+  "seq": "GCACTAGGCGAAC",
+  "sodiumMm": 100,
+  "oligoNm": 50,
+  "nn": 44.58722474139131,
+  "wallace": 42.0
+ },
+ {
+  "seq": "CGTTG",
+  "sodiumMm": 50,
+  "oligoNm": 50,
+  "nn": -20.441533946851195,
+  "wallace": 16.0
+ },
+ {
+  "seq": "CGATAGGGAGGACCGATCCTGCTACTGCGCTGAATTACAATTGTGC",
+  "sodiumMm": 20,
+  "oligoNm": 250,
+  "nn": 66.31492357869399,
+  "wallace": 140.0
+ },
+ {
+  "seq": "TTGCTTGTTACATTGAGAACGTCATCATGCTTCATCGTGGTGGCTCGTCGAA",
+  "sodiumMm": 150,
+  "oligoNm": 250,
+  "nn": 77.6447816449695,
+  "wallace": 152.0
+ },
+ {
+  "seq": "GGTAGAGACTGTCTGGATGAGCTCAAGGTCACTAGTTTCCCCGAGGCTGAC",
+  "sodiumMm": 50,
+  "oligoNm": 500,
+  "nn": 72.83959134708869,
+  "wallace": 158.0
+ },
+ {
+  "seq": "ATTCAAGTGAAACC",
+  "sodiumMm": 20,
+  "oligoNm": 250,
+  "nn": 33.71393377733557,
+  "wallace": 38.0
+ },
+ {
+  "seq": "GTCTCCTCACCAACTTTCTTGTGTTCTCCGATGG",
+  "sodiumMm": 100,
+  "oligoNm": 500,
+  "nn": 69.54674783564536,
+  "wallace": 102.0
+ },
+ {
+  "seq": "GCCGCATCCCCGCGGAGGAACAAAACCCATCCCTCCGACGG",
+  "sodiumMm": 150,
+  "oligoNm": 500,
+  "nn": 83.74086457963347,
+  "wallace": 138.0
+ },
+ {
+  "seq": "CTCTAGGCACTCTTTAATATTTGCTA",
+  "sodiumMm": 20,
+  "oligoNm": 50,
+  "nn": 47.210324544218,
+  "wallace": 70.0
+ },
+ {
+  "seq": "CCCCGAGCAACTCACTACTGCACACGGCTTCTTAACTC",
+  "sodiumMm": 100,
+  "oligoNm": 500,
+  "nn": 73.91529729996387,
+  "wallace": 118.0
+ },
+ {
+  "seq": "GAATACAGTTTGCAAAAAATGCCTAAAGGTCAATTT",
+  "sodiumMm": 150,
+  "oligoNm": 25,
+  "nn": 64.12936028668037,
+  "wallace": 94.0
+ },
+ {
+  "seq": "ACATGTGGCTAATTCTATAAGAAGG",
+  "sodiumMm": 100,
+  "oligoNm": 25,
+  "nn": 54.21104615427083,
+  "wallace": 68.0
+ },
+ {
+  "seq": "TCGGGCTGTGTGTACCCTCACTTTACTGGTTTTACGG",
+  "sodiumMm": 50,
+  "oligoNm": 250,
+  "nn": 68.21772911154335,
+  "wallace": 112.0
+ },
+ {
+  "seq": "AACAGTTGCCAGGCAACTTGCACTAGTGAATGGCGAAATAAATCTTTATTC",
+  "sodiumMm": 50,
+  "oligoNm": 500,
+  "nn": 68.53120572270603,
+  "wallace": 142.0
+ },
+ {
+  "seq": "TCGCTCAGAAATTCGATCCAATCGAGGTAGTGCTAAGGTTTTTA",
+  "sodiumMm": 20,
+  "oligoNm": 250,
+  "nn": 61.91958725278283,
+  "wallace": 124.0
+ },
+ {
+  "seq": "TACCTGCCCACGGAGAGACATGGA",
+  "sodiumMm": 20,
+  "oligoNm": 500,
+  "nn": 59.635057345112614,
+  "wallace": 76.0
+ },
+ {
+  "seq": "CGGACGGCTGTTGCCTTCGCG",
+  "sodiumMm": 50,
+  "oligoNm": 500,
+  "nn": 67.2561902463446,
+  "wallace": 72.0
+ },
+ {
+  "seq": "GCCAAGCTAGAATTGGCAAGGTTGGG",
+  "sodiumMm": 100,
+  "oligoNm": 50,
+  "nn": 64.76527881204589,
+  "wallace": 80.0
+ },
+ {
+  "seq": "AATGATTGTGGAGAGGACGCAGCCGTTTACGCAGAAGTGCAGACT",
+  "sodiumMm": 150,
+  "oligoNm": 25,
+  "nn": 76.59924203376067,
+  "wallace": 136.0
+ },
+ {
+  "seq": "CGTCGTAAGCACATGGAGCTTGACCGAAGTATACATAGTAC",
+  "sodiumMm": 20,
+  "oligoNm": 500,
+  "nn": 62.082658291683686,
+  "wallace": 120.0
+ },
+ {
+  "seq": "CATGTC",
+  "sodiumMm": 100,
+  "oligoNm": 250,
+  "nn": -5.728099447328873,
+  "wallace": 18.0
+ },
+ {
+  "seq": "ACTCGCACTCA",
+  "sodiumMm": 50,
+  "oligoNm": 250,
+  "nn": 37.57981514379469,
+  "wallace": 34.0
+ },
+ {
+  "seq": "CCAGCCAGTTGGCGTTGTATATAAATGTCGAGTGTAATAG",
+  "sodiumMm": 150,
+  "oligoNm": 500,
+  "nn": 70.885163635303,
+  "wallace": 114.0
+ },
+ {
+  "seq": "TCTCCGCTCATCAATCTGTTAAGATGTCATGCAAACACTGCGCGGTCGTAACCCCGT",
+  "sodiumMm": 50,
+  "oligoNm": 25,
+  "nn": 73.35663745275895,
+  "wallace": 172.0
+ },
+ {
+  "seq": "GTGGGGGCTGACCCTAGAAGTAGAATGGTTAAGGGGCGAAA",
+  "sodiumMm": 20,
+  "oligoNm": 250,
+  "nn": 65.51172004460977,
+  "wallace": 126.0
+ },
+ {
+  "seq": "ACATTTGCCCTCGCTCGGCAGACCCTCTGCCTATAGGTTCGTACCAT",
+  "sodiumMm": 20,
+  "oligoNm": 50,
+  "nn": 67.95507337687815,
+  "wallace": 146.0
+ },
+ {
+  "seq": "GCTAAGGAGGAGAATAGCTACGA",
+  "sodiumMm": 100,
+  "oligoNm": 50,
+  "nn": 57.29663850270225,
+  "wallace": 68.0
+ },
+ {
+  "seq": "CAGTAAACCTAAACCAATAGCGTATGATTAAAAGATGGCTTGGTCCCGTCGGGGAG",
+  "sodiumMm": 100,
+  "oligoNm": 500,
+  "nn": 74.73749222734455,
+  "wallace": 164.0
+ },
+ {
+  "seq": "CTATTTACCGCTAGTCGATGGTTCGTAAATTTTTTACGAGAGTTCCCGACCCAAT",
+  "sodiumMm": 50,
+  "oligoNm": 500,
+  "nn": 69.32822866667243,
+  "wallace": 156.0
+ },
+ {
+  "seq": "GCAGCGCCTCCAACCAC",
+  "sodiumMm": 20,
+  "oligoNm": 250,
+  "nn": 55.24449831097769,
+  "wallace": 58.0
+ },
+ {
+  "seq": "TTTCACCATTGATATGCATAGCTCTGCGG",
+  "sodiumMm": 100,
+  "oligoNm": 500,
+  "nn": 66.07179947333009,
+  "wallace": 84.0
+ },
+ {
+  "seq": "ACAAGAGGCTTACCCCCCGCCAGCTATCCCCTTATGA",
+  "sodiumMm": 20,
+  "oligoNm": 50,
+  "nn": 64.78283016235468,
+  "wallace": 116.0
+ },
+ {
+  "seq": "GTCCCGAAATCCGAGACGGGCGCTGCAAGGTGTCCCTCAGTGGTATTAGCA",
+  "sodiumMm": 50,
+  "oligoNm": 250,
+  "nn": 75.94074055211138,
+  "wallace": 162.0
+ },
+ {
+  "seq": "AATGTTGTGACACATTGCGAGCAAGGGAAATTCCAATTACAATATAACAAAC",
+  "sodiumMm": 150,
+  "oligoNm": 50,
+  "nn": 71.40722685163098,
+  "wallace": 140.0
+ },
+ {
+  "seq": "GTTAACTTCTGCCATTTCGCAATACGGCCAAAGCTACACTCTTAACAATTGATAGCCC",
+  "sodiumMm": 150,
+  "oligoNm": 25,
+  "nn": 75.00937606433388,
+  "wallace": 166.0
+ },
+ {
+  "seq": "GCTTCTCCTCCAACGCGAGAACTGTAGCATTGCACTCG",
+  "sodiumMm": 20,
+  "oligoNm": 500,
+  "nn": 66.05107013089753,
+  "wallace": 118.0
+ },
+ {
+  "seq": "TTTGTACTGTGGC",
+  "sodiumMm": 100,
+  "oligoNm": 500,
+  "nn": 44.16560596604262,
+  "wallace": 38.0
+ },
+ {
+  "seq": "CTTCAACTATGTC",
+  "sodiumMm": 150,
+  "oligoNm": 500,
+  "nn": 39.02040826359212,
+  "wallace": 36.0
+ },
+ {
+  "seq": "AATCTAGTACAACACCCTCTCACTTGATGT",
+  "sodiumMm": 50,
+  "oligoNm": 25,
+  "nn": 57.46964832214235,
+  "wallace": 84.0
+ },
+ {
+  "seq": "CAGAG",
+  "sodiumMm": 150,
+  "oligoNm": 250,
+  "nn": -20.146729883515917,
+  "wallace": 16.0
+ },
+ {
+  "seq": "TCTCCACTCTCTGGATCTCTTTCCTGGACTCAGACTCCTA",
+  "sodiumMm": 150,
+  "oligoNm": 250,
+  "nn": 73.41379468908889,
+  "wallace": 120.0
+ },
+ {
+  "seq": "CGTATCTGGGCTTTCGCAAGAGGCGCGCCGTTATGTC",
+  "sodiumMm": 50,
+  "oligoNm": 50,
+  "nn": 70.84863320931743,
+  "wallace": 118.0
+ },
+ {
+  "seq": "ACGCGCGTACATACTTACTGTTATCACCCGGCACAAGACCCCATAATCTGAGAGT",
+  "sodiumMm": 20,
+  "oligoNm": 500,
+  "nn": 68.08153027724228,
+  "wallace": 164.0
+ },
+ {
+  "seq": "TACATATAATGTTCCCCCGACCCATCATAACCCCAATAGGTTTTT",
+  "sodiumMm": 50,
+  "oligoNm": 500,
+  "nn": 66.60757432359333,
+  "wallace": 126.0
+ },
+ {
+  "seq": "ATGAACAAGTGGAATACTTCGTATAGTTCCGCCAAGACGCACTGGGA",
+  "sodiumMm": 150,
+  "oligoNm": 250,
+  "nn": 76.09253172062017,
+  "wallace": 138.0
+ },
+ {
+  "seq": "ATTCCAAACTTCCTTAGTAGGCAATGG",
+  "sodiumMm": 150,
+  "oligoNm": 25,
+  "nn": 61.045166335418514,
+  "wallace": 76.0
+ },
+ {
+  "seq": "CCGTATCTATGGATATGGGGGCGGGGGGCCGCGTACCCCTACTCTAGGTTATGAGT",
+  "sodiumMm": 150,
+  "oligoNm": 50,
+  "nn": 80.9615374275939,
+  "wallace": 178.0
+ },
+ {
+  "seq": "GATGACTTAATTA",
+  "sodiumMm": 50,
+  "oligoNm": 500,
+  "nn": 28.202975637931956,
+  "wallace": 32.0
+ },
+ {
+  "seq": "CAAGAACTTATCGTCGCGTGGGCGCGCGGTCCG",
+  "sodiumMm": 100,
+  "oligoNm": 500,
+  "nn": 77.69831225627888,
+  "wallace": 110.0
+ },
+ {
+  "seq": "GAGGGACCTAAGTAATTAGTGTTGAAATACTGTAGAGGCACTTGGGAATCC",
+  "sodiumMm": 50,
+  "oligoNm": 250,
+  "nn": 67.31588075306183,
+  "wallace": 146.0
+ },
+ {
+  "seq": "GGGGGAGGTTCGGACACAGAAAGGATGACGCCGTAGATTG",
+  "sodiumMm": 150,
+  "oligoNm": 250,
+  "nn": 77.12228734256962,
+  "wallace": 126.0
+ },
+ {
+  "seq": "AATTATCCCCAGGAATATAATGGGA",
+  "sodiumMm": 20,
+  "oligoNm": 25,
+  "nn": 46.36714648276512,
+  "wallace": 68.0
+ },
+ {
+  "seq": "TTACC",
+  "sodiumMm": 20,
+  "oligoNm": 25,
+  "nn": -42.959447953504366,
+  "wallace": 14.0
+ },
+ {
+  "seq": "TAGCCTCGAGAGTTCT",
+  "sodiumMm": 150,
+  "oligoNm": 25,
+  "nn": 49.06357536641144,
+  "wallace": 48.0
+ },
+ {
+  "seq": "CCGAATTAGTAGCCGCTAAAAGTGCAGTTGTAATCG",
+  "sodiumMm": 150,
+  "oligoNm": 25,
+  "nn": 68.31031980036954,
+  "wallace": 104.0
+ },
+ {
+  "seq": "CCGCTAAAGAGCGACTCCTTTCAGAAATTACCATCCGCTTCGCGGCATACAG",
+  "sodiumMm": 20,
+  "oligoNm": 50,
+  "nn": 67.13938613669347,
+  "wallace": 158.0
+ },
+ {
+  "seq": "GTTCACGGATGGAGATATGCGCCGCCCGTCTTCTTTGGTAAGACTGC",
+  "sodiumMm": 150,
+  "oligoNm": 250,
+  "nn": 78.92227943695701,
+  "wallace": 146.0
+ },
+ {
+  "seq": "CCTTCATTAGCCGACCGCAAACCGCCCCAGGAGCC",
+  "sodiumMm": 150,
+  "oligoNm": 25,
+  "nn": 77.6712995903124,
+  "wallace": 116.0
+ },
+ {
+  "seq": "TTACTTCAGAGCTGGGATATCGTGA",
+  "sodiumMm": 50,
+  "oligoNm": 50,
+  "nn": 55.90876948316475,
+  "wallace": 72.0
+ },
+ {
+  "seq": "TACTCCCTCGATGGATTTTGCATACGCGATGTCGTAAACCTCAAGTGTAA",
+  "sodiumMm": 150,
+  "oligoNm": 25,
+  "nn": 74.0868535184278,
+  "wallace": 144.0
+ },
+ {
+  "seq": "ATAGGCTACGCAATTGTGGGATAGACCCGTGTACGGG",
+  "sodiumMm": 150,
+  "oligoNm": 50,
+  "nn": 73.67992984897393,
+  "wallace": 114.0
+ },
+ {
+  "seq": "ATCATTTGGATACGTTAGTCTAGCACGTCAAGCAAGGACCCGCAAA",
+  "sodiumMm": 20,
+  "oligoNm": 25,
+  "nn": 63.61292101990773,
+  "wallace": 134.0
+ },
+ {
+  "seq": "AAAGATTTTAGTTTGATTGAGACTACTCTGTCTAGCCGGCGAATGCTTC",
+  "sodiumMm": 150,
+  "oligoNm": 500,
+  "nn": 73.67285192333975,
+  "wallace": 138.0
+ },
+ {
+  "seq": "ATTTGGGAGTAAGAGCCTGATCTTTCGCCGTAACGTCGACGAGCTGGTGGCGC",
+  "sodiumMm": 100,
+  "oligoNm": 250,
+  "nn": 79.36260517469287,
+  "wallace": 166.0
+ },
+ {
+  "seq": "GTCTACACCCACATTGCGTAAGAGT",
+  "sodiumMm": 150,
+  "oligoNm": 500,
+  "nn": 65.80876057655763,
+  "wallace": 74.0
+ },
+ {
+  "seq": "ATAACGGTGGTCAGCAGTT",
+  "sodiumMm": 150,
+  "oligoNm": 500,
+  "nn": 60.74211745794207,
+  "wallace": 56.0
+ },
+ {
+  "seq": "TCCGATTTCG",
+  "sodiumMm": 50,
+  "oligoNm": 50,
+  "nn": 25.521528018637355,
+  "wallace": 30.0
+ },
+ {
+  "seq": "ACCTGTTGACTGGGGCTCTGTTGTGGTCGATG",
+  "sodiumMm": 50,
+  "oligoNm": 25,
+  "nn": 66.24883018773443,
+  "wallace": 100.0
+ },
+ {
+  "seq": "GGGACTAAGTGTCCTTGGCGAATATGTACTCCCGCTAGCCACAG",
+  "sodiumMm": 100,
+  "oligoNm": 50,
+  "nn": 73.51077701373697,
+  "wallace": 136.0
+ },
+ {
+  "seq": "TGTTGCGCTTGGGTAATTATTGTAAGGCTCGGATTGTTGTCG",
+  "sodiumMm": 150,
+  "oligoNm": 50,
+  "nn": 73.0099588865682,
+  "wallace": 122.0
+ },
+ {
+  "seq": "TACACAAATACAGATAGAGCTTCACCATACAGACAGTATGTCGGGCCGACT",
+  "sodiumMm": 20,
+  "oligoNm": 250,
+  "nn": 64.65155001125811,
+  "wallace": 148.0
+ },
+ {
+  "seq": "ATTTGG",
+  "sodiumMm": 100,
+  "oligoNm": 250,
+  "nn": -11.735166992307768,
+  "wallace": 16.0
+ },
+ {
+  "seq": "CCTATCCAAAAGTTACGTGGGATA",
+  "sodiumMm": 150,
+  "oligoNm": 25,
+  "nn": 57.629347248518,
+  "wallace": 68.0
+ },
+ {
+  "seq": "TCCA",
+  "sodiumMm": 20,
+  "oligoNm": 250,
+  "nn": -55.857737352648655,
+  "wallace": 12.0
+ },
+ {
+  "seq": "CCTGATAGGGGAGTACACTCTCATAACCACGCTTCTCTGGTTA",
+  "sodiumMm": 100,
+  "oligoNm": 25,
+  "nn": 70.03358315031988,
+  "wallace": 128.0
+ },
+ {
+  "seq": "TACCGGAGGAGTTG",
+  "sodiumMm": 20,
+  "oligoNm": 500,
+  "nn": 41.9851288100146,
+  "wallace": 44.0
+ },
+ {
+  "seq": "ACCGCTACG",
+  "sodiumMm": 150,
+  "oligoNm": 250,
+  "nn": 35.41902814916108,
+  "wallace": 30.0
+ },
+ {
+  "seq": "CCAGTACGGCGTTGCCGGAGATTTAAGCGCACCCGAAGATACAGGA",
+  "sodiumMm": 20,
+  "oligoNm": 500,
+  "nn": 69.51073866018334,
+  "wallace": 144.0
+ },
+ {
+  "seq": "GCTTGCCG",
+  "sodiumMm": 100,
+  "oligoNm": 500,
+  "nn": 32.44487383099437,
+  "wallace": 28.0
+ },
+ {
+  "seq": "GAAAACACATAGAGGAACCGACG",
+  "sodiumMm": 20,
+  "oligoNm": 500,
+  "nn": 53.027895581649375,
+  "wallace": 68.0
+ },
+ {
+  "seq": "CCAAGTGCAGAGTCAGCTAAATGCATAAAGGTCGCTATTA",
+  "sodiumMm": 20,
+  "oligoNm": 500,
+  "nn": 61.433409748837505,
+  "wallace": 114.0
+ },
+ {
+  "seq": "GTGCACGTTTTCGGGCATCTCGCAGCCCATTTCTCGT",
+  "sodiumMm": 150,
+  "oligoNm": 500,
+  "nn": 78.54325898484421,
+  "wallace": 116.0
+ },
+ {
+  "seq": "TCACTGT",
+  "sodiumMm": 50,
+  "oligoNm": 250,
+  "nn": 3.4754324511807795,
+  "wallace": 20.0
+ },
+ {
+  "seq": "CGCTCGTGCCAGCTTTCGGGCTACATGAACGCCCAACGCTAGATTCT",
+  "sodiumMm": 50,
+  "oligoNm": 500,
+  "nn": 75.45681729000643,
+  "wallace": 148.0
+ },
+ {
+  "seq": "CTGGTAATAATCAATTTCACAGGTGCTTATGATGCCTCCTCCTGATCTG",
+  "sodiumMm": 150,
+  "oligoNm": 500,
+  "nn": 73.64946324712417,
+  "wallace": 140.0
+ },
+ {
+  "seq": "CAAGATCAAATGGAATTTTAATACCCTTGGCGGAG",
+  "sodiumMm": 50,
+  "oligoNm": 250,
+  "nn": 62.03831528866493,
+  "wallace": 98.0
+ },
+ {
+  "seq": "TCCACTTTCGTCATATTAGAAGCTTCAATAATTCACGCAGAAAAAAT",
+  "sodiumMm": 150,
+  "oligoNm": 50,
+  "nn": 68.97129326648053,
+  "wallace": 124.0
+ },
+ {
+  "seq": "AACAAGGT",
+  "sodiumMm": 100,
+  "oligoNm": 500,
+  "nn": 16.220029735494677,
+  "wallace": 22.0
+ },
+ {
+  "seq": "GCTG",
+  "sodiumMm": 20,
+  "oligoNm": 500,
+  "nn": -33.83345059986007,
+  "wallace": 14.0
+ },
+ {
+  "seq": "ACTGCGGGGCACCTACTTACCTGATC",
+  "sodiumMm": 100,
+  "oligoNm": 500,
+  "nn": 68.62164782576912,
+  "wallace": 82.0
+ },
+ {
+  "seq": "GGACAAAGGGATCTCCTCCCGATGATACGAGCCTTCGAATACCGCACCTCTCCGCCAC",
+  "sodiumMm": 50,
+  "oligoNm": 500,
+  "nn": 76.4218384455811,
+  "wallace": 184.0
+ },
+ {
+  "seq": "GTTCTGACTCAATACAGGCGCGGCACCCTACTCAATTTATCG",
+  "sodiumMm": 150,
+  "oligoNm": 250,
+  "nn": 74.77141432787295,
+  "wallace": 126.0
+ }
+]

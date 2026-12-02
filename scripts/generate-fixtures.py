@@ -13,7 +13,7 @@ from Bio.SeqRecord import SeqRecord
 from Bio.Data import CodonTable
 from Bio.Seq import Seq
 from Bio.Data.IUPACData import protein_letters_1to3
-from Bio.SeqUtils import gc_fraction, molecular_weight, nt_search
+from Bio.SeqUtils import MeltingTemp, gc_fraction, molecular_weight, nt_search
 
 OUT = Path(__file__).resolve().parent.parent / "tests" / "fixtures"
 rng = random.Random(42)
@@ -372,6 +372,19 @@ for _ in range(60):
         "consensus": str(m.consensus),
     })
 
+tm_cases = []
+for _ in range(150):
+    primer = random_seq("ACGT", rng.randint(2, 60))
+    sodium = rng.choice([20, 50, 100, 150])
+    conc = rng.choice([25, 50, 250, 500])
+    tm_cases.append({
+        "seq": primer,
+        "sodiumMm": sodium,
+        "oligoNm": conc,
+        "nn": MeltingTemp.Tm_NN(primer, Na=sodium, dnac1=conc, dnac2=conc),
+        "wallace": MeltingTemp.Tm_Wallace(primer),
+    })
+
 dump("dna", dna)
 dump("gc", gc)
 dump("rna", rna)
@@ -394,5 +407,6 @@ dump("amino_acid_codes", amino_acid_codes)
 dump("hamming", hamming_cases)
 dump("tstv", tstv_cases)
 dump("profile", profile_cases)
+dump("tm", tm_cases)
 dump("meta", {"biopython": Bio.__version__})
 print(f"Biopython {Bio.__version__}: wrote fixtures to {OUT}")
