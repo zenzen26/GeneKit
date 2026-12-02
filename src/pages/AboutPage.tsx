@@ -5,13 +5,11 @@ import { CONTRIBUTING_URL, GITHUB_PROFILE_URL, ISSUES_URL, NEW_ISSUE_URL, PORTFO
 type Status = 'Next' | 'Later' | 'Exploring';
 
 const ROADMAP: readonly { status: Status; title: string; detail: string }[] = [
-  { status: 'Next', title: 'VCF viewer and filters', detail: 'Read a VCF into a readable table and filter by quality, depth and allele frequency.' },
-  { status: 'Next', title: 'GenBank to FASTA', detail: 'Convert a GenBank file and list its features.' },
-  { status: 'Next', title: 'Mitochondrial heteroplasmy map', detail: 'A circular mtDNA map with variants coloured by allele fraction.' },
-  { status: 'Later', title: 'RNA splicing', detail: 'Remove introns given coordinates or intron sequences.' },
-  { status: 'Later', title: 'More everyday checks', detail: 'Hamming distance, transition/transversion ratio, consensus and profile matrix.' },
-  { status: 'Later', title: 'Melting temperature and primer checks', detail: 'Tm and a basic primer sanity check.' },
+  { status: 'Next', title: 'Mitochondrial heteroplasmy map', detail: 'A circular mtDNA map with variants coloured by allele fraction, built on the VCF reader.' },
+  { status: 'Next', title: 'Large files in every tool', detail: 'The text tools currently read up to 25 MB. Streaming them through the background worker would lift that.' },
   { status: 'Later', title: 'Search and custom workflows', detail: 'A command palette to jump between tools, and a builder for your own tool chains.' },
+  { status: 'Later', title: 'Reverse translation', detail: 'Turn a protein back into the codons that could encode it.' },
+  { status: 'Later', title: 'More file formats', detail: 'GFF and BED for annotations, and a GenBank view in File Check.' },
   { status: 'Exploring', title: 'Load by NCBI accession', detail: 'Type an accession such as NC_012920 instead of pasting a sequence.' },
   { status: 'Exploring', title: 'Command-line version', detail: 'The same checks from a terminal.' },
 ];
