@@ -750,6 +750,36 @@ for group in range(6):
     text = buffer.getvalue()
     genbank_cases.append({"text": text, "records": load_genbank(text)})
 
+def semi_aligner(overhang: str, match: float, mismatch: float, gap: float):
+    a = Align.PairwiseAligner()
+    a.mode = "global"
+    a.match_score = match
+    a.mismatch_score = mismatch
+    a.open_gap_score = gap
+    a.extend_gap_score = gap
+    if overhang in ("a", "both"):
+        a.end_deletion_score = 0
+    if overhang in ("b", "both"):
+        a.end_insertion_score = 0
+    return a
+
+
+semiglobal_cases = []
+for i in range(120):
+    if i % 2 == 0:
+        outer = random_seq("ACGT", rng.randint(20, 80))
+        start = rng.randint(0, len(outer) // 2)
+        end = rng.randint(start + 1, len(outer))
+        x, y = outer, mutate(outer[start:end])
+    else:
+        x, y = random_seq("ACGT", rng.randint(1, 60)), random_seq("ACGT", rng.randint(1, 60))
+    for overhang in ("a", "b", "both"):
+        for match, mismatch, gap in ((2, -1, -2), (1, -1, -1), (5, -4, -3)):
+            semiglobal_cases.append({
+                "a": x, "b": y, "overhang": overhang, "match": match, "mismatch": mismatch, "gap": gap,
+                "score": semi_aligner(overhang, match, mismatch, gap).score(x, y),
+            })
+
 dump("dna", dna)
 dump("gc", gc)
 dump("rna", rna)
@@ -778,5 +808,6 @@ dump("splice_ranges", splice_range_cases)
 dump("splice_sample", splice_sample)
 dump("vcf", vcf_cases)
 dump("genbank", genbank_cases)
+dump("semiglobal", semiglobal_cases)
 dump("meta", {"biopython": Bio.__version__, "vcfpy": importlib.metadata.version("vcfpy")})
 print(f"Biopython {Bio.__version__}: wrote fixtures to {OUT}")

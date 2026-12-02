@@ -1,0 +1,9722 @@
+[
+ {
+  "a": "ATCAGTGAAGAATTGTTTCAGG",
+  "b": "CCGTGAAGATTTTTCAG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 27.0
+ },
+ {
+  "a": "ATCAGTGAAGAATTGTTTCAGG",
+  "b": "CCGTGAAGATTTTTCAG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 13.0
+ },
+ {
+  "a": "ATCAGTGAAGAATTGTTTCAGG",
+  "b": "CCGTGAAGATTTTTCAG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 70.0
+ },
+ {
+  "a": "ATCAGTGAAGAATTGTTTCAGG",
+  "b": "CCGTGAAGATTTTTCAG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 21.0
+ },
+ {
+  "a": "ATCAGTGAAGAATTGTTTCAGG",
+  "b": "CCGTGAAGATTTTTCAG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 10.0
+ },
+ {
+  "a": "ATCAGTGAAGAATTGTTTCAGG",
+  "b": "CCGTGAAGATTTTTCAG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 62.0
+ },
+ {
+  "a": "ATCAGTGAAGAATTGTTTCAGG",
+  "b": "CCGTGAAGATTTTTCAG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 27.0
+ },
+ {
+  "a": "ATCAGTGAAGAATTGTTTCAGG",
+  "b": "CCGTGAAGATTTTTCAG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 13.0
+ },
+ {
+  "a": "ATCAGTGAAGAATTGTTTCAGG",
+  "b": "CCGTGAAGATTTTTCAG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 70.0
+ },
+ {
+  "a": "CTGTGCTTGCAATCGAGATCTCTCGCAAATCCGGTGGGAGACAATTTGAAGCCAG",
+  "b": "TCCTACTAGGGA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 10.0
+ },
+ {
+  "a": "CTGTGCTTGCAATCGAGATCTCTCGCAAATCCGGTGGGAGACAATTTGAAGCCAG",
+  "b": "TCCTACTAGGGA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "CTGTGCTTGCAATCGAGATCTCTCGCAAATCCGGTGGGAGACAATTTGAAGCCAG",
+  "b": "TCCTACTAGGGA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 26.0
+ },
+ {
+  "a": "CTGTGCTTGCAATCGAGATCTCTCGCAAATCCGGTGGGAGACAATTTGAAGCCAG",
+  "b": "TCCTACTAGGGA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -62.0
+ },
+ {
+  "a": "CTGTGCTTGCAATCGAGATCTCTCGCAAATCCGGTGGGAGACAATTTGAAGCCAG",
+  "b": "TCCTACTAGGGA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -31.0
+ },
+ {
+  "a": "CTGTGCTTGCAATCGAGATCTCTCGCAAATCCGGTGGGAGACAATTTGAAGCCAG",
+  "b": "TCCTACTAGGGA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -69.0
+ },
+ {
+  "a": "CTGTGCTTGCAATCGAGATCTCTCGCAAATCCGGTGGGAGACAATTTGAAGCCAG",
+  "b": "TCCTACTAGGGA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 10.0
+ },
+ {
+  "a": "CTGTGCTTGCAATCGAGATCTCTCGCAAATCCGGTGGGAGACAATTTGAAGCCAG",
+  "b": "TCCTACTAGGGA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "CTGTGCTTGCAATCGAGATCTCTCGCAAATCCGGTGGGAGACAATTTGAAGCCAG",
+  "b": "TCCTACTAGGGA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 26.0
+ },
+ {
+  "a": "GGGAAGTGGCTGCCGTGATGCATGCCTCCGAGCGATCAAAGTTTGACCAGGGTG",
+  "b": "GGCTGCCT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 14.0
+ },
+ {
+  "a": "GGGAAGTGGCTGCCGTGATGCATGCCTCCGAGCGATCAAAGTTTGACCAGGGTG",
+  "b": "GGCTGCCT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 7.0
+ },
+ {
+  "a": "GGGAAGTGGCTGCCGTGATGCATGCCTCCGAGCGATCAAAGTTTGACCAGGGTG",
+  "b": "GGCTGCCT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 37.0
+ },
+ {
+  "a": "GGGAAGTGGCTGCCGTGATGCATGCCTCCGAGCGATCAAAGTTTGACCAGGGTG",
+  "b": "GGCTGCCT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -76.0
+ },
+ {
+  "a": "GGGAAGTGGCTGCCGTGATGCATGCCTCCGAGCGATCAAAGTTTGACCAGGGTG",
+  "b": "GGCTGCCT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -38.0
+ },
+ {
+  "a": "GGGAAGTGGCTGCCGTGATGCATGCCTCCGAGCGATCAAAGTTTGACCAGGGTG",
+  "b": "GGCTGCCT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -98.0
+ },
+ {
+  "a": "GGGAAGTGGCTGCCGTGATGCATGCCTCCGAGCGATCAAAGTTTGACCAGGGTG",
+  "b": "GGCTGCCT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 14.0
+ },
+ {
+  "a": "GGGAAGTGGCTGCCGTGATGCATGCCTCCGAGCGATCAAAGTTTGACCAGGGTG",
+  "b": "GGCTGCCT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 7.0
+ },
+ {
+  "a": "GGGAAGTGGCTGCCGTGATGCATGCCTCCGAGCGATCAAAGTTTGACCAGGGTG",
+  "b": "GGCTGCCT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 37.0
+ },
+ {
+  "a": "GTCGCGGGAGGCGACTTTGAGGCTTACCTGTGACACTCATTCAGCCTATGCCC",
+  "b": "CCGCAATCCCTGAACGTATACCCCCTTCGGCCGA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 18.0
+ },
+ {
+  "a": "GTCGCGGGAGGCGACTTTGAGGCTTACCTGTGACACTCATTCAGCCTATGCCC",
+  "b": "CCGCAATCCCTGAACGTATACCCCCTTCGGCCGA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "GTCGCGGGAGGCGACTTTGAGGCTTACCTGTGACACTCATTCAGCCTATGCCC",
+  "b": "CCGCAATCCCTGAACGTATACCCCCTTCGGCCGA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 50.0
+ },
+ {
+  "a": "GTCGCGGGAGGCGACTTTGAGGCTTACCTGTGACACTCATTCAGCCTATGCCC",
+  "b": "CCGCAATCCCTGAACGTATACCCCCTTCGGCCGA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 0.0
+ },
+ {
+  "a": "GTCGCGGGAGGCGACTTTGAGGCTTACCTGTGACACTCATTCAGCCTATGCCC",
+  "b": "CCGCAATCCCTGAACGTATACCCCCTTCGGCCGA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -4.0
+ },
+ {
+  "a": "GTCGCGGGAGGCGACTTTGAGGCTTACCTGTGACACTCATTCAGCCTATGCCC",
+  "b": "CCGCAATCCCTGAACGTATACCCCCTTCGGCCGA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 33.0
+ },
+ {
+  "a": "GTCGCGGGAGGCGACTTTGAGGCTTACCTGTGACACTCATTCAGCCTATGCCC",
+  "b": "CCGCAATCCCTGAACGTATACCCCCTTCGGCCGA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 18.0
+ },
+ {
+  "a": "GTCGCGGGAGGCGACTTTGAGGCTTACCTGTGACACTCATTCAGCCTATGCCC",
+  "b": "CCGCAATCCCTGAACGTATACCCCCTTCGGCCGA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 5.0
+ },
+ {
+  "a": "GTCGCGGGAGGCGACTTTGAGGCTTACCTGTGACACTCATTCAGCCTATGCCC",
+  "b": "CCGCAATCCCTGAACGTATACCCCCTTCGGCCGA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 51.0
+ },
+ {
+  "a": "CTTATTACTTCGAGCTGGAGTCAACTGTAACGACT",
+  "b": "TCGATGTG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 10.0
+ },
+ {
+  "a": "CTTATTACTTCGAGCTGGAGTCAACTGTAACGACT",
+  "b": "TCGATGTG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 5.0
+ },
+ {
+  "a": "CTTATTACTTCGAGCTGGAGTCAACTGTAACGACT",
+  "b": "TCGATGTG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 29.0
+ },
+ {
+  "a": "CTTATTACTTCGAGCTGGAGTCAACTGTAACGACT",
+  "b": "TCGATGTG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -38.0
+ },
+ {
+  "a": "CTTATTACTTCGAGCTGGAGTCAACTGTAACGACT",
+  "b": "TCGATGTG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -19.0
+ },
+ {
+  "a": "CTTATTACTTCGAGCTGGAGTCAACTGTAACGACT",
+  "b": "TCGATGTG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -41.0
+ },
+ {
+  "a": "CTTATTACTTCGAGCTGGAGTCAACTGTAACGACT",
+  "b": "TCGATGTG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 10.0
+ },
+ {
+  "a": "CTTATTACTTCGAGCTGGAGTCAACTGTAACGACT",
+  "b": "TCGATGTG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 5.0
+ },
+ {
+  "a": "CTTATTACTTCGAGCTGGAGTCAACTGTAACGACT",
+  "b": "TCGATGTG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 29.0
+ },
+ {
+  "a": "TAACTTCCCGTAAGTCTT",
+  "b": "TGGATATCAGAAATCTTGTTCTGATCCGCGAAATAGAGT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -18.0
+ },
+ {
+  "a": "TAACTTCCCGTAAGTCTT",
+  "b": "TGGATATCAGAAATCTTGTTCTGATCCGCGAAATAGAGT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -9.0
+ },
+ {
+  "a": "TAACTTCCCGTAAGTCTT",
+  "b": "TGGATATCAGAAATCTTGTTCTGATCCGCGAAATAGAGT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 3.0
+ },
+ {
+  "a": "TAACTTCCCGTAAGTCTT",
+  "b": "TGGATATCAGAAATCTTGTTCTGATCCGCGAAATAGAGT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 11.0
+ },
+ {
+  "a": "TAACTTCCCGTAAGTCTT",
+  "b": "TGGATATCAGAAATCTTGTTCTGATCCGCGAAATAGAGT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "TAACTTCCCGTAAGTCTT",
+  "b": "TGGATATCAGAAATCTTGTTCTGATCCGCGAAATAGAGT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 33.0
+ },
+ {
+  "a": "TAACTTCCCGTAAGTCTT",
+  "b": "TGGATATCAGAAATCTTGTTCTGATCCGCGAAATAGAGT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 11.0
+ },
+ {
+  "a": "TAACTTCCCGTAAGTCTT",
+  "b": "TGGATATCAGAAATCTTGTTCTGATCCGCGAAATAGAGT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "TAACTTCCCGTAAGTCTT",
+  "b": "TGGATATCAGAAATCTTGTTCTGATCCGCGAAATAGAGT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 38.0
+ },
+ {
+  "a": "GTAAGCAGACTCACCATGGAGTTAGTTGATCAGGTCCTTAATTAATCCATTCCCTACCGTATAGGTGTTAT",
+  "b": "GTAGTTAAT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 13.0
+ },
+ {
+  "a": "GTAAGCAGACTCACCATGGAGTTAGTTGATCAGGTCCTTAATTAATCCATTCCCTACCGTATAGGTGTTAT",
+  "b": "GTAGTTAAT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 6.0
+ },
+ {
+  "a": "GTAAGCAGACTCACCATGGAGTTAGTTGATCAGGTCCTTAATTAATCCATTCCCTACCGTATAGGTGTTAT",
+  "b": "GTAGTTAAT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 33.0
+ },
+ {
+  "a": "GTAAGCAGACTCACCATGGAGTTAGTTGATCAGGTCCTTAATTAATCCATTCCCTACCGTATAGGTGTTAT",
+  "b": "GTAGTTAAT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -106.0
+ },
+ {
+  "a": "GTAAGCAGACTCACCATGGAGTTAGTTGATCAGGTCCTTAATTAATCCATTCCCTACCGTATAGGTGTTAT",
+  "b": "GTAGTTAAT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -53.0
+ },
+ {
+  "a": "GTAAGCAGACTCACCATGGAGTTAGTTGATCAGGTCCTTAATTAATCCATTCCCTACCGTATAGGTGTTAT",
+  "b": "GTAGTTAAT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -141.0
+ },
+ {
+  "a": "GTAAGCAGACTCACCATGGAGTTAGTTGATCAGGTCCTTAATTAATCCATTCCCTACCGTATAGGTGTTAT",
+  "b": "GTAGTTAAT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 13.0
+ },
+ {
+  "a": "GTAAGCAGACTCACCATGGAGTTAGTTGATCAGGTCCTTAATTAATCCATTCCCTACCGTATAGGTGTTAT",
+  "b": "GTAGTTAAT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 6.0
+ },
+ {
+  "a": "GTAAGCAGACTCACCATGGAGTTAGTTGATCAGGTCCTTAATTAATCCATTCCCTACCGTATAGGTGTTAT",
+  "b": "GTAGTTAAT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 33.0
+ },
+ {
+  "a": "GAGTAAAAAATATCGTAGGACGC",
+  "b": "TAGCCATCGAAAAGCACGAAATTCCCACAAAACTGGTTAACACTGCGTCGG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -22.0
+ },
+ {
+  "a": "GAGTAAAAAATATCGTAGGACGC",
+  "b": "TAGCCATCGAAAAGCACGAAATTCCCACAAAACTGGTTAACACTGCGTCGG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -13.0
+ },
+ {
+  "a": "GAGTAAAAAATATCGTAGGACGC",
+  "b": "TAGCCATCGAAAAGCACGAAATTCCCACAAAACTGGTTAACACTGCGTCGG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -3.0
+ },
+ {
+  "a": "GAGTAAAAAATATCGTAGGACGC",
+  "b": "TAGCCATCGAAAAGCACGAAATTCCCACAAAACTGGTTAACACTGCGTCGG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 12.0
+ },
+ {
+  "a": "GAGTAAAAAATATCGTAGGACGC",
+  "b": "TAGCCATCGAAAAGCACGAAATTCCCACAAAACTGGTTAACACTGCGTCGG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "GAGTAAAAAATATCGTAGGACGC",
+  "b": "TAGCCATCGAAAAGCACGAAATTCCCACAAAACTGGTTAACACTGCGTCGG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 38.0
+ },
+ {
+  "a": "GAGTAAAAAATATCGTAGGACGC",
+  "b": "TAGCCATCGAAAAGCACGAAATTCCCACAAAACTGGTTAACACTGCGTCGG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 15.0
+ },
+ {
+  "a": "GAGTAAAAAATATCGTAGGACGC",
+  "b": "TAGCCATCGAAAAGCACGAAATTCCCACAAAACTGGTTAACACTGCGTCGG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 5.0
+ },
+ {
+  "a": "GAGTAAAAAATATCGTAGGACGC",
+  "b": "TAGCCATCGAAAAGCACGAAATTCCCACAAAACTGGTTAACACTGCGTCGG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 38.0
+ },
+ {
+  "a": "AAACCGTTCTGACTGCGAAAGGCTATGATAACCGAATAGGGATGGTGGAAACGGTACTCATCCGGGCGCTCTTCC",
+  "b": "TAGCGATGTGTGAATACGGTACTCATCGGGCCTAT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 50.0
+ },
+ {
+  "a": "AAACCGTTCTGACTGCGAAAGGCTATGATAACCGAATAGGGATGGTGGAAACGGTACTCATCCGGGCGCTCTTCC",
+  "b": "TAGCGATGTGTGAATACGGTACTCATCGGGCCTAT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 24.0
+ },
+ {
+  "a": "AAACCGTTCTGACTGCGAAAGGCTATGATAACCGAATAGGGATGGTGGAAACGGTACTCATCCGGGCGCTCTTCC",
+  "b": "TAGCGATGTGTGAATACGGTACTCATCGGGCCTAT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 132.0
+ },
+ {
+  "a": "AAACCGTTCTGACTGCGAAAGGCTATGATAACCGAATAGGGATGGTGGAAACGGTACTCATCCGGGCGCTCTTCC",
+  "b": "TAGCGATGTGTGAATACGGTACTCATCGGGCCTAT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -16.0
+ },
+ {
+  "a": "AAACCGTTCTGACTGCGAAAGGCTATGATAACCGAATAGGGATGGTGGAAACGGTACTCATCCGGGCGCTCTTCC",
+  "b": "TAGCGATGTGTGAATACGGTACTCATCGGGCCTAT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -9.0
+ },
+ {
+  "a": "AAACCGTTCTGACTGCGAAAGGCTATGATAACCGAATAGGGATGGTGGAAACGGTACTCATCCGGGCGCTCTTCC",
+  "b": "TAGCGATGTGTGAATACGGTACTCATCGGGCCTAT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 38.0
+ },
+ {
+  "a": "AAACCGTTCTGACTGCGAAAGGCTATGATAACCGAATAGGGATGGTGGAAACGGTACTCATCCGGGCGCTCTTCC",
+  "b": "TAGCGATGTGTGAATACGGTACTCATCGGGCCTAT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 50.0
+ },
+ {
+  "a": "AAACCGTTCTGACTGCGAAAGGCTATGATAACCGAATAGGGATGGTGGAAACGGTACTCATCCGGGCGCTCTTCC",
+  "b": "TAGCGATGTGTGAATACGGTACTCATCGGGCCTAT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 24.0
+ },
+ {
+  "a": "AAACCGTTCTGACTGCGAAAGGCTATGATAACCGAATAGGGATGGTGGAAACGGTACTCATCCGGGCGCTCTTCC",
+  "b": "TAGCGATGTGTGAATACGGTACTCATCGGGCCTAT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 132.0
+ },
+ {
+  "a": "TAGAAAGCCTGACGATGGGCCTATTATATCTGTATGACCAACACATTG",
+  "b": "CACCGTAGCCCTCAGGCATAGTATCGGCGCGAGCGGTCCAGCATCGCGGGC",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 11.0
+ },
+ {
+  "a": "TAGAAAGCCTGACGATGGGCCTATTATATCTGTATGACCAACACATTG",
+  "b": "CACCGTAGCCCTCAGGCATAGTATCGGCGCGAGCGGTCCAGCATCGCGGGC",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -2.0
+ },
+ {
+  "a": "TAGAAAGCCTGACGATGGGCCTATTATATCTGTATGACCAACACATTG",
+  "b": "CACCGTAGCCCTCAGGCATAGTATCGGCGCGAGCGGTCCAGCATCGCGGGC",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 48.0
+ },
+ {
+  "a": "TAGAAAGCCTGACGATGGGCCTATTATATCTGTATGACCAACACATTG",
+  "b": "CACCGTAGCCCTCAGGCATAGTATCGGCGCGAGCGGTCCAGCATCGCGGGC",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 17.0
+ },
+ {
+  "a": "TAGAAAGCCTGACGATGGGCCTATTATATCTGTATGACCAACACATTG",
+  "b": "CACCGTAGCCCTCAGGCATAGTATCGGCGCGAGCGGTCCAGCATCGCGGGC",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "TAGAAAGCCTGACGATGGGCCTATTATATCTGTATGACCAACACATTG",
+  "b": "CACCGTAGCCCTCAGGCATAGTATCGGCGCGAGCGGTCCAGCATCGCGGGC",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 64.0
+ },
+ {
+  "a": "TAGAAAGCCTGACGATGGGCCTATTATATCTGTATGACCAACACATTG",
+  "b": "CACCGTAGCCCTCAGGCATAGTATCGGCGCGAGCGGTCCAGCATCGCGGGC",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 18.0
+ },
+ {
+  "a": "TAGAAAGCCTGACGATGGGCCTATTATATCTGTATGACCAACACATTG",
+  "b": "CACCGTAGCCCTCAGGCATAGTATCGGCGCGAGCGGTCCAGCATCGCGGGC",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "TAGAAAGCCTGACGATGGGCCTATTATATCTGTATGACCAACACATTG",
+  "b": "CACCGTAGCCCTCAGGCATAGTATCGGCGCGAGCGGTCCAGCATCGCGGGC",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 64.0
+ },
+ {
+  "a": "ACAACGCGCAAGAGCGCTACCCCTATTAGTGAACCTTTTCTCAATGCTCTTTGG",
+  "b": "CAAAGGCAACAGGGCTCT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 20.0
+ },
+ {
+  "a": "ACAACGCGCAAGAGCGCTACCCCTATTAGTGAACCTTTTCTCAATGCTCTTTGG",
+  "b": "CAAAGGCAACAGGGCTCT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 8.0
+ },
+ {
+  "a": "ACAACGCGCAAGAGCGCTACCCCTATTAGTGAACCTTTTCTCAATGCTCTTTGG",
+  "b": "CAAAGGCAACAGGGCTCT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 49.0
+ },
+ {
+  "a": "ACAACGCGCAAGAGCGCTACCCCTATTAGTGAACCTTTTCTCAATGCTCTTTGG",
+  "b": "CAAAGGCAACAGGGCTCT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -39.0
+ },
+ {
+  "a": "ACAACGCGCAAGAGCGCTACCCCTATTAGTGAACCTTTTCTCAATGCTCTTTGG",
+  "b": "CAAAGGCAACAGGGCTCT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -20.0
+ },
+ {
+  "a": "ACAACGCGCAAGAGCGCTACCCCTATTAGTGAACCTTTTCTCAATGCTCTTTGG",
+  "b": "CAAAGGCAACAGGGCTCT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -26.0
+ },
+ {
+  "a": "ACAACGCGCAAGAGCGCTACCCCTATTAGTGAACCTTTTCTCAATGCTCTTTGG",
+  "b": "CAAAGGCAACAGGGCTCT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 20.0
+ },
+ {
+  "a": "ACAACGCGCAAGAGCGCTACCCCTATTAGTGAACCTTTTCTCAATGCTCTTTGG",
+  "b": "CAAAGGCAACAGGGCTCT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 8.0
+ },
+ {
+  "a": "ACAACGCGCAAGAGCGCTACCCCTATTAGTGAACCTTTTCTCAATGCTCTTTGG",
+  "b": "CAAAGGCAACAGGGCTCT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 49.0
+ },
+ {
+  "a": "GCTAGCTTTTTCAACCACAGCTTACC",
+  "b": "CAAATT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 6.0
+ },
+ {
+  "a": "GCTAGCTTTTTCAACCACAGCTTACC",
+  "b": "CAAATT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "GCTAGCTTTTTCAACCACAGCTTACC",
+  "b": "CAAATT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 15.0
+ },
+ {
+  "a": "GCTAGCTTTTTCAACCACAGCTTACC",
+  "b": "CAAATT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -28.0
+ },
+ {
+  "a": "GCTAGCTTTTTCAACCACAGCTTACC",
+  "b": "CAAATT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -14.0
+ },
+ {
+  "a": "GCTAGCTTTTTCAACCACAGCTTACC",
+  "b": "CAAATT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -30.0
+ },
+ {
+  "a": "GCTAGCTTTTTCAACCACAGCTTACC",
+  "b": "CAAATT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 6.0
+ },
+ {
+  "a": "GCTAGCTTTTTCAACCACAGCTTACC",
+  "b": "CAAATT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "GCTAGCTTTTTCAACCACAGCTTACC",
+  "b": "CAAATT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 15.0
+ },
+ {
+  "a": "TCATGTAGACTCGGTAGCAACGTAACATAAGATTCACTTACTAT",
+  "b": "GTAATAA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 10.0
+ },
+ {
+  "a": "TCATGTAGACTCGGTAGCAACGTAACATAAGATTCACTTACTAT",
+  "b": "GTAATAA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 5.0
+ },
+ {
+  "a": "TCATGTAGACTCGGTAGCAACGTAACATAAGATTCACTTACTAT",
+  "b": "GTAATAA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 29.0
+ },
+ {
+  "a": "TCATGTAGACTCGGTAGCAACGTAACATAAGATTCACTTACTAT",
+  "b": "GTAATAA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -60.0
+ },
+ {
+  "a": "TCATGTAGACTCGGTAGCAACGTAACATAAGATTCACTTACTAT",
+  "b": "GTAATAA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -30.0
+ },
+ {
+  "a": "TCATGTAGACTCGGTAGCAACGTAACATAAGATTCACTTACTAT",
+  "b": "GTAATAA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -76.0
+ },
+ {
+  "a": "TCATGTAGACTCGGTAGCAACGTAACATAAGATTCACTTACTAT",
+  "b": "GTAATAA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 10.0
+ },
+ {
+  "a": "TCATGTAGACTCGGTAGCAACGTAACATAAGATTCACTTACTAT",
+  "b": "GTAATAA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 5.0
+ },
+ {
+  "a": "TCATGTAGACTCGGTAGCAACGTAACATAAGATTCACTTACTAT",
+  "b": "GTAATAA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 29.0
+ },
+ {
+  "a": "CGACCTTTGCTTGTATGCCGAAGCAGTCAAAGCTCTGGATTAAGACTCTGCG",
+  "b": "AAGCCCTCTGAGCACGGCAAATACCGGAAAGATGACAT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 20.0
+ },
+ {
+  "a": "CGACCTTTGCTTGTATGCCGAAGCAGTCAAAGCTCTGGATTAAGACTCTGCG",
+  "b": "AAGCCCTCTGAGCACGGCAAATACCGGAAAGATGACAT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 8.0
+ },
+ {
+  "a": "CGACCTTTGCTTGTATGCCGAAGCAGTCAAAGCTCTGGATTAAGACTCTGCG",
+  "b": "AAGCCCTCTGAGCACGGCAAATACCGGAAAGATGACAT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 77.0
+ },
+ {
+  "a": "CGACCTTTGCTTGTATGCCGAAGCAGTCAAAGCTCTGGATTAAGACTCTGCG",
+  "b": "AAGCCCTCTGAGCACGGCAAATACCGGAAAGATGACAT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 13.0
+ },
+ {
+  "a": "CGACCTTTGCTTGTATGCCGAAGCAGTCAAAGCTCTGGATTAAGACTCTGCG",
+  "b": "AAGCCCTCTGAGCACGGCAAATACCGGAAAGATGACAT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 5.0
+ },
+ {
+  "a": "CGACCTTTGCTTGTATGCCGAAGCAGTCAAAGCTCTGGATTAAGACTCTGCG",
+  "b": "AAGCCCTCTGAGCACGGCAAATACCGGAAAGATGACAT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 75.0
+ },
+ {
+  "a": "CGACCTTTGCTTGTATGCCGAAGCAGTCAAAGCTCTGGATTAAGACTCTGCG",
+  "b": "AAGCCCTCTGAGCACGGCAAATACCGGAAAGATGACAT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 20.0
+ },
+ {
+  "a": "CGACCTTTGCTTGTATGCCGAAGCAGTCAAAGCTCTGGATTAAGACTCTGCG",
+  "b": "AAGCCCTCTGAGCACGGCAAATACCGGAAAGATGACAT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 8.0
+ },
+ {
+  "a": "CGACCTTTGCTTGTATGCCGAAGCAGTCAAAGCTCTGGATTAAGACTCTGCG",
+  "b": "AAGCCCTCTGAGCACGGCAAATACCGGAAAGATGACAT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 78.0
+ },
+ {
+  "a": "CCCTCAACCGCGTGGGCTCCCTCGCTTATCCTGCTTTTGGACGGAGTGTGCTATGG",
+  "b": "CGCGTGGGCTCCCGCTTATCGCTGCTTTTGG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 54.0
+ },
+ {
+  "a": "CCCTCAACCGCGTGGGCTCCCTCGCTTATCCTGCTTTTGGACGGAGTGTGCTATGG",
+  "b": "CGCGTGGGCTCCCGCTTATCGCTGCTTTTGG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 27.0
+ },
+ {
+  "a": "CCCTCAACCGCGTGGGCTCCCTCGCTTATCCTGCTTTTGGACGGAGTGTGCTATGG",
+  "b": "CGCGTGGGCTCCCGCTTATCGCTGCTTTTGG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 141.0
+ },
+ {
+  "a": "CCCTCAACCGCGTGGGCTCCCTCGCTTATCCTGCTTTTGGACGGAGTGTGCTATGG",
+  "b": "CGCGTGGGCTCCCGCTTATCGCTGCTTTTGG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 12.0
+ },
+ {
+  "a": "CCCTCAACCGCGTGGGCTCCCTCGCTTATCCTGCTTTTGGACGGAGTGTGCTATGG",
+  "b": "CGCGTGGGCTCCCGCTTATCGCTGCTTTTGG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 6.0
+ },
+ {
+  "a": "CCCTCAACCGCGTGGGCTCCCTCGCTTATCCTGCTTTTGGACGGAGTGTGCTATGG",
+  "b": "CGCGTGGGCTCCCGCTTATCGCTGCTTTTGG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 80.0
+ },
+ {
+  "a": "CCCTCAACCGCGTGGGCTCCCTCGCTTATCCTGCTTTTGGACGGAGTGTGCTATGG",
+  "b": "CGCGTGGGCTCCCGCTTATCGCTGCTTTTGG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 54.0
+ },
+ {
+  "a": "CCCTCAACCGCGTGGGCTCCCTCGCTTATCCTGCTTTTGGACGGAGTGTGCTATGG",
+  "b": "CGCGTGGGCTCCCGCTTATCGCTGCTTTTGG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 27.0
+ },
+ {
+  "a": "CCCTCAACCGCGTGGGCTCCCTCGCTTATCCTGCTTTTGGACGGAGTGTGCTATGG",
+  "b": "CGCGTGGGCTCCCGCTTATCGCTGCTTTTGG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 141.0
+ },
+ {
+  "a": "CCTTCCTCGGTAAAACGGAGATCCGACTGGCATCCGTCACTGCT",
+  "b": "TTGTCCGCCACTGATTACATGTCTGTACTCCAGCCGAACG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 18.0
+ },
+ {
+  "a": "CCTTCCTCGGTAAAACGGAGATCCGACTGGCATCCGTCACTGCT",
+  "b": "TTGTCCGCCACTGATTACATGTCTGTACTCCAGCCGAACG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "CCTTCCTCGGTAAAACGGAGATCCGACTGGCATCCGTCACTGCT",
+  "b": "TTGTCCGCCACTGATTACATGTCTGTACTCCAGCCGAACG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 53.0
+ },
+ {
+  "a": "CCTTCCTCGGTAAAACGGAGATCCGACTGGCATCCGTCACTGCT",
+  "b": "TTGTCCGCCACTGATTACATGTCTGTACTCCAGCCGAACG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 17.0
+ },
+ {
+  "a": "CCTTCCTCGGTAAAACGGAGATCCGACTGGCATCCGTCACTGCT",
+  "b": "TTGTCCGCCACTGATTACATGTCTGTACTCCAGCCGAACG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "CCTTCCTCGGTAAAACGGAGATCCGACTGGCATCCGTCACTGCT",
+  "b": "TTGTCCGCCACTGATTACATGTCTGTACTCCAGCCGAACG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 53.0
+ },
+ {
+  "a": "CCTTCCTCGGTAAAACGGAGATCCGACTGGCATCCGTCACTGCT",
+  "b": "TTGTCCGCCACTGATTACATGTCTGTACTCCAGCCGAACG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 21.0
+ },
+ {
+  "a": "CCTTCCTCGGTAAAACGGAGATCCGACTGGCATCCGTCACTGCT",
+  "b": "TTGTCCGCCACTGATTACATGTCTGTACTCCAGCCGAACG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 7.0
+ },
+ {
+  "a": "CCTTCCTCGGTAAAACGGAGATCCGACTGGCATCCGTCACTGCT",
+  "b": "TTGTCCGCCACTGATTACATGTCTGTACTCCAGCCGAACG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 59.0
+ },
+ {
+  "a": "CTTGCGTTAGTGTTCTCCCTGT",
+  "b": "TTCCCTTATTT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 12.0
+ },
+ {
+  "a": "CTTGCGTTAGTGTTCTCCCTGT",
+  "b": "TTCCCTTATTT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 5.0
+ },
+ {
+  "a": "CTTGCGTTAGTGTTCTCCCTGT",
+  "b": "TTCCCTTATTT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 31.0
+ },
+ {
+  "a": "CTTGCGTTAGTGTTCTCCCTGT",
+  "b": "TTCCCTTATTT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -6.0
+ },
+ {
+  "a": "CTTGCGTTAGTGTTCTCCCTGT",
+  "b": "TTCCCTTATTT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -4.0
+ },
+ {
+  "a": "CTTGCGTTAGTGTTCTCCCTGT",
+  "b": "TTCCCTTATTT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 4.0
+ },
+ {
+  "a": "CTTGCGTTAGTGTTCTCCCTGT",
+  "b": "TTCCCTTATTT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 12.0
+ },
+ {
+  "a": "CTTGCGTTAGTGTTCTCCCTGT",
+  "b": "TTCCCTTATTT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 5.0
+ },
+ {
+  "a": "CTTGCGTTAGTGTTCTCCCTGT",
+  "b": "TTCCCTTATTT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 31.0
+ },
+ {
+  "a": "GTTTCACTGTGGCAGTGCGGAT",
+  "b": "CTTTAGTCTCGCATGTATTTGGGACCGGACCAACTAAGCGTAAGGGTACTATCCAGATAC",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -41.0
+ },
+ {
+  "a": "GTTTCACTGTGGCAGTGCGGAT",
+  "b": "CTTTAGTCTCGCATGTATTTGGGACCGGACCAACTAAGCGTAAGGGTACTATCCAGATAC",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -22.0
+ },
+ {
+  "a": "GTTTCACTGTGGCAGTGCGGAT",
+  "b": "CTTTAGTCTCGCATGTATTTGGGACCGGACCAACTAAGCGTAAGGGTACTATCCAGATAC",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -30.0
+ },
+ {
+  "a": "GTTTCACTGTGGCAGTGCGGAT",
+  "b": "CTTTAGTCTCGCATGTATTTGGGACCGGACCAACTAAGCGTAAGGGTACTATCCAGATAC",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 14.0
+ },
+ {
+  "a": "GTTTCACTGTGGCAGTGCGGAT",
+  "b": "CTTTAGTCTCGCATGTATTTGGGACCGGACCAACTAAGCGTAAGGGTACTATCCAGATAC",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "GTTTCACTGTGGCAGTGCGGAT",
+  "b": "CTTTAGTCTCGCATGTATTTGGGACCGGACCAACTAAGCGTAAGGGTACTATCCAGATAC",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 37.0
+ },
+ {
+  "a": "GTTTCACTGTGGCAGTGCGGAT",
+  "b": "CTTTAGTCTCGCATGTATTTGGGACCGGACCAACTAAGCGTAAGGGTACTATCCAGATAC",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 14.0
+ },
+ {
+  "a": "GTTTCACTGTGGCAGTGCGGAT",
+  "b": "CTTTAGTCTCGCATGTATTTGGGACCGGACCAACTAAGCGTAAGGGTACTATCCAGATAC",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "GTTTCACTGTGGCAGTGCGGAT",
+  "b": "CTTTAGTCTCGCATGTATTTGGGACCGGACCAACTAAGCGTAAGGGTACTATCCAGATAC",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 37.0
+ },
+ {
+  "a": "AAGATAAGCCCGGAGAGCCCACCTCCGAAAGGTGCGTATTCCGCTGTCCATGAGTTGCTCTATAGCATG",
+  "b": "AGCTGCGA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 11.0
+ },
+ {
+  "a": "AAGATAAGCCCGGAGAGCCCACCTCCGAAAGGTGCGTATTCCGCTGTCCATGAGTTGCTCTATAGCATG",
+  "b": "AGCTGCGA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 5.0
+ },
+ {
+  "a": "AAGATAAGCCCGGAGAGCCCACCTCCGAAAGGTGCGTATTCCGCTGTCCATGAGTTGCTCTATAGCATG",
+  "b": "AGCTGCGA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 28.0
+ },
+ {
+  "a": "AAGATAAGCCCGGAGAGCCCACCTCCGAAAGGTGCGTATTCCGCTGTCCATGAGTTGCTCTATAGCATG",
+  "b": "AGCTGCGA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -106.0
+ },
+ {
+  "a": "AAGATAAGCCCGGAGAGCCCACCTCCGAAAGGTGCGTATTCCGCTGTCCATGAGTTGCTCTATAGCATG",
+  "b": "AGCTGCGA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -53.0
+ },
+ {
+  "a": "AAGATAAGCCCGGAGAGCCCACCTCCGAAAGGTGCGTATTCCGCTGTCCATGAGTTGCTCTATAGCATG",
+  "b": "AGCTGCGA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -143.0
+ },
+ {
+  "a": "AAGATAAGCCCGGAGAGCCCACCTCCGAAAGGTGCGTATTCCGCTGTCCATGAGTTGCTCTATAGCATG",
+  "b": "AGCTGCGA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 11.0
+ },
+ {
+  "a": "AAGATAAGCCCGGAGAGCCCACCTCCGAAAGGTGCGTATTCCGCTGTCCATGAGTTGCTCTATAGCATG",
+  "b": "AGCTGCGA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 5.0
+ },
+ {
+  "a": "AAGATAAGCCCGGAGAGCCCACCTCCGAAAGGTGCGTATTCCGCTGTCCATGAGTTGCTCTATAGCATG",
+  "b": "AGCTGCGA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 28.0
+ },
+ {
+  "a": "CTGTCCTATTATACACAACAGCATGACC",
+  "b": "CGGCCACCCG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 3.0
+ },
+ {
+  "a": "CTGTCCTATTATACACAACAGCATGACC",
+  "b": "CGGCCACCCG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 0.0
+ },
+ {
+  "a": "CTGTCCTATTATACACAACAGCATGACC",
+  "b": "CGGCCACCCG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 10.0
+ },
+ {
+  "a": "CTGTCCTATTATACACAACAGCATGACC",
+  "b": "CGGCCACCCG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -19.0
+ },
+ {
+  "a": "CTGTCCTATTATACACAACAGCATGACC",
+  "b": "CGGCCACCCG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -10.0
+ },
+ {
+  "a": "CTGTCCTATTATACACAACAGCATGACC",
+  "b": "CGGCCACCCG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -13.0
+ },
+ {
+  "a": "CTGTCCTATTATACACAACAGCATGACC",
+  "b": "CGGCCACCCG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 6.0
+ },
+ {
+  "a": "CTGTCCTATTATACACAACAGCATGACC",
+  "b": "CGGCCACCCG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "CTGTCCTATTATACACAACAGCATGACC",
+  "b": "CGGCCACCCG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 16.0
+ },
+ {
+  "a": "TAGGGTGAGGTAAGGGTATAAATTAGTAGGGGTAGTTCGCGATAATTGGTGGGTGATGATG",
+  "b": "GGGGTT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 9.0
+ },
+ {
+  "a": "TAGGGTGAGGTAAGGGTATAAATTAGTAGGGGTAGTTCGCGATAATTGGTGGGTGATGATG",
+  "b": "GGGGTT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "TAGGGTGAGGTAAGGGTATAAATTAGTAGGGGTAGTTCGCGATAATTGGTGGGTGATGATG",
+  "b": "GGGGTT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 24.0
+ },
+ {
+  "a": "TAGGGTGAGGTAAGGGTATAAATTAGTAGGGGTAGTTCGCGATAATTGGTGGGTGATGATG",
+  "b": "GGGGTT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -98.0
+ },
+ {
+  "a": "TAGGGTGAGGTAAGGGTATAAATTAGTAGGGGTAGTTCGCGATAATTGGTGGGTGATGATG",
+  "b": "GGGGTT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -49.0
+ },
+ {
+  "a": "TAGGGTGAGGTAAGGGTATAAATTAGTAGGGGTAGTTCGCGATAATTGGTGGGTGATGATG",
+  "b": "GGGGTT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -135.0
+ },
+ {
+  "a": "TAGGGTGAGGTAAGGGTATAAATTAGTAGGGGTAGTTCGCGATAATTGGTGGGTGATGATG",
+  "b": "GGGGTT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 9.0
+ },
+ {
+  "a": "TAGGGTGAGGTAAGGGTATAAATTAGTAGGGGTAGTTCGCGATAATTGGTGGGTGATGATG",
+  "b": "GGGGTT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "TAGGGTGAGGTAAGGGTATAAATTAGTAGGGGTAGTTCGCGATAATTGGTGGGTGATGATG",
+  "b": "GGGGTT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 24.0
+ },
+ {
+  "a": "GAAGCTGTCCACAAAGTGATAAGACTTCGCACGTCAGATTACTTTCCATTAAGTATAA",
+  "b": "GATCGCGAAGCCATAAGCACCTCAGTCTA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 23.0
+ },
+ {
+  "a": "GAAGCTGTCCACAAAGTGATAAGACTTCGCACGTCAGATTACTTTCCATTAAGTATAA",
+  "b": "GATCGCGAAGCCATAAGCACCTCAGTCTA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 9.0
+ },
+ {
+  "a": "GAAGCTGTCCACAAAGTGATAAGACTTCGCACGTCAGATTACTTTCCATTAAGTATAA",
+  "b": "GATCGCGAAGCCATAAGCACCTCAGTCTA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 64.0
+ },
+ {
+  "a": "GAAGCTGTCCACAAAGTGATAAGACTTCGCACGTCAGATTACTTTCCATTAAGTATAA",
+  "b": "GATCGCGAAGCCATAAGCACCTCAGTCTA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -15.0
+ },
+ {
+  "a": "GAAGCTGTCCACAAAGTGATAAGACTTCGCACGTCAGATTACTTTCCATTAAGTATAA",
+  "b": "GATCGCGAAGCCATAAGCACCTCAGTCTA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -10.0
+ },
+ {
+  "a": "GAAGCTGTCCACAAAGTGATAAGACTTCGCACGTCAGATTACTTTCCATTAAGTATAA",
+  "b": "GATCGCGAAGCCATAAGCACCTCAGTCTA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 13.0
+ },
+ {
+  "a": "GAAGCTGTCCACAAAGTGATAAGACTTCGCACGTCAGATTACTTTCCATTAAGTATAA",
+  "b": "GATCGCGAAGCCATAAGCACCTCAGTCTA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 23.0
+ },
+ {
+  "a": "GAAGCTGTCCACAAAGTGATAAGACTTCGCACGTCAGATTACTTTCCATTAAGTATAA",
+  "b": "GATCGCGAAGCCATAAGCACCTCAGTCTA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 9.0
+ },
+ {
+  "a": "GAAGCTGTCCACAAAGTGATAAGACTTCGCACGTCAGATTACTTTCCATTAAGTATAA",
+  "b": "GATCGCGAAGCCATAAGCACCTCAGTCTA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 64.0
+ },
+ {
+  "a": "CACTTTCTTTTCCTGGGCAGACAAAGGATAGCAGCAACATGAACCCACGCGATATGGATAAGAGTATCTTCCA",
+  "b": "TTGGTAGATAAAGATTGCAGCAACATTCCCCACGCTATAAGAGAG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 55.0
+ },
+ {
+  "a": "CACTTTCTTTTCCTGGGCAGACAAAGGATAGCAGCAACATGAACCCACGCGATATGGATAAGAGTATCTTCCA",
+  "b": "TTGGTAGATAAAGATTGCAGCAACATTCCCCACGCTATAAGAGAG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 24.0
+ },
+ {
+  "a": "CACTTTCTTTTCCTGGGCAGACAAAGGATAGCAGCAACATGAACCCACGCGATATGGATAAGAGTATCTTCCA",
+  "b": "TTGGTAGATAAAGATTGCAGCAACATTCCCCACGCTATAAGAGAG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 142.0
+ },
+ {
+  "a": "CACTTTCTTTTCCTGGGCAGACAAAGGATAGCAGCAACATGAACCCACGCGATATGGATAAGAGTATCTTCCA",
+  "b": "TTGGTAGATAAAGATTGCAGCAACATTCCCCACGCTATAAGAGAG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 16.0
+ },
+ {
+  "a": "CACTTTCTTTTCCTGGGCAGACAAAGGATAGCAGCAACATGAACCCACGCGATATGGATAAGAGTATCTTCCA",
+  "b": "TTGGTAGATAAAGATTGCAGCAACATTCCCCACGCTATAAGAGAG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 5.0
+ },
+ {
+  "a": "CACTTTCTTTTCCTGGGCAGACAAAGGATAGCAGCAACATGAACCCACGCGATATGGATAAGAGTATCTTCCA",
+  "b": "TTGGTAGATAAAGATTGCAGCAACATTCCCCACGCTATAAGAGAG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 88.0
+ },
+ {
+  "a": "CACTTTCTTTTCCTGGGCAGACAAAGGATAGCAGCAACATGAACCCACGCGATATGGATAAGAGTATCTTCCA",
+  "b": "TTGGTAGATAAAGATTGCAGCAACATTCCCCACGCTATAAGAGAG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 55.0
+ },
+ {
+  "a": "CACTTTCTTTTCCTGGGCAGACAAAGGATAGCAGCAACATGAACCCACGCGATATGGATAAGAGTATCTTCCA",
+  "b": "TTGGTAGATAAAGATTGCAGCAACATTCCCCACGCTATAAGAGAG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 24.0
+ },
+ {
+  "a": "CACTTTCTTTTCCTGGGCAGACAAAGGATAGCAGCAACATGAACCCACGCGATATGGATAAGAGTATCTTCCA",
+  "b": "TTGGTAGATAAAGATTGCAGCAACATTCCCCACGCTATAAGAGAG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 142.0
+ },
+ {
+  "a": "GTT",
+  "b": "TCCTATCACCAGAGGAGGATCCTTTTCGTTCGGTGTTAACTCAGGAT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -82.0
+ },
+ {
+  "a": "GTT",
+  "b": "TCCTATCACCAGAGGAGGATCCTTTTCGTTCGGTGTTAACTCAGGAT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -41.0
+ },
+ {
+  "a": "GTT",
+  "b": "TCCTATCACCAGAGGAGGATCCTTTTCGTTCGGTGTTAACTCAGGAT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -117.0
+ },
+ {
+  "a": "GTT",
+  "b": "TCCTATCACCAGAGGAGGATCCTTTTCGTTCGGTGTTAACTCAGGAT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 6.0
+ },
+ {
+  "a": "GTT",
+  "b": "TCCTATCACCAGAGGAGGATCCTTTTCGTTCGGTGTTAACTCAGGAT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 3.0
+ },
+ {
+  "a": "GTT",
+  "b": "TCCTATCACCAGAGGAGGATCCTTTTCGTTCGGTGTTAACTCAGGAT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 15.0
+ },
+ {
+  "a": "GTT",
+  "b": "TCCTATCACCAGAGGAGGATCCTTTTCGTTCGGTGTTAACTCAGGAT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 6.0
+ },
+ {
+  "a": "GTT",
+  "b": "TCCTATCACCAGAGGAGGATCCTTTTCGTTCGGTGTTAACTCAGGAT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 3.0
+ },
+ {
+  "a": "GTT",
+  "b": "TCCTATCACCAGAGGAGGATCCTTTTCGTTCGGTGTTAACTCAGGAT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 15.0
+ },
+ {
+  "a": "AGCCACAGCGCGTAATAAGGTGTCCGAAGCGACTCTTGACAGTACGTGGGTCCTAGCTCCGGAAACGCAGTCTGGCTGTG",
+  "b": "TAATCAATGTGTCCGGAGCGACTCA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 37.0
+ },
+ {
+  "a": "AGCCACAGCGCGTAATAAGGTGTCCGAAGCGACTCTTGACAGTACGTGGGTCCTAGCTCCGGAAACGCAGTCTGGCTGTG",
+  "b": "TAATCAATGTGTCCGGAGCGACTCA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 17.0
+ },
+ {
+  "a": "AGCCACAGCGCGTAATAAGGTGTCCGAAGCGACTCTTGACAGTACGTGGGTCCTAGCTCCGGAAACGCAGTCTGGCTGTG",
+  "b": "TAATCAATGTGTCCGGAGCGACTCA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 91.0
+ },
+ {
+  "a": "AGCCACAGCGCGTAATAAGGTGTCCGAAGCGACTCTTGACAGTACGTGGGTCCTAGCTCCGGAAACGCAGTCTGGCTGTG",
+  "b": "TAATCAATGTGTCCGGAGCGACTCA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -66.0
+ },
+ {
+  "a": "AGCCACAGCGCGTAATAAGGTGTCCGAAGCGACTCTTGACAGTACGTGGGTCCTAGCTCCGGAAACGCAGTCTGGCTGTG",
+  "b": "TAATCAATGTGTCCGGAGCGACTCA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -34.0
+ },
+ {
+  "a": "AGCCACAGCGCGTAATAAGGTGTCCGAAGCGACTCTTGACAGTACGTGGGTCCTAGCTCCGGAAACGCAGTCTGGCTGTG",
+  "b": "TAATCAATGTGTCCGGAGCGACTCA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -57.0
+ },
+ {
+  "a": "AGCCACAGCGCGTAATAAGGTGTCCGAAGCGACTCTTGACAGTACGTGGGTCCTAGCTCCGGAAACGCAGTCTGGCTGTG",
+  "b": "TAATCAATGTGTCCGGAGCGACTCA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 37.0
+ },
+ {
+  "a": "AGCCACAGCGCGTAATAAGGTGTCCGAAGCGACTCTTGACAGTACGTGGGTCCTAGCTCCGGAAACGCAGTCTGGCTGTG",
+  "b": "TAATCAATGTGTCCGGAGCGACTCA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 17.0
+ },
+ {
+  "a": "AGCCACAGCGCGTAATAAGGTGTCCGAAGCGACTCTTGACAGTACGTGGGTCCTAGCTCCGGAAACGCAGTCTGGCTGTG",
+  "b": "TAATCAATGTGTCCGGAGCGACTCA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 91.0
+ },
+ {
+  "a": "GAAGAACAGCGTGCGTTATTCACAA",
+  "b": "CCCAATCTGACTGTGGGATAAGCTGTCAC",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 12.0
+ },
+ {
+  "a": "GAAGAACAGCGTGCGTTATTCACAA",
+  "b": "CCCAATCTGACTGTGGGATAAGCTGTCAC",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 3.0
+ },
+ {
+  "a": "GAAGAACAGCGTGCGTTATTCACAA",
+  "b": "CCCAATCTGACTGTGGGATAAGCTGTCAC",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 38.0
+ },
+ {
+  "a": "GAAGAACAGCGTGCGTTATTCACAA",
+  "b": "CCCAATCTGACTGTGGGATAAGCTGTCAC",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 8.0
+ },
+ {
+  "a": "GAAGAACAGCGTGCGTTATTCACAA",
+  "b": "CCCAATCTGACTGTGGGATAAGCTGTCAC",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 1.0
+ },
+ {
+  "a": "GAAGAACAGCGTGCGTTATTCACAA",
+  "b": "CCCAATCTGACTGTGGGATAAGCTGTCAC",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 31.0
+ },
+ {
+  "a": "GAAGAACAGCGTGCGTTATTCACAA",
+  "b": "CCCAATCTGACTGTGGGATAAGCTGTCAC",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 12.0
+ },
+ {
+  "a": "GAAGAACAGCGTGCGTTATTCACAA",
+  "b": "CCCAATCTGACTGTGGGATAAGCTGTCAC",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 3.0
+ },
+ {
+  "a": "GAAGAACAGCGTGCGTTATTCACAA",
+  "b": "CCCAATCTGACTGTGGGATAAGCTGTCAC",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 38.0
+ },
+ {
+  "a": "CGATTTGGCATTGTGGCATTCCAGCTGGTGGACTATTAATCCAAAC",
+  "b": "TGACTCTTCCAG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 14.0
+ },
+ {
+  "a": "CGATTTGGCATTGTGGCATTCCAGCTGGTGGACTATTAATCCAAAC",
+  "b": "TGACTCTTCCAG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 6.0
+ },
+ {
+  "a": "CGATTTGGCATTGTGGCATTCCAGCTGGTGGACTATTAATCCAAAC",
+  "b": "TGACTCTTCCAG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 35.0
+ },
+ {
+  "a": "CGATTTGGCATTGTGGCATTCCAGCTGGTGGACTATTAATCCAAAC",
+  "b": "TGACTCTTCCAG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -47.0
+ },
+ {
+  "a": "CGATTTGGCATTGTGGCATTCCAGCTGGTGGACTATTAATCCAAAC",
+  "b": "TGACTCTTCCAG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -24.0
+ },
+ {
+  "a": "CGATTTGGCATTGTGGCATTCCAGCTGGTGGACTATTAATCCAAAC",
+  "b": "TGACTCTTCCAG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -50.0
+ },
+ {
+  "a": "CGATTTGGCATTGTGGCATTCCAGCTGGTGGACTATTAATCCAAAC",
+  "b": "TGACTCTTCCAG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 14.0
+ },
+ {
+  "a": "CGATTTGGCATTGTGGCATTCCAGCTGGTGGACTATTAATCCAAAC",
+  "b": "TGACTCTTCCAG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 6.0
+ },
+ {
+  "a": "CGATTTGGCATTGTGGCATTCCAGCTGGTGGACTATTAATCCAAAC",
+  "b": "TGACTCTTCCAG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 35.0
+ },
+ {
+  "a": "CAACGCGAATCTCCGAC",
+  "b": "TTTCCATACGGTCCTATAACCTGTCATTTT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -7.0
+ },
+ {
+  "a": "CAACGCGAATCTCCGAC",
+  "b": "TTTCCATACGGTCCTATAACCTGTCATTTT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -6.0
+ },
+ {
+  "a": "CAACGCGAATCTCCGAC",
+  "b": "TTTCCATACGGTCCTATAACCTGTCATTTT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 5.0
+ },
+ {
+  "a": "CAACGCGAATCTCCGAC",
+  "b": "TTTCCATACGGTCCTATAACCTGTCATTTT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 11.0
+ },
+ {
+  "a": "CAACGCGAATCTCCGAC",
+  "b": "TTTCCATACGGTCCTATAACCTGTCATTTT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 3.0
+ },
+ {
+  "a": "CAACGCGAATCTCCGAC",
+  "b": "TTTCCATACGGTCCTATAACCTGTCATTTT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 31.0
+ },
+ {
+  "a": "CAACGCGAATCTCCGAC",
+  "b": "TTTCCATACGGTCCTATAACCTGTCATTTT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 11.0
+ },
+ {
+  "a": "CAACGCGAATCTCCGAC",
+  "b": "TTTCCATACGGTCCTATAACCTGTCATTTT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 3.0
+ },
+ {
+  "a": "CAACGCGAATCTCCGAC",
+  "b": "TTTCCATACGGTCCTATAACCTGTCATTTT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 31.0
+ },
+ {
+  "a": "TAGTCACTAAAATTGCCTCTCGTCTTTTCCTCAATATGGATGAGCCCC",
+  "b": "TC",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 4.0
+ },
+ {
+  "a": "TAGTCACTAAAATTGCCTCTCGTCTTTTCCTCAATATGGATGAGCCCC",
+  "b": "TC",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "TAGTCACTAAAATTGCCTCTCGTCTTTTCCTCAATATGGATGAGCCCC",
+  "b": "TC",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 10.0
+ },
+ {
+  "a": "TAGTCACTAAAATTGCCTCTCGTCTTTTCCTCAATATGGATGAGCCCC",
+  "b": "TC",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -88.0
+ },
+ {
+  "a": "TAGTCACTAAAATTGCCTCTCGTCTTTTCCTCAATATGGATGAGCCCC",
+  "b": "TC",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -44.0
+ },
+ {
+  "a": "TAGTCACTAAAATTGCCTCTCGTCTTTTCCTCAATATGGATGAGCCCC",
+  "b": "TC",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -128.0
+ },
+ {
+  "a": "TAGTCACTAAAATTGCCTCTCGTCTTTTCCTCAATATGGATGAGCCCC",
+  "b": "TC",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 4.0
+ },
+ {
+  "a": "TAGTCACTAAAATTGCCTCTCGTCTTTTCCTCAATATGGATGAGCCCC",
+  "b": "TC",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "TAGTCACTAAAATTGCCTCTCGTCTTTTCCTCAATATGGATGAGCCCC",
+  "b": "TC",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 10.0
+ },
+ {
+  "a": "AGGAAATGTAGTATACTCTAGG",
+  "b": "AGTATACACTCCTTCGTGTTTCCGTTCGA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 4.0
+ },
+ {
+  "a": "AGGAAATGTAGTATACTCTAGG",
+  "b": "AGTATACACTCCTTCGTGTTTCCGTTCGA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 0.0
+ },
+ {
+  "a": "AGGAAATGTAGTATACTCTAGG",
+  "b": "AGTATACACTCCTTCGTGTTTCCGTTCGA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 26.0
+ },
+ {
+  "a": "AGGAAATGTAGTATACTCTAGG",
+  "b": "AGTATACACTCCTTCGTGTTTCCGTTCGA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 5.0
+ },
+ {
+  "a": "AGGAAATGTAGTATACTCTAGG",
+  "b": "AGTATACACTCCTTCGTGTTTCCGTTCGA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 1.0
+ },
+ {
+  "a": "AGGAAATGTAGTATACTCTAGG",
+  "b": "AGTATACACTCCTTCGTGTTTCCGTTCGA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 27.0
+ },
+ {
+  "a": "AGGAAATGTAGTATACTCTAGG",
+  "b": "AGTATACACTCCTTCGTGTTTCCGTTCGA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 15.0
+ },
+ {
+  "a": "AGGAAATGTAGTATACTCTAGG",
+  "b": "AGTATACACTCCTTCGTGTTTCCGTTCGA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 6.0
+ },
+ {
+  "a": "AGGAAATGTAGTATACTCTAGG",
+  "b": "AGTATACACTCCTTCGTGTTTCCGTTCGA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 42.0
+ },
+ {
+  "a": "TCCCGTGATACTTATAGGCCCTATGCGAAGTCTGTGTTTTGTAAGACAGGCACGGAGGTGGGCTATTTAGAAACATG",
+  "b": "AG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 4.0
+ },
+ {
+  "a": "TCCCGTGATACTTATAGGCCCTATGCGAAGTCTGTGTTTTGTAAGACAGGCACGGAGGTGGGCTATTTAGAAACATG",
+  "b": "AG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "TCCCGTGATACTTATAGGCCCTATGCGAAGTCTGTGTTTTGTAAGACAGGCACGGAGGTGGGCTATTTAGAAACATG",
+  "b": "AG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 10.0
+ },
+ {
+  "a": "TCCCGTGATACTTATAGGCCCTATGCGAAGTCTGTGTTTTGTAAGACAGGCACGGAGGTGGGCTATTTAGAAACATG",
+  "b": "AG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -146.0
+ },
+ {
+  "a": "TCCCGTGATACTTATAGGCCCTATGCGAAGTCTGTGTTTTGTAAGACAGGCACGGAGGTGGGCTATTTAGAAACATG",
+  "b": "AG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -73.0
+ },
+ {
+  "a": "TCCCGTGATACTTATAGGCCCTATGCGAAGTCTGTGTTTTGTAAGACAGGCACGGAGGTGGGCTATTTAGAAACATG",
+  "b": "AG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -215.0
+ },
+ {
+  "a": "TCCCGTGATACTTATAGGCCCTATGCGAAGTCTGTGTTTTGTAAGACAGGCACGGAGGTGGGCTATTTAGAAACATG",
+  "b": "AG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 4.0
+ },
+ {
+  "a": "TCCCGTGATACTTATAGGCCCTATGCGAAGTCTGTGTTTTGTAAGACAGGCACGGAGGTGGGCTATTTAGAAACATG",
+  "b": "AG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "TCCCGTGATACTTATAGGCCCTATGCGAAGTCTGTGTTTTGTAAGACAGGCACGGAGGTGGGCTATTTAGAAACATG",
+  "b": "AG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 10.0
+ },
+ {
+  "a": "GTCCCGAGTACCCTTGGAGGTTCACTTG",
+  "b": "TACAAAGCCCTTCAATACCCGAGTGTGCGCTCGAT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 6.0
+ },
+ {
+  "a": "GTCCCGAGTACCCTTGGAGGTTCACTTG",
+  "b": "TACAAAGCCCTTCAATACCCGAGTGTGCGCTCGAT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 0.0
+ },
+ {
+  "a": "GTCCCGAGTACCCTTGGAGGTTCACTTG",
+  "b": "TACAAAGCCCTTCAATACCCGAGTGTGCGCTCGAT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 34.0
+ },
+ {
+  "a": "GTCCCGAGTACCCTTGGAGGTTCACTTG",
+  "b": "TACAAAGCCCTTCAATACCCGAGTGTGCGCTCGAT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 19.0
+ },
+ {
+  "a": "GTCCCGAGTACCCTTGGAGGTTCACTTG",
+  "b": "TACAAAGCCCTTCAATACCCGAGTGTGCGCTCGAT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 7.0
+ },
+ {
+  "a": "GTCCCGAGTACCCTTGGAGGTTCACTTG",
+  "b": "TACAAAGCCCTTCAATACCCGAGTGTGCGCTCGAT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 54.0
+ },
+ {
+  "a": "GTCCCGAGTACCCTTGGAGGTTCACTTG",
+  "b": "TACAAAGCCCTTCAATACCCGAGTGTGCGCTCGAT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 19.0
+ },
+ {
+  "a": "GTCCCGAGTACCCTTGGAGGTTCACTTG",
+  "b": "TACAAAGCCCTTCAATACCCGAGTGTGCGCTCGAT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 7.0
+ },
+ {
+  "a": "GTCCCGAGTACCCTTGGAGGTTCACTTG",
+  "b": "TACAAAGCCCTTCAATACCCGAGTGTGCGCTCGAT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 54.0
+ },
+ {
+  "a": "AGACGTCATTTGGGGCATATGTTACCCGCACGCCTCAATGGGTACGATTATGTCGAGCAACTT",
+  "b": "ACGTCATTTGG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 22.0
+ },
+ {
+  "a": "AGACGTCATTTGGGGCATATGTTACCCGCACGCCTCAATGGGTACGATTATGTCGAGCAACTT",
+  "b": "ACGTCATTTGG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 11.0
+ },
+ {
+  "a": "AGACGTCATTTGGGGCATATGTTACCCGCACGCCTCAATGGGTACGATTATGTCGAGCAACTT",
+  "b": "ACGTCATTTGG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 55.0
+ },
+ {
+  "a": "AGACGTCATTTGGGGCATATGTTACCCGCACGCCTCAATGGGTACGATTATGTCGAGCAACTT",
+  "b": "ACGTCATTTGG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -82.0
+ },
+ {
+  "a": "AGACGTCATTTGGGGCATATGTTACCCGCACGCCTCAATGGGTACGATTATGTCGAGCAACTT",
+  "b": "ACGTCATTTGG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -41.0
+ },
+ {
+  "a": "AGACGTCATTTGGGGCATATGTTACCCGCACGCCTCAATGGGTACGATTATGTCGAGCAACTT",
+  "b": "ACGTCATTTGG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -101.0
+ },
+ {
+  "a": "AGACGTCATTTGGGGCATATGTTACCCGCACGCCTCAATGGGTACGATTATGTCGAGCAACTT",
+  "b": "ACGTCATTTGG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 22.0
+ },
+ {
+  "a": "AGACGTCATTTGGGGCATATGTTACCCGCACGCCTCAATGGGTACGATTATGTCGAGCAACTT",
+  "b": "ACGTCATTTGG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 11.0
+ },
+ {
+  "a": "AGACGTCATTTGGGGCATATGTTACCCGCACGCCTCAATGGGTACGATTATGTCGAGCAACTT",
+  "b": "ACGTCATTTGG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 55.0
+ },
+ {
+  "a": "TTGGATAGGACGTGGTCGAAAACATTAGGTCCGCAGCGCCCT",
+  "b": "GACGGACCAAGCGGGGAGTAAGT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 11.0
+ },
+ {
+  "a": "TTGGATAGGACGTGGTCGAAAACATTAGGTCCGCAGCGCCCT",
+  "b": "GACGGACCAAGCGGGGAGTAAGT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "TTGGATAGGACGTGGTCGAAAACATTAGGTCCGCAGCGCCCT",
+  "b": "GACGGACCAAGCGGGGAGTAAGT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 29.0
+ },
+ {
+  "a": "TTGGATAGGACGTGGTCGAAAACATTAGGTCCGCAGCGCCCT",
+  "b": "GACGGACCAAGCGGGGAGTAAGT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -13.0
+ },
+ {
+  "a": "TTGGATAGGACGTGGTCGAAAACATTAGGTCCGCAGCGCCCT",
+  "b": "GACGGACCAAGCGGGGAGTAAGT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -10.0
+ },
+ {
+  "a": "TTGGATAGGACGTGGTCGAAAACATTAGGTCCGCAGCGCCCT",
+  "b": "GACGGACCAAGCGGGGAGTAAGT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 0.0
+ },
+ {
+  "a": "TTGGATAGGACGTGGTCGAAAACATTAGGTCCGCAGCGCCCT",
+  "b": "GACGGACCAAGCGGGGAGTAAGT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 11.0
+ },
+ {
+  "a": "TTGGATAGGACGTGGTCGAAAACATTAGGTCCGCAGCGCCCT",
+  "b": "GACGGACCAAGCGGGGAGTAAGT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "TTGGATAGGACGTGGTCGAAAACATTAGGTCCGCAGCGCCCT",
+  "b": "GACGGACCAAGCGGGGAGTAAGT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 29.0
+ },
+ {
+  "a": "TGTACGCGTAGACACCTTCTTGC",
+  "b": "AC",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 4.0
+ },
+ {
+  "a": "TGTACGCGTAGACACCTTCTTGC",
+  "b": "AC",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "TGTACGCGTAGACACCTTCTTGC",
+  "b": "AC",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 10.0
+ },
+ {
+  "a": "TGTACGCGTAGACACCTTCTTGC",
+  "b": "AC",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -38.0
+ },
+ {
+  "a": "TGTACGCGTAGACACCTTCTTGC",
+  "b": "AC",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -19.0
+ },
+ {
+  "a": "TGTACGCGTAGACACCTTCTTGC",
+  "b": "AC",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -53.0
+ },
+ {
+  "a": "TGTACGCGTAGACACCTTCTTGC",
+  "b": "AC",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 4.0
+ },
+ {
+  "a": "TGTACGCGTAGACACCTTCTTGC",
+  "b": "AC",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "TGTACGCGTAGACACCTTCTTGC",
+  "b": "AC",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 10.0
+ },
+ {
+  "a": "ACGGAGCCGATTCATCCGACGACCAACAAGTAGCGCCCGACTCACCACGGGCA",
+  "b": "AAGTTTCTTGA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 6.0
+ },
+ {
+  "a": "ACGGAGCCGATTCATCCGACGACCAACAAGTAGCGCCCGACTCACCACGGGCA",
+  "b": "AAGTTTCTTGA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 1.0
+ },
+ {
+  "a": "ACGGAGCCGATTCATCCGACGACCAACAAGTAGCGCCCGACTCACCACGGGCA",
+  "b": "AAGTTTCTTGA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 16.0
+ },
+ {
+  "a": "ACGGAGCCGATTCATCCGACGACCAACAAGTAGCGCCCGACTCACCACGGGCA",
+  "b": "AAGTTTCTTGA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -62.0
+ },
+ {
+  "a": "ACGGAGCCGATTCATCCGACGACCAACAAGTAGCGCCCGACTCACCACGGGCA",
+  "b": "AAGTTTCTTGA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -31.0
+ },
+ {
+  "a": "ACGGAGCCGATTCATCCGACGACCAACAAGTAGCGCCCGACTCACCACGGGCA",
+  "b": "AAGTTTCTTGA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -71.0
+ },
+ {
+  "a": "ACGGAGCCGATTCATCCGACGACCAACAAGTAGCGCCCGACTCACCACGGGCA",
+  "b": "AAGTTTCTTGA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 6.0
+ },
+ {
+  "a": "ACGGAGCCGATTCATCCGACGACCAACAAGTAGCGCCCGACTCACCACGGGCA",
+  "b": "AAGTTTCTTGA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 1.0
+ },
+ {
+  "a": "ACGGAGCCGATTCATCCGACGACCAACAAGTAGCGCCCGACTCACCACGGGCA",
+  "b": "AAGTTTCTTGA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 16.0
+ },
+ {
+  "a": "TATGTGGAACAATTGATAAGCATGGTCATCAGATTGGGGTAATCCTC",
+  "b": "ATTGATAAACAT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 21.0
+ },
+ {
+  "a": "TATGTGGAACAATTGATAAGCATGGTCATCAGATTGGGGTAATCCTC",
+  "b": "ATTGATAAACAT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 10.0
+ },
+ {
+  "a": "TATGTGGAACAATTGATAAGCATGGTCATCAGATTGGGGTAATCCTC",
+  "b": "ATTGATAAACAT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 51.0
+ },
+ {
+  "a": "TATGTGGAACAATTGATAAGCATGGTCATCAGATTGGGGTAATCCTC",
+  "b": "ATTGATAAACAT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -46.0
+ },
+ {
+  "a": "TATGTGGAACAATTGATAAGCATGGTCATCAGATTGGGGTAATCCTC",
+  "b": "ATTGATAAACAT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -23.0
+ },
+ {
+  "a": "TATGTGGAACAATTGATAAGCATGGTCATCAGATTGGGGTAATCCTC",
+  "b": "ATTGATAAACAT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -45.0
+ },
+ {
+  "a": "TATGTGGAACAATTGATAAGCATGGTCATCAGATTGGGGTAATCCTC",
+  "b": "ATTGATAAACAT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 21.0
+ },
+ {
+  "a": "TATGTGGAACAATTGATAAGCATGGTCATCAGATTGGGGTAATCCTC",
+  "b": "ATTGATAAACAT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 10.0
+ },
+ {
+  "a": "TATGTGGAACAATTGATAAGCATGGTCATCAGATTGGGGTAATCCTC",
+  "b": "ATTGATAAACAT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 51.0
+ },
+ {
+  "a": "CTCAATAAGGTTATATATTCCTTGAGGGGACG",
+  "b": "AGCAGCCGCCGGTTTAAGTTTCAAATCTTTCAGGCATTTCACCTTTTCTGATCGCTAATG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -19.0
+ },
+ {
+  "a": "CTCAATAAGGTTATATATTCCTTGAGGGGACG",
+  "b": "AGCAGCCGCCGGTTTAAGTTTCAAATCTTTCAGGCATTTCACCTTTTCTGATCGCTAATG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -14.0
+ },
+ {
+  "a": "CTCAATAAGGTTATATATTCCTTGAGGGGACG",
+  "b": "AGCAGCCGCCGGTTTAAGTTTCAAATCTTTCAGGCATTTCACCTTTTCTGATCGCTAATG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -2.0
+ },
+ {
+  "a": "CTCAATAAGGTTATATATTCCTTGAGGGGACG",
+  "b": "AGCAGCCGCCGGTTTAAGTTTCAAATCTTTCAGGCATTTCACCTTTTCTGATCGCTAATG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 16.0
+ },
+ {
+  "a": "CTCAATAAGGTTATATATTCCTTGAGGGGACG",
+  "b": "AGCAGCCGCCGGTTTAAGTTTCAAATCTTTCAGGCATTTCACCTTTTCTGATCGCTAATG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 3.0
+ },
+ {
+  "a": "CTCAATAAGGTTATATATTCCTTGAGGGGACG",
+  "b": "AGCAGCCGCCGGTTTAAGTTTCAAATCTTTCAGGCATTTCACCTTTTCTGATCGCTAATG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 43.0
+ },
+ {
+  "a": "CTCAATAAGGTTATATATTCCTTGAGGGGACG",
+  "b": "AGCAGCCGCCGGTTTAAGTTTCAAATCTTTCAGGCATTTCACCTTTTCTGATCGCTAATG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 16.0
+ },
+ {
+  "a": "CTCAATAAGGTTATATATTCCTTGAGGGGACG",
+  "b": "AGCAGCCGCCGGTTTAAGTTTCAAATCTTTCAGGCATTTCACCTTTTCTGATCGCTAATG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 3.0
+ },
+ {
+  "a": "CTCAATAAGGTTATATATTCCTTGAGGGGACG",
+  "b": "AGCAGCCGCCGGTTTAAGTTTCAAATCTTTCAGGCATTTCACCTTTTCTGATCGCTAATG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 43.0
+ },
+ {
+  "a": "GCTACATGGACCTAAAAGCGCAAATCCGCTGCGTTGGGCCGTGTCGA",
+  "b": "ACCTGGACCAAAAGAGCAAATCCGCTGCGTGGCCG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 58.0
+ },
+ {
+  "a": "GCTACATGGACCTAAAAGCGCAAATCCGCTGCGTTGGGCCGTGTCGA",
+  "b": "ACCTGGACCAAAAGAGCAAATCCGCTGCGTGGCCG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 28.0
+ },
+ {
+  "a": "GCTACATGGACCTAAAAGCGCAAATCCGCTGCGTTGGGCCGTGTCGA",
+  "b": "ACCTGGACCAAAAGAGCAAATCCGCTGCGTGGCCG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 148.0
+ },
+ {
+  "a": "GCTACATGGACCTAAAAGCGCAAATCCGCTGCGTTGGGCCGTGTCGA",
+  "b": "ACCTGGACCAAAAGAGCAAATCCGCTGCGTGGCCG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 40.0
+ },
+ {
+  "a": "GCTACATGGACCTAAAAGCGCAAATCCGCTGCGTTGGGCCGTGTCGA",
+  "b": "ACCTGGACCAAAAGAGCAAATCCGCTGCGTGGCCG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 19.0
+ },
+ {
+  "a": "GCTACATGGACCTAAAAGCGCAAATCCGCTGCGTTGGGCCGTGTCGA",
+  "b": "ACCTGGACCAAAAGAGCAAATCCGCTGCGTGGCCG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 122.0
+ },
+ {
+  "a": "GCTACATGGACCTAAAAGCGCAAATCCGCTGCGTTGGGCCGTGTCGA",
+  "b": "ACCTGGACCAAAAGAGCAAATCCGCTGCGTGGCCG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 58.0
+ },
+ {
+  "a": "GCTACATGGACCTAAAAGCGCAAATCCGCTGCGTTGGGCCGTGTCGA",
+  "b": "ACCTGGACCAAAAGAGCAAATCCGCTGCGTGGCCG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 28.0
+ },
+ {
+  "a": "GCTACATGGACCTAAAAGCGCAAATCCGCTGCGTTGGGCCGTGTCGA",
+  "b": "ACCTGGACCAAAAGAGCAAATCCGCTGCGTGGCCG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 148.0
+ },
+ {
+  "a": "CGGATCCACCAACTGGATTTTTGAAATAGGCTCCT",
+  "b": "A",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 2.0
+ },
+ {
+  "a": "CGGATCCACCAACTGGATTTTTGAAATAGGCTCCT",
+  "b": "A",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 1.0
+ },
+ {
+  "a": "CGGATCCACCAACTGGATTTTTGAAATAGGCTCCT",
+  "b": "A",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 5.0
+ },
+ {
+  "a": "CGGATCCACCAACTGGATTTTTGAAATAGGCTCCT",
+  "b": "A",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -66.0
+ },
+ {
+  "a": "CGGATCCACCAACTGGATTTTTGAAATAGGCTCCT",
+  "b": "A",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -33.0
+ },
+ {
+  "a": "CGGATCCACCAACTGGATTTTTGAAATAGGCTCCT",
+  "b": "A",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -97.0
+ },
+ {
+  "a": "CGGATCCACCAACTGGATTTTTGAAATAGGCTCCT",
+  "b": "A",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 2.0
+ },
+ {
+  "a": "CGGATCCACCAACTGGATTTTTGAAATAGGCTCCT",
+  "b": "A",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 1.0
+ },
+ {
+  "a": "CGGATCCACCAACTGGATTTTTGAAATAGGCTCCT",
+  "b": "A",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 5.0
+ },
+ {
+  "a": "AAGCCTATCCCAAGGGAGCGAT",
+  "b": "CCAAGGGAC",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 16.0
+ },
+ {
+  "a": "AAGCCTATCCCAAGGGAGCGAT",
+  "b": "CCAAGGGAC",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 8.0
+ },
+ {
+  "a": "AAGCCTATCCCAAGGGAGCGAT",
+  "b": "CCAAGGGAC",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 42.0
+ },
+ {
+  "a": "AAGCCTATCCCAAGGGAGCGAT",
+  "b": "CCAAGGGAC",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -8.0
+ },
+ {
+  "a": "AAGCCTATCCCAAGGGAGCGAT",
+  "b": "CCAAGGGAC",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -4.0
+ },
+ {
+  "a": "AAGCCTATCCCAAGGGAGCGAT",
+  "b": "CCAAGGGAC",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 6.0
+ },
+ {
+  "a": "AAGCCTATCCCAAGGGAGCGAT",
+  "b": "CCAAGGGAC",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 16.0
+ },
+ {
+  "a": "AAGCCTATCCCAAGGGAGCGAT",
+  "b": "CCAAGGGAC",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 8.0
+ },
+ {
+  "a": "AAGCCTATCCCAAGGGAGCGAT",
+  "b": "CCAAGGGAC",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 42.0
+ },
+ {
+  "a": "ATTATCACCCTAGCAACGCGACTCG",
+  "b": "CTCAGCTGTGCC",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 8.0
+ },
+ {
+  "a": "ATTATCACCCTAGCAACGCGACTCG",
+  "b": "CTCAGCTGTGCC",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "ATTATCACCCTAGCAACGCGACTCG",
+  "b": "CTCAGCTGTGCC",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 22.0
+ },
+ {
+  "a": "ATTATCACCCTAGCAACGCGACTCG",
+  "b": "CTCAGCTGTGCC",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -11.0
+ },
+ {
+  "a": "ATTATCACCCTAGCAACGCGACTCG",
+  "b": "CTCAGCTGTGCC",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -7.0
+ },
+ {
+  "a": "ATTATCACCCTAGCAACGCGACTCG",
+  "b": "CTCAGCTGTGCC",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -5.0
+ },
+ {
+  "a": "ATTATCACCCTAGCAACGCGACTCG",
+  "b": "CTCAGCTGTGCC",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 8.0
+ },
+ {
+  "a": "ATTATCACCCTAGCAACGCGACTCG",
+  "b": "CTCAGCTGTGCC",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 3.0
+ },
+ {
+  "a": "ATTATCACCCTAGCAACGCGACTCG",
+  "b": "CTCAGCTGTGCC",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 22.0
+ },
+ {
+  "a": "AACATGGTGGAGCCGGCTTACTAACCTTCCTACC",
+  "b": "CCGGCATGAACGGGCTTACTAACCTTTCTA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 36.0
+ },
+ {
+  "a": "AACATGGTGGAGCCGGCTTACTAACCTTCCTACC",
+  "b": "CCGGCATGAACGGGCTTACTAACCTTTCTA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 16.0
+ },
+ {
+  "a": "AACATGGTGGAGCCGGCTTACTAACCTTCCTACC",
+  "b": "CCGGCATGAACGGGCTTACTAACCTTTCTA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 92.0
+ },
+ {
+  "a": "AACATGGTGGAGCCGGCTTACTAACCTTCCTACC",
+  "b": "CCGGCATGAACGGGCTTACTAACCTTTCTA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 29.0
+ },
+ {
+  "a": "AACATGGTGGAGCCGGCTTACTAACCTTCCTACC",
+  "b": "CCGGCATGAACGGGCTTACTAACCTTTCTA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 12.0
+ },
+ {
+  "a": "AACATGGTGGAGCCGGCTTACTAACCTTCCTACC",
+  "b": "CCGGCATGAACGGGCTTACTAACCTTTCTA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 81.0
+ },
+ {
+  "a": "AACATGGTGGAGCCGGCTTACTAACCTTCCTACC",
+  "b": "CCGGCATGAACGGGCTTACTAACCTTTCTA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 36.0
+ },
+ {
+  "a": "AACATGGTGGAGCCGGCTTACTAACCTTCCTACC",
+  "b": "CCGGCATGAACGGGCTTACTAACCTTTCTA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 16.0
+ },
+ {
+  "a": "AACATGGTGGAGCCGGCTTACTAACCTTCCTACC",
+  "b": "CCGGCATGAACGGGCTTACTAACCTTTCTA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 92.0
+ },
+ {
+  "a": "TACGTGTCTCATGACCAGAAGTGACTGCATAACGTCTCCGATTTAACGCGGGAATCAC",
+  "b": "TGTCGCTGCTCACGCGTCTCACAGCGGCGG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 20.0
+ },
+ {
+  "a": "TACGTGTCTCATGACCAGAAGTGACTGCATAACGTCTCCGATTTAACGCGGGAATCAC",
+  "b": "TGTCGCTGCTCACGCGTCTCACAGCGGCGG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 8.0
+ },
+ {
+  "a": "TACGTGTCTCATGACCAGAAGTGACTGCATAACGTCTCCGATTTAACGCGGGAATCAC",
+  "b": "TGTCGCTGCTCACGCGTCTCACAGCGGCGG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 65.0
+ },
+ {
+  "a": "TACGTGTCTCATGACCAGAAGTGACTGCATAACGTCTCCGATTTAACGCGGGAATCAC",
+  "b": "TGTCGCTGCTCACGCGTCTCACAGCGGCGG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -11.0
+ },
+ {
+  "a": "TACGTGTCTCATGACCAGAAGTGACTGCATAACGTCTCCGATTTAACGCGGGAATCAC",
+  "b": "TGTCGCTGCTCACGCGTCTCACAGCGGCGG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -8.0
+ },
+ {
+  "a": "TACGTGTCTCATGACCAGAAGTGACTGCATAACGTCTCCGATTTAACGCGGGAATCAC",
+  "b": "TGTCGCTGCTCACGCGTCTCACAGCGGCGG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 23.0
+ },
+ {
+  "a": "TACGTGTCTCATGACCAGAAGTGACTGCATAACGTCTCCGATTTAACGCGGGAATCAC",
+  "b": "TGTCGCTGCTCACGCGTCTCACAGCGGCGG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 20.0
+ },
+ {
+  "a": "TACGTGTCTCATGACCAGAAGTGACTGCATAACGTCTCCGATTTAACGCGGGAATCAC",
+  "b": "TGTCGCTGCTCACGCGTCTCACAGCGGCGG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 8.0
+ },
+ {
+  "a": "TACGTGTCTCATGACCAGAAGTGACTGCATAACGTCTCCGATTTAACGCGGGAATCAC",
+  "b": "TGTCGCTGCTCACGCGTCTCACAGCGGCGG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 65.0
+ },
+ {
+  "a": "CTAGCAGGCTGAAGGATAGGCCAAAAACGAATTTGTAACCTAC",
+  "b": "CCAAAACCGAA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 19.0
+ },
+ {
+  "a": "CTAGCAGGCTGAAGGATAGGCCAAAAACGAATTTGTAACCTAC",
+  "b": "CCAAAACCGAA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 9.0
+ },
+ {
+  "a": "CTAGCAGGCTGAAGGATAGGCCAAAAACGAATTTGTAACCTAC",
+  "b": "CCAAAACCGAA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 46.0
+ },
+ {
+  "a": "CTAGCAGGCTGAAGGATAGGCCAAAAACGAATTTGTAACCTAC",
+  "b": "CCAAAACCGAA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -42.0
+ },
+ {
+  "a": "CTAGCAGGCTGAAGGATAGGCCAAAAACGAATTTGTAACCTAC",
+  "b": "CCAAAACCGAA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -21.0
+ },
+ {
+  "a": "CTAGCAGGCTGAAGGATAGGCCAAAAACGAATTTGTAACCTAC",
+  "b": "CCAAAACCGAA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -41.0
+ },
+ {
+  "a": "CTAGCAGGCTGAAGGATAGGCCAAAAACGAATTTGTAACCTAC",
+  "b": "CCAAAACCGAA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 19.0
+ },
+ {
+  "a": "CTAGCAGGCTGAAGGATAGGCCAAAAACGAATTTGTAACCTAC",
+  "b": "CCAAAACCGAA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 9.0
+ },
+ {
+  "a": "CTAGCAGGCTGAAGGATAGGCCAAAAACGAATTTGTAACCTAC",
+  "b": "CCAAAACCGAA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 46.0
+ },
+ {
+  "a": "ATAATGCCTTTTAGGAACCGAGGGCCCTGCACATAACGCCGTGTCT",
+  "b": "ACCATTTGACCAGGTGCAGTGG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 17.0
+ },
+ {
+  "a": "ATAATGCCTTTTAGGAACCGAGGGCCCTGCACATAACGCCGTGTCT",
+  "b": "ACCATTTGACCAGGTGCAGTGG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 6.0
+ },
+ {
+  "a": "ATAATGCCTTTTAGGAACCGAGGGCCCTGCACATAACGCCGTGTCT",
+  "b": "ACCATTTGACCAGGTGCAGTGG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 49.0
+ },
+ {
+  "a": "ATAATGCCTTTTAGGAACCGAGGGCCCTGCACATAACGCCGTGTCT",
+  "b": "ACCATTTGACCAGGTGCAGTGG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -10.0
+ },
+ {
+  "a": "ATAATGCCTTTTAGGAACCGAGGGCCCTGCACATAACGCCGTGTCT",
+  "b": "ACCATTTGACCAGGTGCAGTGG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -6.0
+ },
+ {
+  "a": "ATAATGCCTTTTAGGAACCGAGGGCCCTGCACATAACGCCGTGTCT",
+  "b": "ACCATTTGACCAGGTGCAGTGG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 21.0
+ },
+ {
+  "a": "ATAATGCCTTTTAGGAACCGAGGGCCCTGCACATAACGCCGTGTCT",
+  "b": "ACCATTTGACCAGGTGCAGTGG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 17.0
+ },
+ {
+  "a": "ATAATGCCTTTTAGGAACCGAGGGCCCTGCACATAACGCCGTGTCT",
+  "b": "ACCATTTGACCAGGTGCAGTGG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 6.0
+ },
+ {
+  "a": "ATAATGCCTTTTAGGAACCGAGGGCCCTGCACATAACGCCGTGTCT",
+  "b": "ACCATTTGACCAGGTGCAGTGG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 49.0
+ },
+ {
+  "a": "TCCACGCTAACTGGGTTTAAATCTGGT",
+  "b": "GCTACCTACGCTTAAAACT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 23.0
+ },
+ {
+  "a": "TCCACGCTAACTGGGTTTAAATCTGGT",
+  "b": "GCTACCTACGCTTAAAACT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 9.0
+ },
+ {
+  "a": "TCCACGCTAACTGGGTTTAAATCTGGT",
+  "b": "GCTACCTACGCTTAAAACT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 50.0
+ },
+ {
+  "a": "TCCACGCTAACTGGGTTTAAATCTGGT",
+  "b": "GCTACCTACGCTTAAAACT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 10.0
+ },
+ {
+  "a": "TCCACGCTAACTGGGTTTAAATCTGGT",
+  "b": "GCTACCTACGCTTAAAACT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 3.0
+ },
+ {
+  "a": "TCCACGCTAACTGGGTTTAAATCTGGT",
+  "b": "GCTACCTACGCTTAAAACT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 37.0
+ },
+ {
+  "a": "TCCACGCTAACTGGGTTTAAATCTGGT",
+  "b": "GCTACCTACGCTTAAAACT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 23.0
+ },
+ {
+  "a": "TCCACGCTAACTGGGTTTAAATCTGGT",
+  "b": "GCTACCTACGCTTAAAACT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 9.0
+ },
+ {
+  "a": "TCCACGCTAACTGGGTTTAAATCTGGT",
+  "b": "GCTACCTACGCTTAAAACT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 50.0
+ },
+ {
+  "a": "GTCTAAGTTTCTTTTGGCAGTAAAAATGCCCCTGA",
+  "b": "TTTCGAACAGATAGGTCGGCCGAGGAACTGTTCTT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 11.0
+ },
+ {
+  "a": "GTCTAAGTTTCTTTTGGCAGTAAAAATGCCCCTGA",
+  "b": "TTTCGAACAGATAGGTCGGCCGAGGAACTGTTCTT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -1.0
+ },
+ {
+  "a": "GTCTAAGTTTCTTTTGGCAGTAAAAATGCCCCTGA",
+  "b": "TTTCGAACAGATAGGTCGGCCGAGGAACTGTTCTT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 24.0
+ },
+ {
+  "a": "GTCTAAGTTTCTTTTGGCAGTAAAAATGCCCCTGA",
+  "b": "TTTCGAACAGATAGGTCGGCCGAGGAACTGTTCTT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 9.0
+ },
+ {
+  "a": "GTCTAAGTTTCTTTTGGCAGTAAAAATGCCCCTGA",
+  "b": "TTTCGAACAGATAGGTCGGCCGAGGAACTGTTCTT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -2.0
+ },
+ {
+  "a": "GTCTAAGTTTCTTTTGGCAGTAAAAATGCCCCTGA",
+  "b": "TTTCGAACAGATAGGTCGGCCGAGGAACTGTTCTT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 22.0
+ },
+ {
+  "a": "GTCTAAGTTTCTTTTGGCAGTAAAAATGCCCCTGA",
+  "b": "TTTCGAACAGATAGGTCGGCCGAGGAACTGTTCTT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 14.0
+ },
+ {
+  "a": "GTCTAAGTTTCTTTTGGCAGTAAAAATGCCCCTGA",
+  "b": "TTTCGAACAGATAGGTCGGCCGAGGAACTGTTCTT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "GTCTAAGTTTCTTTTGGCAGTAAAAATGCCCCTGA",
+  "b": "TTTCGAACAGATAGGTCGGCCGAGGAACTGTTCTT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 42.0
+ },
+ {
+  "a": "AAAGACCCTCGTGCTCTCGTCGGCGTGT",
+  "b": "TCTCTCGGCGGTGT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 22.0
+ },
+ {
+  "a": "AAAGACCCTCGTGCTCTCGTCGGCGTGT",
+  "b": "TCTCTCGGCGGTGT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 11.0
+ },
+ {
+  "a": "AAAGACCCTCGTGCTCTCGTCGGCGTGT",
+  "b": "TCTCTCGGCGGTGT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 59.0
+ },
+ {
+  "a": "AAAGACCCTCGTGCTCTCGTCGGCGTGT",
+  "b": "TCTCTCGGCGGTGT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -3.0
+ },
+ {
+  "a": "AAAGACCCTCGTGCTCTCGTCGGCGTGT",
+  "b": "TCTCTCGGCGGTGT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -2.0
+ },
+ {
+  "a": "AAAGACCCTCGTGCTCTCGTCGGCGTGT",
+  "b": "TCTCTCGGCGGTGT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 19.0
+ },
+ {
+  "a": "AAAGACCCTCGTGCTCTCGTCGGCGTGT",
+  "b": "TCTCTCGGCGGTGT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 22.0
+ },
+ {
+  "a": "AAAGACCCTCGTGCTCTCGTCGGCGTGT",
+  "b": "TCTCTCGGCGGTGT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 11.0
+ },
+ {
+  "a": "AAAGACCCTCGTGCTCTCGTCGGCGTGT",
+  "b": "TCTCTCGGCGGTGT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 59.0
+ },
+ {
+  "a": "GTCACTCCGCGGCTGAAAGAGTGGTAGATAGAAAATGAA",
+  "b": "CAGTAATACATTACAC",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 10.0
+ },
+ {
+  "a": "GTCACTCCGCGGCTGAAAGAGTGGTAGATAGAAAATGAA",
+  "b": "CAGTAATACATTACAC",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "GTCACTCCGCGGCTGAAAGAGTGGTAGATAGAAAATGAA",
+  "b": "CAGTAATACATTACAC",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 24.0
+ },
+ {
+  "a": "GTCACTCCGCGGCTGAAAGAGTGGTAGATAGAAAATGAA",
+  "b": "CAGTAATACATTACAC",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -26.0
+ },
+ {
+  "a": "GTCACTCCGCGGCTGAAAGAGTGGTAGATAGAAAATGAA",
+  "b": "CAGTAATACATTACAC",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -14.0
+ },
+ {
+  "a": "GTCACTCCGCGGCTGAAAGAGTGGTAGATAGAAAATGAA",
+  "b": "CAGTAATACATTACAC",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -17.0
+ },
+ {
+  "a": "GTCACTCCGCGGCTGAAAGAGTGGTAGATAGAAAATGAA",
+  "b": "CAGTAATACATTACAC",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 10.0
+ },
+ {
+  "a": "GTCACTCCGCGGCTGAAAGAGTGGTAGATAGAAAATGAA",
+  "b": "CAGTAATACATTACAC",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 3.0
+ },
+ {
+  "a": "GTCACTCCGCGGCTGAAAGAGTGGTAGATAGAAAATGAA",
+  "b": "CAGTAATACATTACAC",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 27.0
+ },
+ {
+  "a": "TAAGGCTTCGTTAGTCGTGTGTCTTCTCTCAGTC",
+  "b": "AG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 4.0
+ },
+ {
+  "a": "TAAGGCTTCGTTAGTCGTGTGTCTTCTCTCAGTC",
+  "b": "AG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "TAAGGCTTCGTTAGTCGTGTGTCTTCTCTCAGTC",
+  "b": "AG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 10.0
+ },
+ {
+  "a": "TAAGGCTTCGTTAGTCGTGTGTCTTCTCTCAGTC",
+  "b": "AG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -60.0
+ },
+ {
+  "a": "TAAGGCTTCGTTAGTCGTGTGTCTTCTCTCAGTC",
+  "b": "AG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -30.0
+ },
+ {
+  "a": "TAAGGCTTCGTTAGTCGTGTGTCTTCTCTCAGTC",
+  "b": "AG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -86.0
+ },
+ {
+  "a": "TAAGGCTTCGTTAGTCGTGTGTCTTCTCTCAGTC",
+  "b": "AG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 4.0
+ },
+ {
+  "a": "TAAGGCTTCGTTAGTCGTGTGTCTTCTCTCAGTC",
+  "b": "AG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "TAAGGCTTCGTTAGTCGTGTGTCTTCTCTCAGTC",
+  "b": "AG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 10.0
+ },
+ {
+  "a": "GTAACGATAGACAGAGTAACT",
+  "b": "GGCTCAGTTTGGAGTAGGGTAGCCGTACGTACTACCCG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -4.0
+ },
+ {
+  "a": "GTAACGATAGACAGAGTAACT",
+  "b": "GGCTCAGTTTGGAGTAGGGTAGCCGTACGTACTACCCG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -4.0
+ },
+ {
+  "a": "GTAACGATAGACAGAGTAACT",
+  "b": "GGCTCAGTTTGGAGTAGGGTAGCCGTACGTACTACCCG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 19.0
+ },
+ {
+  "a": "GTAACGATAGACAGAGTAACT",
+  "b": "GGCTCAGTTTGGAGTAGGGTAGCCGTACGTACTACCCG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 17.0
+ },
+ {
+  "a": "GTAACGATAGACAGAGTAACT",
+  "b": "GGCTCAGTTTGGAGTAGGGTAGCCGTACGTACTACCCG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 7.0
+ },
+ {
+  "a": "GTAACGATAGACAGAGTAACT",
+  "b": "GGCTCAGTTTGGAGTAGGGTAGCCGTACGTACTACCCG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 48.0
+ },
+ {
+  "a": "GTAACGATAGACAGAGTAACT",
+  "b": "GGCTCAGTTTGGAGTAGGGTAGCCGTACGTACTACCCG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 17.0
+ },
+ {
+  "a": "GTAACGATAGACAGAGTAACT",
+  "b": "GGCTCAGTTTGGAGTAGGGTAGCCGTACGTACTACCCG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 7.0
+ },
+ {
+  "a": "GTAACGATAGACAGAGTAACT",
+  "b": "GGCTCAGTTTGGAGTAGGGTAGCCGTACGTACTACCCG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 48.0
+ },
+ {
+  "a": "GGCTGGGCGATGTCCCACTTAAATT",
+  "b": "TCCCACTTA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 18.0
+ },
+ {
+  "a": "GGCTGGGCGATGTCCCACTTAAATT",
+  "b": "TCCCACTTA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 9.0
+ },
+ {
+  "a": "GGCTGGGCGATGTCCCACTTAAATT",
+  "b": "TCCCACTTA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 45.0
+ },
+ {
+  "a": "GGCTGGGCGATGTCCCACTTAAATT",
+  "b": "TCCCACTTA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -14.0
+ },
+ {
+  "a": "GGCTGGGCGATGTCCCACTTAAATT",
+  "b": "TCCCACTTA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -7.0
+ },
+ {
+  "a": "GGCTGGGCGATGTCCCACTTAAATT",
+  "b": "TCCCACTTA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -3.0
+ },
+ {
+  "a": "GGCTGGGCGATGTCCCACTTAAATT",
+  "b": "TCCCACTTA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 18.0
+ },
+ {
+  "a": "GGCTGGGCGATGTCCCACTTAAATT",
+  "b": "TCCCACTTA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 9.0
+ },
+ {
+  "a": "GGCTGGGCGATGTCCCACTTAAATT",
+  "b": "TCCCACTTA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 45.0
+ },
+ {
+  "a": "GACGTGCTGGACAGCTTTTGGCTGACCGCCAGGATTATGGTACGGA",
+  "b": "CTAACGCGGACCCATGTGGATTCTCATAGATTGGGCCACAGACCGTACCCGCCACGGATA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 8.0
+ },
+ {
+  "a": "GACGTGCTGGACAGCTTTTGGCTGACCGCCAGGATTATGGTACGGA",
+  "b": "CTAACGCGGACCCATGTGGATTCTCATAGATTGGGCCACAGACCGTACCCGCCACGGATA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -1.0
+ },
+ {
+  "a": "GACGTGCTGGACAGCTTTTGGCTGACCGCCAGGATTATGGTACGGA",
+  "b": "CTAACGCGGACCCATGTGGATTCTCATAGATTGGGCCACAGACCGTACCCGCCACGGATA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 58.0
+ },
+ {
+  "a": "GACGTGCTGGACAGCTTTTGGCTGACCGCCAGGATTATGGTACGGA",
+  "b": "CTAACGCGGACCCATGTGGATTCTCATAGATTGGGCCACAGACCGTACCCGCCACGGATA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 23.0
+ },
+ {
+  "a": "GACGTGCTGGACAGCTTTTGGCTGACCGCCAGGATTATGGTACGGA",
+  "b": "CTAACGCGGACCCATGTGGATTCTCATAGATTGGGCCACAGACCGTACCCGCCACGGATA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 6.0
+ },
+ {
+  "a": "GACGTGCTGGACAGCTTTTGGCTGACCGCCAGGATTATGGTACGGA",
+  "b": "CTAACGCGGACCCATGTGGATTCTCATAGATTGGGCCACAGACCGTACCCGCCACGGATA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 69.0
+ },
+ {
+  "a": "GACGTGCTGGACAGCTTTTGGCTGACCGCCAGGATTATGGTACGGA",
+  "b": "CTAACGCGGACCCATGTGGATTCTCATAGATTGGGCCACAGACCGTACCCGCCACGGATA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 23.0
+ },
+ {
+  "a": "GACGTGCTGGACAGCTTTTGGCTGACCGCCAGGATTATGGTACGGA",
+  "b": "CTAACGCGGACCCATGTGGATTCTCATAGATTGGGCCACAGACCGTACCCGCCACGGATA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 8.0
+ },
+ {
+  "a": "GACGTGCTGGACAGCTTTTGGCTGACCGCCAGGATTATGGTACGGA",
+  "b": "CTAACGCGGACCCATGTGGATTCTCATAGATTGGGCCACAGACCGTACCCGCCACGGATA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 73.0
+ },
+ {
+  "a": "GAGACAAAACGACGGCAAGCGTCTATTAAGGCCCGATAGGTGCACTTTACGTATC",
+  "b": "AACAAATACGCACGGGCAAGCGTCATTTAATGCCCGTAG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 53.0
+ },
+ {
+  "a": "GAGACAAAACGACGGCAAGCGTCTATTAAGGCCCGATAGGTGCACTTTACGTATC",
+  "b": "AACAAATACGCACGGGCAAGCGTCATTTAATGCCCGTAG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 26.0
+ },
+ {
+  "a": "GAGACAAAACGACGGCAAGCGTCTATTAAGGCCCGATAGGTGCACTTTACGTATC",
+  "b": "AACAAATACGCACGGGCAAGCGTCATTTAATGCCCGTAG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 145.0
+ },
+ {
+  "a": "GAGACAAAACGACGGCAAGCGTCTATTAAGGCCCGATAGGTGCACTTTACGTATC",
+  "b": "AACAAATACGCACGGGCAAGCGTCATTTAATGCCCGTAG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 22.0
+ },
+ {
+  "a": "GAGACAAAACGACGGCAAGCGTCTATTAAGGCCCGATAGGTGCACTTTACGTATC",
+  "b": "AACAAATACGCACGGGCAAGCGTCATTTAATGCCCGTAG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 10.0
+ },
+ {
+  "a": "GAGACAAAACGACGGCAAGCGTCTATTAAGGCCCGATAGGTGCACTTTACGTATC",
+  "b": "AACAAATACGCACGGGCAAGCGTCATTTAATGCCCGTAG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 97.0
+ },
+ {
+  "a": "GAGACAAAACGACGGCAAGCGTCTATTAAGGCCCGATAGGTGCACTTTACGTATC",
+  "b": "AACAAATACGCACGGGCAAGCGTCATTTAATGCCCGTAG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 53.0
+ },
+ {
+  "a": "GAGACAAAACGACGGCAAGCGTCTATTAAGGCCCGATAGGTGCACTTTACGTATC",
+  "b": "AACAAATACGCACGGGCAAGCGTCATTTAATGCCCGTAG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 26.0
+ },
+ {
+  "a": "GAGACAAAACGACGGCAAGCGTCTATTAAGGCCCGATAGGTGCACTTTACGTATC",
+  "b": "AACAAATACGCACGGGCAAGCGTCATTTAATGCCCGTAG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 145.0
+ },
+ {
+  "a": "TAAGCCCCCGCTTATACGGGGTGTGGCGCGTGGAACATCGCCC",
+  "b": "TGTATAAACGGAATTAGTGTAAGAA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 13.0
+ },
+ {
+  "a": "TAAGCCCCCGCTTATACGGGGTGTGGCGCGTGGAACATCGCCC",
+  "b": "TGTATAAACGGAATTAGTGTAAGAA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "TAAGCCCCCGCTTATACGGGGTGTGGCGCGTGGAACATCGCCC",
+  "b": "TGTATAAACGGAATTAGTGTAAGAA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 39.0
+ },
+ {
+  "a": "TAAGCCCCCGCTTATACGGGGTGTGGCGCGTGGAACATCGCCC",
+  "b": "TGTATAAACGGAATTAGTGTAAGAA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -13.0
+ },
+ {
+  "a": "TAAGCCCCCGCTTATACGGGGTGTGGCGCGTGGAACATCGCCC",
+  "b": "TGTATAAACGGAATTAGTGTAAGAA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -10.0
+ },
+ {
+  "a": "TAAGCCCCCGCTTATACGGGGTGTGGCGCGTGGAACATCGCCC",
+  "b": "TGTATAAACGGAATTAGTGTAAGAA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -1.0
+ },
+ {
+  "a": "TAAGCCCCCGCTTATACGGGGTGTGGCGCGTGGAACATCGCCC",
+  "b": "TGTATAAACGGAATTAGTGTAAGAA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 13.0
+ },
+ {
+  "a": "TAAGCCCCCGCTTATACGGGGTGTGGCGCGTGGAACATCGCCC",
+  "b": "TGTATAAACGGAATTAGTGTAAGAA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "TAAGCCCCCGCTTATACGGGGTGTGGCGCGTGGAACATCGCCC",
+  "b": "TGTATAAACGGAATTAGTGTAAGAA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 39.0
+ },
+ {
+  "a": "GAGCCTGACGGGCCTATCGCCTTTCGCGAGCACTTCTACGATCGACGCCCAC",
+  "b": "GGCCTACGGACTTTCGCCGAAGCACATT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 35.0
+ },
+ {
+  "a": "GAGCCTGACGGGCCTATCGCCTTTCGCGAGCACTTCTACGATCGACGCCCAC",
+  "b": "GGCCTACGGACTTTCGCCGAAGCACATT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 17.0
+ },
+ {
+  "a": "GAGCCTGACGGGCCTATCGCCTTTCGCGAGCACTTCTACGATCGACGCCCAC",
+  "b": "GGCCTACGGACTTTCGCCGAAGCACATT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 96.0
+ },
+ {
+  "a": "GAGCCTGACGGGCCTATCGCCTTTCGCGAGCACTTCTACGATCGACGCCCAC",
+  "b": "GGCCTACGGACTTTCGCCGAAGCACATT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -2.0
+ },
+ {
+  "a": "GAGCCTGACGGGCCTATCGCCTTTCGCGAGCACTTCTACGATCGACGCCCAC",
+  "b": "GGCCTACGGACTTTCGCCGAAGCACATT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -2.0
+ },
+ {
+  "a": "GAGCCTGACGGGCCTATCGCCTTTCGCGAGCACTTCTACGATCGACGCCCAC",
+  "b": "GGCCTACGGACTTTCGCCGAAGCACATT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 44.0
+ },
+ {
+  "a": "GAGCCTGACGGGCCTATCGCCTTTCGCGAGCACTTCTACGATCGACGCCCAC",
+  "b": "GGCCTACGGACTTTCGCCGAAGCACATT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 35.0
+ },
+ {
+  "a": "GAGCCTGACGGGCCTATCGCCTTTCGCGAGCACTTCTACGATCGACGCCCAC",
+  "b": "GGCCTACGGACTTTCGCCGAAGCACATT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 17.0
+ },
+ {
+  "a": "GAGCCTGACGGGCCTATCGCCTTTCGCGAGCACTTCTACGATCGACGCCCAC",
+  "b": "GGCCTACGGACTTTCGCCGAAGCACATT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 96.0
+ },
+ {
+  "a": "GTTGCAATCAGAAAAAGTTACACTTA",
+  "b": "ATCATA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 9.0
+ },
+ {
+  "a": "GTTGCAATCAGAAAAAGTTACACTTA",
+  "b": "ATCATA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "GTTGCAATCAGAAAAAGTTACACTTA",
+  "b": "ATCATA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 21.0
+ },
+ {
+  "a": "GTTGCAATCAGAAAAAGTTACACTTA",
+  "b": "ATCATA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -28.0
+ },
+ {
+  "a": "GTTGCAATCAGAAAAAGTTACACTTA",
+  "b": "ATCATA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -14.0
+ },
+ {
+  "a": "GTTGCAATCAGAAAAAGTTACACTTA",
+  "b": "ATCATA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -30.0
+ },
+ {
+  "a": "GTTGCAATCAGAAAAAGTTACACTTA",
+  "b": "ATCATA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 9.0
+ },
+ {
+  "a": "GTTGCAATCAGAAAAAGTTACACTTA",
+  "b": "ATCATA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "GTTGCAATCAGAAAAAGTTACACTTA",
+  "b": "ATCATA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 21.0
+ },
+ {
+  "a": "AATGTTAGCGGAAAGGTCGGCGTTATACATGCCTATGAACGACCGAAT",
+  "b": "GTATACGAGCCTATTGCG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 20.0
+ },
+ {
+  "a": "AATGTTAGCGGAAAGGTCGGCGTTATACATGCCTATGAACGACCGAAT",
+  "b": "GTATACGAGCCTATTGCG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 10.0
+ },
+ {
+  "a": "AATGTTAGCGGAAAGGTCGGCGTTATACATGCCTATGAACGACCGAAT",
+  "b": "GTATACGAGCCTATTGCG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 62.0
+ },
+ {
+  "a": "AATGTTAGCGGAAAGGTCGGCGTTATACATGCCTATGAACGACCGAAT",
+  "b": "GTATACGAGCCTATTGCG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -30.0
+ },
+ {
+  "a": "AATGTTAGCGGAAAGGTCGGCGTTATACATGCCTATGAACGACCGAAT",
+  "b": "GTATACGAGCCTATTGCG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -15.0
+ },
+ {
+  "a": "AATGTTAGCGGAAAGGTCGGCGTTATACATGCCTATGAACGACCGAAT",
+  "b": "GTATACGAGCCTATTGCG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -11.0
+ },
+ {
+  "a": "AATGTTAGCGGAAAGGTCGGCGTTATACATGCCTATGAACGACCGAAT",
+  "b": "GTATACGAGCCTATTGCG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 20.0
+ },
+ {
+  "a": "AATGTTAGCGGAAAGGTCGGCGTTATACATGCCTATGAACGACCGAAT",
+  "b": "GTATACGAGCCTATTGCG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 10.0
+ },
+ {
+  "a": "AATGTTAGCGGAAAGGTCGGCGTTATACATGCCTATGAACGACCGAAT",
+  "b": "GTATACGAGCCTATTGCG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 62.0
+ },
+ {
+  "a": "TGTGATCTGACTGCTGTGTACCA",
+  "b": "GTACCTCAGATGTACGTAGCGCCAATGAACTTTCCTCTATTGCGCT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -15.0
+ },
+ {
+  "a": "TGTGATCTGACTGCTGTGTACCA",
+  "b": "GTACCTCAGATGTACGTAGCGCCAATGAACTTTCCTCTATTGCGCT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -9.0
+ },
+ {
+  "a": "TGTGATCTGACTGCTGTGTACCA",
+  "b": "GTACCTCAGATGTACGTAGCGCCAATGAACTTTCCTCTATTGCGCT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 10.0
+ },
+ {
+  "a": "TGTGATCTGACTGCTGTGTACCA",
+  "b": "GTACCTCAGATGTACGTAGCGCCAATGAACTTTCCTCTATTGCGCT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 12.0
+ },
+ {
+  "a": "TGTGATCTGACTGCTGTGTACCA",
+  "b": "GTACCTCAGATGTACGTAGCGCCAATGAACTTTCCTCTATTGCGCT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "TGTGATCTGACTGCTGTGTACCA",
+  "b": "GTACCTCAGATGTACGTAGCGCCAATGAACTTTCCTCTATTGCGCT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 41.0
+ },
+ {
+  "a": "TGTGATCTGACTGCTGTGTACCA",
+  "b": "GTACCTCAGATGTACGTAGCGCCAATGAACTTTCCTCTATTGCGCT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 13.0
+ },
+ {
+  "a": "TGTGATCTGACTGCTGTGTACCA",
+  "b": "GTACCTCAGATGTACGTAGCGCCAATGAACTTTCCTCTATTGCGCT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 5.0
+ },
+ {
+  "a": "TGTGATCTGACTGCTGTGTACCA",
+  "b": "GTACCTCAGATGTACGTAGCGCCAATGAACTTTCCTCTATTGCGCT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 44.0
+ },
+ {
+  "a": "TGAACGGCACTTCGATCACTCCGAGAACCGCCAGAATGCTTACCGTGAGTAGCGGCAGATCGACCTTCAA",
+  "b": "CAACTCGACATGCCAGAATCTT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 26.0
+ },
+ {
+  "a": "TGAACGGCACTTCGATCACTCCGAGAACCGCCAGAATGCTTACCGTGAGTAGCGGCAGATCGACCTTCAA",
+  "b": "CAACTCGACATGCCAGAATCTT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 12.0
+ },
+ {
+  "a": "TGAACGGCACTTCGATCACTCCGAGAACCGCCAGAATGCTTACCGTGAGTAGCGGCAGATCGACCTTCAA",
+  "b": "CAACTCGACATGCCAGAATCTT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 72.0
+ },
+ {
+  "a": "TGAACGGCACTTCGATCACTCCGAGAACCGCCAGAATGCTTACCGTGAGTAGCGGCAGATCGACCTTCAA",
+  "b": "CAACTCGACATGCCAGAATCTT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -52.0
+ },
+ {
+  "a": "TGAACGGCACTTCGATCACTCCGAGAACCGCCAGAATGCTTACCGTGAGTAGCGGCAGATCGACCTTCAA",
+  "b": "CAACTCGACATGCCAGAATCTT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -26.0
+ },
+ {
+  "a": "TGAACGGCACTTCGATCACTCCGAGAACCGCCAGAATGCTTACCGTGAGTAGCGGCAGATCGACCTTCAA",
+  "b": "CAACTCGACATGCCAGAATCTT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -34.0
+ },
+ {
+  "a": "TGAACGGCACTTCGATCACTCCGAGAACCGCCAGAATGCTTACCGTGAGTAGCGGCAGATCGACCTTCAA",
+  "b": "CAACTCGACATGCCAGAATCTT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 26.0
+ },
+ {
+  "a": "TGAACGGCACTTCGATCACTCCGAGAACCGCCAGAATGCTTACCGTGAGTAGCGGCAGATCGACCTTCAA",
+  "b": "CAACTCGACATGCCAGAATCTT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 12.0
+ },
+ {
+  "a": "TGAACGGCACTTCGATCACTCCGAGAACCGCCAGAATGCTTACCGTGAGTAGCGGCAGATCGACCTTCAA",
+  "b": "CAACTCGACATGCCAGAATCTT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 72.0
+ },
+ {
+  "a": "TCAGTGGGTGAGTGTGGTGCTCTGTGCG",
+  "b": "TGGATGCCATGTAAGGCCGGCGG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 14.0
+ },
+ {
+  "a": "TCAGTGGGTGAGTGTGGTGCTCTGTGCG",
+  "b": "TGGATGCCATGTAAGGCCGGCGG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 6.0
+ },
+ {
+  "a": "TCAGTGGGTGAGTGTGGTGCTCTGTGCG",
+  "b": "TGGATGCCATGTAAGGCCGGCGG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 50.0
+ },
+ {
+  "a": "TCAGTGGGTGAGTGTGGTGCTCTGTGCG",
+  "b": "TGGATGCCATGTAAGGCCGGCGG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 8.0
+ },
+ {
+  "a": "TCAGTGGGTGAGTGTGGTGCTCTGTGCG",
+  "b": "TGGATGCCATGTAAGGCCGGCGG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 3.0
+ },
+ {
+  "a": "TCAGTGGGTGAGTGTGGTGCTCTGTGCG",
+  "b": "TGGATGCCATGTAAGGCCGGCGG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 41.0
+ },
+ {
+  "a": "TCAGTGGGTGAGTGTGGTGCTCTGTGCG",
+  "b": "TGGATGCCATGTAAGGCCGGCGG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 16.0
+ },
+ {
+  "a": "TCAGTGGGTGAGTGTGGTGCTCTGTGCG",
+  "b": "TGGATGCCATGTAAGGCCGGCGG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 7.0
+ },
+ {
+  "a": "TCAGTGGGTGAGTGTGGTGCTCTGTGCG",
+  "b": "TGGATGCCATGTAAGGCCGGCGG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 53.0
+ },
+ {
+  "a": "CGCCAGTGGTATCCCTTGGGGTATTTGGTACTAGTAACTACC",
+  "b": "T",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 2.0
+ },
+ {
+  "a": "CGCCAGTGGTATCCCTTGGGGTATTTGGTACTAGTAACTACC",
+  "b": "T",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 1.0
+ },
+ {
+  "a": "CGCCAGTGGTATCCCTTGGGGTATTTGGTACTAGTAACTACC",
+  "b": "T",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 5.0
+ },
+ {
+  "a": "CGCCAGTGGTATCCCTTGGGGTATTTGGTACTAGTAACTACC",
+  "b": "T",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -80.0
+ },
+ {
+  "a": "CGCCAGTGGTATCCCTTGGGGTATTTGGTACTAGTAACTACC",
+  "b": "T",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -40.0
+ },
+ {
+  "a": "CGCCAGTGGTATCCCTTGGGGTATTTGGTACTAGTAACTACC",
+  "b": "T",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -118.0
+ },
+ {
+  "a": "CGCCAGTGGTATCCCTTGGGGTATTTGGTACTAGTAACTACC",
+  "b": "T",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 2.0
+ },
+ {
+  "a": "CGCCAGTGGTATCCCTTGGGGTATTTGGTACTAGTAACTACC",
+  "b": "T",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 1.0
+ },
+ {
+  "a": "CGCCAGTGGTATCCCTTGGGGTATTTGGTACTAGTAACTACC",
+  "b": "T",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 5.0
+ },
+ {
+  "a": "CACATAAGTCTCTGAGGCAACCCCGGCGCGGAGTTCGTCACAGCCCAACTTCTGAGC",
+  "b": "ATCA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 5.0
+ },
+ {
+  "a": "CACATAAGTCTCTGAGGCAACCCCGGCGCGGAGTTCGTCACAGCCCAACTTCTGAGC",
+  "b": "ATCA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "CACATAAGTCTCTGAGGCAACCCCGGCGCGGAGTTCGTCACAGCCCAACTTCTGAGC",
+  "b": "ATCA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 12.0
+ },
+ {
+  "a": "CACATAAGTCTCTGAGGCAACCCCGGCGCGGAGTTCGTCACAGCCCAACTTCTGAGC",
+  "b": "ATCA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -98.0
+ },
+ {
+  "a": "CACATAAGTCTCTGAGGCAACCCCGGCGCGGAGTTCGTCACAGCCCAACTTCTGAGC",
+  "b": "ATCA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -49.0
+ },
+ {
+  "a": "CACATAAGTCTCTGAGGCAACCCCGGCGCGGAGTTCGTCACAGCCCAACTTCTGAGC",
+  "b": "ATCA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -139.0
+ },
+ {
+  "a": "CACATAAGTCTCTGAGGCAACCCCGGCGCGGAGTTCGTCACAGCCCAACTTCTGAGC",
+  "b": "ATCA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 5.0
+ },
+ {
+  "a": "CACATAAGTCTCTGAGGCAACCCCGGCGCGGAGTTCGTCACAGCCCAACTTCTGAGC",
+  "b": "ATCA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "CACATAAGTCTCTGAGGCAACCCCGGCGCGGAGTTCGTCACAGCCCAACTTCTGAGC",
+  "b": "ATCA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 12.0
+ },
+ {
+  "a": "GGTGGGTACCTTCCGCCTGGGAACAGATGGATG",
+  "b": "CG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 4.0
+ },
+ {
+  "a": "GGTGGGTACCTTCCGCCTGGGAACAGATGGATG",
+  "b": "CG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "GGTGGGTACCTTCCGCCTGGGAACAGATGGATG",
+  "b": "CG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 10.0
+ },
+ {
+  "a": "GGTGGGTACCTTCCGCCTGGGAACAGATGGATG",
+  "b": "CG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -58.0
+ },
+ {
+  "a": "GGTGGGTACCTTCCGCCTGGGAACAGATGGATG",
+  "b": "CG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -29.0
+ },
+ {
+  "a": "GGTGGGTACCTTCCGCCTGGGAACAGATGGATG",
+  "b": "CG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -83.0
+ },
+ {
+  "a": "GGTGGGTACCTTCCGCCTGGGAACAGATGGATG",
+  "b": "CG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 4.0
+ },
+ {
+  "a": "GGTGGGTACCTTCCGCCTGGGAACAGATGGATG",
+  "b": "CG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "GGTGGGTACCTTCCGCCTGGGAACAGATGGATG",
+  "b": "CG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 10.0
+ },
+ {
+  "a": "TATATGCACC",
+  "b": "CGCTG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 1.0
+ },
+ {
+  "a": "TATATGCACC",
+  "b": "CGCTG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -1.0
+ },
+ {
+  "a": "TATATGCACC",
+  "b": "CGCTG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 1.0
+ },
+ {
+  "a": "TATATGCACC",
+  "b": "CGCTG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -9.0
+ },
+ {
+  "a": "TATATGCACC",
+  "b": "CGCTG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -6.0
+ },
+ {
+  "a": "TATATGCACC",
+  "b": "CGCTG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -14.0
+ },
+ {
+  "a": "TATATGCACC",
+  "b": "CGCTG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 2.0
+ },
+ {
+  "a": "TATATGCACC",
+  "b": "CGCTG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 1.0
+ },
+ {
+  "a": "TATATGCACC",
+  "b": "CGCTG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 7.0
+ },
+ {
+  "a": "TAGCTAAAAAAGGACGACTCTGTCATTGTTGCTAGGCTTAGCGAGACTCTTACACACGGTACGACCGCGGCCAAAAGGTT",
+  "b": "TTGTCTGCTAGGCTTGCGAACTCTTCAAATGG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 48.0
+ },
+ {
+  "a": "TAGCTAAAAAAGGACGACTCTGTCATTGTTGCTAGGCTTAGCGAGACTCTTACACACGGTACGACCGCGGCCAAAAGGTT",
+  "b": "TTGTCTGCTAGGCTTGCGAACTCTTCAAATGG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 23.0
+ },
+ {
+  "a": "TAGCTAAAAAAGGACGACTCTGTCATTGTTGCTAGGCTTAGCGAGACTCTTACACACGGTACGACCGCGGCCAAAAGGTT",
+  "b": "TTGTCTGCTAGGCTTGCGAACTCTTCAAATGG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 125.0
+ },
+ {
+  "a": "TAGCTAAAAAAGGACGACTCTGTCATTGTTGCTAGGCTTAGCGAGACTCTTACACACGGTACGACCGCGGCCAAAAGGTT",
+  "b": "TTGTCTGCTAGGCTTGCGAACTCTTCAAATGG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -35.0
+ },
+ {
+  "a": "TAGCTAAAAAAGGACGACTCTGTCATTGTTGCTAGGCTTAGCGAGACTCTTACACACGGTACGACCGCGGCCAAAAGGTT",
+  "b": "TTGTCTGCTAGGCTTGCGAACTCTTCAAATGG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -18.0
+ },
+ {
+  "a": "TAGCTAAAAAAGGACGACTCTGTCATTGTTGCTAGGCTTAGCGAGACTCTTACACACGGTACGACCGCGGCCAAAAGGTT",
+  "b": "TTGTCTGCTAGGCTTGCGAACTCTTCAAATGG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 7.0
+ },
+ {
+  "a": "TAGCTAAAAAAGGACGACTCTGTCATTGTTGCTAGGCTTAGCGAGACTCTTACACACGGTACGACCGCGGCCAAAAGGTT",
+  "b": "TTGTCTGCTAGGCTTGCGAACTCTTCAAATGG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 48.0
+ },
+ {
+  "a": "TAGCTAAAAAAGGACGACTCTGTCATTGTTGCTAGGCTTAGCGAGACTCTTACACACGGTACGACCGCGGCCAAAAGGTT",
+  "b": "TTGTCTGCTAGGCTTGCGAACTCTTCAAATGG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 23.0
+ },
+ {
+  "a": "TAGCTAAAAAAGGACGACTCTGTCATTGTTGCTAGGCTTAGCGAGACTCTTACACACGGTACGACCGCGGCCAAAAGGTT",
+  "b": "TTGTCTGCTAGGCTTGCGAACTCTTCAAATGG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 125.0
+ },
+ {
+  "a": "CCAATCCACCCAATGGAGGTTCACCAAACCG",
+  "b": "AGACATATTTGTTCCGACAACGACCTTACATATGGCGGTTACAAATTTGTAAGTAAC",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -9.0
+ },
+ {
+  "a": "CCAATCCACCCAATGGAGGTTCACCAAACCG",
+  "b": "AGACATATTTGTTCCGACAACGACCTTACATATGGCGGTTACAAATTTGTAAGTAAC",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -7.0
+ },
+ {
+  "a": "CCAATCCACCCAATGGAGGTTCACCAAACCG",
+  "b": "AGACATATTTGTTCCGACAACGACCTTACATATGGCGGTTACAAATTTGTAAGTAAC",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 26.0
+ },
+ {
+  "a": "CCAATCCACCCAATGGAGGTTCACCAAACCG",
+  "b": "AGACATATTTGTTCCGACAACGACCTTACATATGGCGGTTACAAATTTGTAAGTAAC",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 25.0
+ },
+ {
+  "a": "CCAATCCACCCAATGGAGGTTCACCAAACCG",
+  "b": "AGACATATTTGTTCCGACAACGACCTTACATATGGCGGTTACAAATTTGTAAGTAAC",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 10.0
+ },
+ {
+  "a": "CCAATCCACCCAATGGAGGTTCACCAAACCG",
+  "b": "AGACATATTTGTTCCGACAACGACCTTACATATGGCGGTTACAAATTTGTAAGTAAC",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 74.0
+ },
+ {
+  "a": "CCAATCCACCCAATGGAGGTTCACCAAACCG",
+  "b": "AGACATATTTGTTCCGACAACGACCTTACATATGGCGGTTACAAATTTGTAAGTAAC",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 25.0
+ },
+ {
+  "a": "CCAATCCACCCAATGGAGGTTCACCAAACCG",
+  "b": "AGACATATTTGTTCCGACAACGACCTTACATATGGCGGTTACAAATTTGTAAGTAAC",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 10.0
+ },
+ {
+  "a": "CCAATCCACCCAATGGAGGTTCACCAAACCG",
+  "b": "AGACATATTTGTTCCGACAACGACCTTACATATGGCGGTTACAAATTTGTAAGTAAC",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 74.0
+ },
+ {
+  "a": "TCCGTACGCGTCCACATCCGTCCTGAGTTATCTTGGGAGGGGCTTCCCA",
+  "b": "GTACGCGCCATATGAGTCCTGATTCTCGTAGGAGGGGTTC",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 56.0
+ },
+ {
+  "a": "TCCGTACGCGTCCACATCCGTCCTGAGTTATCTTGGGAGGGGCTTCCCA",
+  "b": "GTACGCGCCATATGAGTCCTGATTCTCGTAGGAGGGGTTC",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 25.0
+ },
+ {
+  "a": "TCCGTACGCGTCCACATCCGTCCTGAGTTATCTTGGGAGGGGCTTCCCA",
+  "b": "GTACGCGCCATATGAGTCCTGATTCTCGTAGGAGGGGTTC",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 137.0
+ },
+ {
+  "a": "TCCGTACGCGTCCACATCCGTCCTGAGTTATCTTGGGAGGGGCTTCCCA",
+  "b": "GTACGCGCCATATGAGTCCTGATTCTCGTAGGAGGGGTTC",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 44.0
+ },
+ {
+  "a": "TCCGTACGCGTCCACATCCGTCCTGAGTTATCTTGGGAGGGGCTTCCCA",
+  "b": "GTACGCGCCATATGAGTCCTGATTCTCGTAGGAGGGGTTC",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 19.0
+ },
+ {
+  "a": "TCCGTACGCGTCCACATCCGTCCTGAGTTATCTTGGGAGGGGCTTCCCA",
+  "b": "GTACGCGCCATATGAGTCCTGATTCTCGTAGGAGGGGTTC",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 119.0
+ },
+ {
+  "a": "TCCGTACGCGTCCACATCCGTCCTGAGTTATCTTGGGAGGGGCTTCCCA",
+  "b": "GTACGCGCCATATGAGTCCTGATTCTCGTAGGAGGGGTTC",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 56.0
+ },
+ {
+  "a": "TCCGTACGCGTCCACATCCGTCCTGAGTTATCTTGGGAGGGGCTTCCCA",
+  "b": "GTACGCGCCATATGAGTCCTGATTCTCGTAGGAGGGGTTC",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 25.0
+ },
+ {
+  "a": "TCCGTACGCGTCCACATCCGTCCTGAGTTATCTTGGGAGGGGCTTCCCA",
+  "b": "GTACGCGCCATATGAGTCCTGATTCTCGTAGGAGGGGTTC",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 137.0
+ },
+ {
+  "a": "CATGGGCTACAGATCCCAAGGGTTGGTTAT",
+  "b": "TGTTGAACT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 5.0
+ },
+ {
+  "a": "CATGGGCTACAGATCCCAAGGGTTGGTTAT",
+  "b": "TGTTGAACT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "CATGGGCTACAGATCCCAAGGGTTGGTTAT",
+  "b": "TGTTGAACT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 18.0
+ },
+ {
+  "a": "CATGGGCTACAGATCCCAAGGGTTGGTTAT",
+  "b": "TGTTGAACT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -30.0
+ },
+ {
+  "a": "CATGGGCTACAGATCCCAAGGGTTGGTTAT",
+  "b": "TGTTGAACT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -16.0
+ },
+ {
+  "a": "CATGGGCTACAGATCCCAAGGGTTGGTTAT",
+  "b": "TGTTGAACT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -36.0
+ },
+ {
+  "a": "CATGGGCTACAGATCCCAAGGGTTGGTTAT",
+  "b": "TGTTGAACT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 5.0
+ },
+ {
+  "a": "CATGGGCTACAGATCCCAAGGGTTGGTTAT",
+  "b": "TGTTGAACT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "CATGGGCTACAGATCCCAAGGGTTGGTTAT",
+  "b": "TGTTGAACT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 18.0
+ },
+ {
+  "a": "ATCGACTGCGTAACCCGTCACTACACTCCTTTCGGTAAACTTCAGGGCAGTGG",
+  "b": "CT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 4.0
+ },
+ {
+  "a": "ATCGACTGCGTAACCCGTCACTACACTCCTTTCGGTAAACTTCAGGGCAGTGG",
+  "b": "CT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "ATCGACTGCGTAACCCGTCACTACACTCCTTTCGGTAAACTTCAGGGCAGTGG",
+  "b": "CT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 10.0
+ },
+ {
+  "a": "ATCGACTGCGTAACCCGTCACTACACTCCTTTCGGTAAACTTCAGGGCAGTGG",
+  "b": "CT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -98.0
+ },
+ {
+  "a": "ATCGACTGCGTAACCCGTCACTACACTCCTTTCGGTAAACTTCAGGGCAGTGG",
+  "b": "CT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -49.0
+ },
+ {
+  "a": "ATCGACTGCGTAACCCGTCACTACACTCCTTTCGGTAAACTTCAGGGCAGTGG",
+  "b": "CT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -143.0
+ },
+ {
+  "a": "ATCGACTGCGTAACCCGTCACTACACTCCTTTCGGTAAACTTCAGGGCAGTGG",
+  "b": "CT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 4.0
+ },
+ {
+  "a": "ATCGACTGCGTAACCCGTCACTACACTCCTTTCGGTAAACTTCAGGGCAGTGG",
+  "b": "CT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "ATCGACTGCGTAACCCGTCACTACACTCCTTTCGGTAAACTTCAGGGCAGTGG",
+  "b": "CT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 10.0
+ },
+ {
+  "a": "CGATCATGTCGCGGAAGATGGTCGGTTCC",
+  "b": "TAAGGTGGCCAAAGATGGCGAGACCCAACTCGTCTTCCG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 8.0
+ },
+ {
+  "a": "CGATCATGTCGCGGAAGATGGTCGGTTCC",
+  "b": "TAAGGTGGCCAAAGATGGCGAGACCCAACTCGTCTTCCG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 1.0
+ },
+ {
+  "a": "CGATCATGTCGCGGAAGATGGTCGGTTCC",
+  "b": "TAAGGTGGCCAAAGATGGCGAGACCCAACTCGTCTTCCG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 39.0
+ },
+ {
+  "a": "CGATCATGTCGCGGAAGATGGTCGGTTCC",
+  "b": "TAAGGTGGCCAAAGATGGCGAGACCCAACTCGTCTTCCG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 19.0
+ },
+ {
+  "a": "CGATCATGTCGCGGAAGATGGTCGGTTCC",
+  "b": "TAAGGTGGCCAAAGATGGCGAGACCCAACTCGTCTTCCG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 6.0
+ },
+ {
+  "a": "CGATCATGTCGCGGAAGATGGTCGGTTCC",
+  "b": "TAAGGTGGCCAAAGATGGCGAGACCCAACTCGTCTTCCG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 54.0
+ },
+ {
+  "a": "CGATCATGTCGCGGAAGATGGTCGGTTCC",
+  "b": "TAAGGTGGCCAAAGATGGCGAGACCCAACTCGTCTTCCG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 25.0
+ },
+ {
+  "a": "CGATCATGTCGCGGAAGATGGTCGGTTCC",
+  "b": "TAAGGTGGCCAAAGATGGCGAGACCCAACTCGTCTTCCG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 9.0
+ },
+ {
+  "a": "CGATCATGTCGCGGAAGATGGTCGGTTCC",
+  "b": "TAAGGTGGCCAAAGATGGCGAGACCCAACTCGTCTTCCG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 57.0
+ },
+ {
+  "a": "TATTTGCCCATTAAAAGAATTACTTACAGAAAC",
+  "b": "CCAAA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 6.0
+ },
+ {
+  "a": "TATTTGCCCATTAAAAGAATTACTTACAGAAAC",
+  "b": "CCAAA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 3.0
+ },
+ {
+  "a": "TATTTGCCCATTAAAAGAATTACTTACAGAAAC",
+  "b": "CCAAA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 19.0
+ },
+ {
+  "a": "TATTTGCCCATTAAAAGAATTACTTACAGAAAC",
+  "b": "CCAAA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -46.0
+ },
+ {
+  "a": "TATTTGCCCATTAAAAGAATTACTTACAGAAAC",
+  "b": "CCAAA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -23.0
+ },
+ {
+  "a": "TATTTGCCCATTAAAAGAATTACTTACAGAAAC",
+  "b": "CCAAA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -59.0
+ },
+ {
+  "a": "TATTTGCCCATTAAAAGAATTACTTACAGAAAC",
+  "b": "CCAAA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 6.0
+ },
+ {
+  "a": "TATTTGCCCATTAAAAGAATTACTTACAGAAAC",
+  "b": "CCAAA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 3.0
+ },
+ {
+  "a": "TATTTGCCCATTAAAAGAATTACTTACAGAAAC",
+  "b": "CCAAA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 19.0
+ },
+ {
+  "a": "AATGCTGGGATT",
+  "b": "TTTCTGCAGATGCTCATCATTTCTACTACA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -21.0
+ },
+ {
+  "a": "AATGCTGGGATT",
+  "b": "TTTCTGCAGATGCTCATCATTTCTACTACA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -12.0
+ },
+ {
+  "a": "AATGCTGGGATT",
+  "b": "TTTCTGCAGATGCTCATCATTTCTACTACA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -19.0
+ },
+ {
+  "a": "AATGCTGGGATT",
+  "b": "TTTCTGCAGATGCTCATCATTTCTACTACA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 11.0
+ },
+ {
+  "a": "AATGCTGGGATT",
+  "b": "TTTCTGCAGATGCTCATCATTTCTACTACA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "AATGCTGGGATT",
+  "b": "TTTCTGCAGATGCTCATCATTTCTACTACA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 27.0
+ },
+ {
+  "a": "AATGCTGGGATT",
+  "b": "TTTCTGCAGATGCTCATCATTTCTACTACA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 11.0
+ },
+ {
+  "a": "AATGCTGGGATT",
+  "b": "TTTCTGCAGATGCTCATCATTTCTACTACA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "AATGCTGGGATT",
+  "b": "TTTCTGCAGATGCTCATCATTTCTACTACA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 27.0
+ },
+ {
+  "a": "CACTGCCATAAGTCCAAGAACAAATGTATAGGGCGAAAGTTCCATGCCGGCCGTCTGACCTCAGTCACGG",
+  "b": "CCAAG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 10.0
+ },
+ {
+  "a": "CACTGCCATAAGTCCAAGAACAAATGTATAGGGCGAAAGTTCCATGCCGGCCGTCTGACCTCAGTCACGG",
+  "b": "CCAAG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 5.0
+ },
+ {
+  "a": "CACTGCCATAAGTCCAAGAACAAATGTATAGGGCGAAAGTTCCATGCCGGCCGTCTGACCTCAGTCACGG",
+  "b": "CCAAG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 25.0
+ },
+ {
+  "a": "CACTGCCATAAGTCCAAGAACAAATGTATAGGGCGAAAGTTCCATGCCGGCCGTCTGACCTCAGTCACGG",
+  "b": "CCAAG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -120.0
+ },
+ {
+  "a": "CACTGCCATAAGTCCAAGAACAAATGTATAGGGCGAAAGTTCCATGCCGGCCGTCTGACCTCAGTCACGG",
+  "b": "CCAAG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -60.0
+ },
+ {
+  "a": "CACTGCCATAAGTCCAAGAACAAATGTATAGGGCGAAAGTTCCATGCCGGCCGTCTGACCTCAGTCACGG",
+  "b": "CCAAG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -170.0
+ },
+ {
+  "a": "CACTGCCATAAGTCCAAGAACAAATGTATAGGGCGAAAGTTCCATGCCGGCCGTCTGACCTCAGTCACGG",
+  "b": "CCAAG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 10.0
+ },
+ {
+  "a": "CACTGCCATAAGTCCAAGAACAAATGTATAGGGCGAAAGTTCCATGCCGGCCGTCTGACCTCAGTCACGG",
+  "b": "CCAAG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 5.0
+ },
+ {
+  "a": "CACTGCCATAAGTCCAAGAACAAATGTATAGGGCGAAAGTTCCATGCCGGCCGTCTGACCTCAGTCACGG",
+  "b": "CCAAG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 25.0
+ },
+ {
+  "a": "ATAATGAGAAGAGGGCTCGACG",
+  "b": "ATATGGTG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 7.0
+ },
+ {
+  "a": "ATAATGAGAAGAGGGCTCGACG",
+  "b": "ATATGGTG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 3.0
+ },
+ {
+  "a": "ATAATGAGAAGAGGGCTCGACG",
+  "b": "ATATGGTG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 22.0
+ },
+ {
+  "a": "ATAATGAGAAGAGGGCTCGACG",
+  "b": "ATATGGTG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -12.0
+ },
+ {
+  "a": "ATAATGAGAAGAGGGCTCGACG",
+  "b": "ATATGGTG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -6.0
+ },
+ {
+  "a": "ATAATGAGAAGAGGGCTCGACG",
+  "b": "ATATGGTG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -2.0
+ },
+ {
+  "a": "ATAATGAGAAGAGGGCTCGACG",
+  "b": "ATATGGTG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 7.0
+ },
+ {
+  "a": "ATAATGAGAAGAGGGCTCGACG",
+  "b": "ATATGGTG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 3.0
+ },
+ {
+  "a": "ATAATGAGAAGAGGGCTCGACG",
+  "b": "ATATGGTG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 22.0
+ },
+ {
+  "a": "AATATGTCGCTCTTGCAGGTACTCCTTTTTTGATGGTGACTCCGAAGACAAT",
+  "b": "ACGTGCAGGACTTTGTTTTAATAGTGACTC",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 38.0
+ },
+ {
+  "a": "AATATGTCGCTCTTGCAGGTACTCCTTTTTTGATGGTGACTCCGAAGACAAT",
+  "b": "ACGTGCAGGACTTTGTTTTAATAGTGACTC",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 17.0
+ },
+ {
+  "a": "AATATGTCGCTCTTGCAGGTACTCCTTTTTTGATGGTGACTCCGAAGACAAT",
+  "b": "ACGTGCAGGACTTTGTTTTAATAGTGACTC",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 98.0
+ },
+ {
+  "a": "AATATGTCGCTCTTGCAGGTACTCCTTTTTTGATGGTGACTCCGAAGACAAT",
+  "b": "ACGTGCAGGACTTTGTTTTAATAGTGACTC",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 4.0
+ },
+ {
+  "a": "AATATGTCGCTCTTGCAGGTACTCCTTTTTTGATGGTGACTCCGAAGACAAT",
+  "b": "ACGTGCAGGACTTTGTTTTAATAGTGACTC",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 1.0
+ },
+ {
+  "a": "AATATGTCGCTCTTGCAGGTACTCCTTTTTTGATGGTGACTCCGAAGACAAT",
+  "b": "ACGTGCAGGACTTTGTTTTAATAGTGACTC",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 55.0
+ },
+ {
+  "a": "AATATGTCGCTCTTGCAGGTACTCCTTTTTTGATGGTGACTCCGAAGACAAT",
+  "b": "ACGTGCAGGACTTTGTTTTAATAGTGACTC",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 38.0
+ },
+ {
+  "a": "AATATGTCGCTCTTGCAGGTACTCCTTTTTTGATGGTGACTCCGAAGACAAT",
+  "b": "ACGTGCAGGACTTTGTTTTAATAGTGACTC",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 17.0
+ },
+ {
+  "a": "AATATGTCGCTCTTGCAGGTACTCCTTTTTTGATGGTGACTCCGAAGACAAT",
+  "b": "ACGTGCAGGACTTTGTTTTAATAGTGACTC",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 98.0
+ },
+ {
+  "a": "GTTGCGCCGCAGCGTTAGACGGTCAACACATACCGCTC",
+  "b": "CAGATCCCCTCGTGTGTTCGAAACGGGCAATCCTGTGCAGATCTTGGGT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 11.0
+ },
+ {
+  "a": "GTTGCGCCGCAGCGTTAGACGGTCAACACATACCGCTC",
+  "b": "CAGATCCCCTCGTGTGTTCGAAACGGGCAATCCTGTGCAGATCTTGGGT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 0.0
+ },
+ {
+  "a": "GTTGCGCCGCAGCGTTAGACGGTCAACACATACCGCTC",
+  "b": "CAGATCCCCTCGTGTGTTCGAAACGGGCAATCCTGTGCAGATCTTGGGT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 39.0
+ },
+ {
+  "a": "GTTGCGCCGCAGCGTTAGACGGTCAACACATACCGCTC",
+  "b": "CAGATCCCCTCGTGTGTTCGAAACGGGCAATCCTGTGCAGATCTTGGGT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 25.0
+ },
+ {
+  "a": "GTTGCGCCGCAGCGTTAGACGGTCAACACATACCGCTC",
+  "b": "CAGATCCCCTCGTGTGTTCGAAACGGGCAATCCTGTGCAGATCTTGGGT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 7.0
+ },
+ {
+  "a": "GTTGCGCCGCAGCGTTAGACGGTCAACACATACCGCTC",
+  "b": "CAGATCCCCTCGTGTGTTCGAAACGGGCAATCCTGTGCAGATCTTGGGT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 60.0
+ },
+ {
+  "a": "GTTGCGCCGCAGCGTTAGACGGTCAACACATACCGCTC",
+  "b": "CAGATCCCCTCGTGTGTTCGAAACGGGCAATCCTGTGCAGATCTTGGGT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 25.0
+ },
+ {
+  "a": "GTTGCGCCGCAGCGTTAGACGGTCAACACATACCGCTC",
+  "b": "CAGATCCCCTCGTGTGTTCGAAACGGGCAATCCTGTGCAGATCTTGGGT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 7.0
+ },
+ {
+  "a": "GTTGCGCCGCAGCGTTAGACGGTCAACACATACCGCTC",
+  "b": "CAGATCCCCTCGTGTGTTCGAAACGGGCAATCCTGTGCAGATCTTGGGT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 60.0
+ },
+ {
+  "a": "CCCACATGTGTATTCAGACTCGAGATGGACAT",
+  "b": "CAGG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 5.0
+ },
+ {
+  "a": "CCCACATGTGTATTCAGACTCGAGATGGACAT",
+  "b": "CAGG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "CCCACATGTGTATTCAGACTCGAGATGGACAT",
+  "b": "CAGG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 14.0
+ },
+ {
+  "a": "CCCACATGTGTATTCAGACTCGAGATGGACAT",
+  "b": "CAGG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -48.0
+ },
+ {
+  "a": "CCCACATGTGTATTCAGACTCGAGATGGACAT",
+  "b": "CAGG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -24.0
+ },
+ {
+  "a": "CCCACATGTGTATTCAGACTCGAGATGGACAT",
+  "b": "CAGG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -64.0
+ },
+ {
+  "a": "CCCACATGTGTATTCAGACTCGAGATGGACAT",
+  "b": "CAGG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 5.0
+ },
+ {
+  "a": "CCCACATGTGTATTCAGACTCGAGATGGACAT",
+  "b": "CAGG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "CCCACATGTGTATTCAGACTCGAGATGGACAT",
+  "b": "CAGG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 14.0
+ },
+ {
+  "a": "TGAAATTCTTTTACTAC",
+  "b": "CAATAC",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 6.0
+ },
+ {
+  "a": "TGAAATTCTTTTACTAC",
+  "b": "CAATAC",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "TGAAATTCTTTTACTAC",
+  "b": "CAATAC",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 14.0
+ },
+ {
+  "a": "TGAAATTCTTTTACTAC",
+  "b": "CAATAC",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -13.0
+ },
+ {
+  "a": "TGAAATTCTTTTACTAC",
+  "b": "CAATAC",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -7.0
+ },
+ {
+  "a": "TGAAATTCTTTTACTAC",
+  "b": "CAATAC",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -11.0
+ },
+ {
+  "a": "TGAAATTCTTTTACTAC",
+  "b": "CAATAC",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 6.0
+ },
+ {
+  "a": "TGAAATTCTTTTACTAC",
+  "b": "CAATAC",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "TGAAATTCTTTTACTAC",
+  "b": "CAATAC",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 14.0
+ },
+ {
+  "a": "TATTCCGTCGAATCTGATTAAGAAAACGTCGCCACAAGATTCCTTCAATGCCTTAGGGCTGTTCCTCACTTCCACT",
+  "b": "TCGCCCCAAGGGTTCCTTCCAATG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 34.0
+ },
+ {
+  "a": "TATTCCGTCGAATCTGATTAAGAAAACGTCGCCACAAGATTCCTTCAATGCCTTAGGGCTGTTCCTCACTTCCACT",
+  "b": "TCGCCCCAAGGGTTCCTTCCAATG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 16.0
+ },
+ {
+  "a": "TATTCCGTCGAATCTGATTAAGAAAACGTCGCCACAAGATTCCTTCAATGCCTTAGGGCTGTTCCTCACTTCCACT",
+  "b": "TCGCCCCAAGGGTTCCTTCCAATG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 86.0
+ },
+ {
+  "a": "TATTCCGTCGAATCTGATTAAGAAAACGTCGCCACAAGATTCCTTCAATGCCTTAGGGCTGTTCCTCACTTCCACT",
+  "b": "TCGCCCCAAGGGTTCCTTCCAATG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -63.0
+ },
+ {
+  "a": "TATTCCGTCGAATCTGATTAAGAAAACGTCGCCACAAGATTCCTTCAATGCCTTAGGGCTGTTCCTCACTTCCACT",
+  "b": "TCGCCCCAAGGGTTCCTTCCAATG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -32.0
+ },
+ {
+  "a": "TATTCCGTCGAATCTGATTAAGAAAACGTCGCCACAAGATTCCTTCAATGCCTTAGGGCTGTTCCTCACTTCCACT",
+  "b": "TCGCCCCAAGGGTTCCTTCCAATG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -53.0
+ },
+ {
+  "a": "TATTCCGTCGAATCTGATTAAGAAAACGTCGCCACAAGATTCCTTCAATGCCTTAGGGCTGTTCCTCACTTCCACT",
+  "b": "TCGCCCCAAGGGTTCCTTCCAATG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 34.0
+ },
+ {
+  "a": "TATTCCGTCGAATCTGATTAAGAAAACGTCGCCACAAGATTCCTTCAATGCCTTAGGGCTGTTCCTCACTTCCACT",
+  "b": "TCGCCCCAAGGGTTCCTTCCAATG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 16.0
+ },
+ {
+  "a": "TATTCCGTCGAATCTGATTAAGAAAACGTCGCCACAAGATTCCTTCAATGCCTTAGGGCTGTTCCTCACTTCCACT",
+  "b": "TCGCCCCAAGGGTTCCTTCCAATG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 86.0
+ },
+ {
+  "a": "GACTCACAGTAAGAACACGCTCGATCGTATGACATATGGAGCGCACTATCTCCATACGTT",
+  "b": "AATTGCCG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 6.0
+ },
+ {
+  "a": "GACTCACAGTAAGAACACGCTCGATCGTATGACATATGGAGCGCACTATCTCCATACGTT",
+  "b": "AATTGCCG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "GACTCACAGTAAGAACACGCTCGATCGTATGACATATGGAGCGCACTATCTCCATACGTT",
+  "b": "AATTGCCG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 19.0
+ },
+ {
+  "a": "GACTCACAGTAAGAACACGCTCGATCGTATGACATATGGAGCGCACTATCTCCATACGTT",
+  "b": "AATTGCCG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -88.0
+ },
+ {
+  "a": "GACTCACAGTAAGAACACGCTCGATCGTATGACATATGGAGCGCACTATCTCCATACGTT",
+  "b": "AATTGCCG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -44.0
+ },
+ {
+  "a": "GACTCACAGTAAGAACACGCTCGATCGTATGACATATGGAGCGCACTATCTCCATACGTT",
+  "b": "AATTGCCG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -116.0
+ },
+ {
+  "a": "GACTCACAGTAAGAACACGCTCGATCGTATGACATATGGAGCGCACTATCTCCATACGTT",
+  "b": "AATTGCCG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 6.0
+ },
+ {
+  "a": "GACTCACAGTAAGAACACGCTCGATCGTATGACATATGGAGCGCACTATCTCCATACGTT",
+  "b": "AATTGCCG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "GACTCACAGTAAGAACACGCTCGATCGTATGACATATGGAGCGCACTATCTCCATACGTT",
+  "b": "AATTGCCG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 19.0
+ },
+ {
+  "a": "TTTACCCTGCTGACTACTAAGGCAAATGCATGTGGATATCAAT",
+  "b": "GCA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 6.0
+ },
+ {
+  "a": "TTTACCCTGCTGACTACTAAGGCAAATGCATGTGGATATCAAT",
+  "b": "GCA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 3.0
+ },
+ {
+  "a": "TTTACCCTGCTGACTACTAAGGCAAATGCATGTGGATATCAAT",
+  "b": "GCA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 15.0
+ },
+ {
+  "a": "TTTACCCTGCTGACTACTAAGGCAAATGCATGTGGATATCAAT",
+  "b": "GCA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -74.0
+ },
+ {
+  "a": "TTTACCCTGCTGACTACTAAGGCAAATGCATGTGGATATCAAT",
+  "b": "GCA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -37.0
+ },
+ {
+  "a": "TTTACCCTGCTGACTACTAAGGCAAATGCATGTGGATATCAAT",
+  "b": "GCA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -105.0
+ },
+ {
+  "a": "TTTACCCTGCTGACTACTAAGGCAAATGCATGTGGATATCAAT",
+  "b": "GCA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 6.0
+ },
+ {
+  "a": "TTTACCCTGCTGACTACTAAGGCAAATGCATGTGGATATCAAT",
+  "b": "GCA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 3.0
+ },
+ {
+  "a": "TTTACCCTGCTGACTACTAAGGCAAATGCATGTGGATATCAAT",
+  "b": "GCA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 15.0
+ },
+ {
+  "a": "TGCGTATGCTGACGTGCAGCTCGCAAGTTAATATGTTCCGTCCACCGCCCTTC",
+  "b": "GTCACCTCCCTTA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 18.0
+ },
+ {
+  "a": "TGCGTATGCTGACGTGCAGCTCGCAAGTTAATATGTTCCGTCCACCGCCCTTC",
+  "b": "GTCACCTCCCTTA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 8.0
+ },
+ {
+  "a": "TGCGTATGCTGACGTGCAGCTCGCAAGTTAATATGTTCCGTCCACCGCCCTTC",
+  "b": "GTCACCTCCCTTA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 45.0
+ },
+ {
+  "a": "TGCGTATGCTGACGTGCAGCTCGCAAGTTAATATGTTCCGTCCACCGCCCTTC",
+  "b": "GTCACCTCCCTTA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -57.0
+ },
+ {
+  "a": "TGCGTATGCTGACGTGCAGCTCGCAAGTTAATATGTTCCGTCCACCGCCCTTC",
+  "b": "GTCACCTCCCTTA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -29.0
+ },
+ {
+  "a": "TGCGTATGCTGACGTGCAGCTCGCAAGTTAATATGTTCCGTCCACCGCCCTTC",
+  "b": "GTCACCTCCCTTA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -63.0
+ },
+ {
+  "a": "TGCGTATGCTGACGTGCAGCTCGCAAGTTAATATGTTCCGTCCACCGCCCTTC",
+  "b": "GTCACCTCCCTTA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 18.0
+ },
+ {
+  "a": "TGCGTATGCTGACGTGCAGCTCGCAAGTTAATATGTTCCGTCCACCGCCCTTC",
+  "b": "GTCACCTCCCTTA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 8.0
+ },
+ {
+  "a": "TGCGTATGCTGACGTGCAGCTCGCAAGTTAATATGTTCCGTCCACCGCCCTTC",
+  "b": "GTCACCTCCCTTA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 45.0
+ },
+ {
+  "a": "CTCGCGGATAGTCGCGAGTGCTC",
+  "b": "GGATATCGCGA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 20.0
+ },
+ {
+  "a": "CTCGCGGATAGTCGCGAGTGCTC",
+  "b": "GGATATCGCGA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 10.0
+ },
+ {
+  "a": "CTCGCGGATAGTCGCGAGTGCTC",
+  "b": "GGATATCGCGA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 52.0
+ },
+ {
+  "a": "CTCGCGGATAGTCGCGAGTGCTC",
+  "b": "GGATATCGCGA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -2.0
+ },
+ {
+  "a": "CTCGCGGATAGTCGCGAGTGCTC",
+  "b": "GGATATCGCGA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -1.0
+ },
+ {
+  "a": "CTCGCGGATAGTCGCGAGTGCTC",
+  "b": "GGATATCGCGA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 19.0
+ },
+ {
+  "a": "CTCGCGGATAGTCGCGAGTGCTC",
+  "b": "GGATATCGCGA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 20.0
+ },
+ {
+  "a": "CTCGCGGATAGTCGCGAGTGCTC",
+  "b": "GGATATCGCGA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 10.0
+ },
+ {
+  "a": "CTCGCGGATAGTCGCGAGTGCTC",
+  "b": "GGATATCGCGA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 52.0
+ },
+ {
+  "a": "TGAT",
+  "b": "CGGCCGGTACTTTAGAGAGTACATTAGTAGGCACACACGCGTGGTTAGGACGTATCG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -98.0
+ },
+ {
+  "a": "TGAT",
+  "b": "CGGCCGGTACTTTAGAGAGTACATTAGTAGGCACACACGCGTGGTTAGGACGTATCG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -49.0
+ },
+ {
+  "a": "TGAT",
+  "b": "CGGCCGGTACTTTAGAGAGTACATTAGTAGGCACACACGCGTGGTTAGGACGTATCG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -139.0
+ },
+ {
+  "a": "TGAT",
+  "b": "CGGCCGGTACTTTAGAGAGTACATTAGTAGGCACACACGCGTGGTTAGGACGTATCG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 5.0
+ },
+ {
+  "a": "TGAT",
+  "b": "CGGCCGGTACTTTAGAGAGTACATTAGTAGGCACACACGCGTGGTTAGGACGTATCG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "TGAT",
+  "b": "CGGCCGGTACTTTAGAGAGTACATTAGTAGGCACACACGCGTGGTTAGGACGTATCG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 12.0
+ },
+ {
+  "a": "TGAT",
+  "b": "CGGCCGGTACTTTAGAGAGTACATTAGTAGGCACACACGCGTGGTTAGGACGTATCG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 5.0
+ },
+ {
+  "a": "TGAT",
+  "b": "CGGCCGGTACTTTAGAGAGTACATTAGTAGGCACACACGCGTGGTTAGGACGTATCG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "TGAT",
+  "b": "CGGCCGGTACTTTAGAGAGTACATTAGTAGGCACACACGCGTGGTTAGGACGTATCG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 12.0
+ },
+ {
+  "a": "AGGACAGCCCTTCAGATAGTCCGTAATCAGTGGGACACGACCCTTCCAAGTATGCGGCGG",
+  "b": "A",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 2.0
+ },
+ {
+  "a": "AGGACAGCCCTTCAGATAGTCCGTAATCAGTGGGACACGACCCTTCCAAGTATGCGGCGG",
+  "b": "A",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 1.0
+ },
+ {
+  "a": "AGGACAGCCCTTCAGATAGTCCGTAATCAGTGGGACACGACCCTTCCAAGTATGCGGCGG",
+  "b": "A",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 5.0
+ },
+ {
+  "a": "AGGACAGCCCTTCAGATAGTCCGTAATCAGTGGGACACGACCCTTCCAAGTATGCGGCGG",
+  "b": "A",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -116.0
+ },
+ {
+  "a": "AGGACAGCCCTTCAGATAGTCCGTAATCAGTGGGACACGACCCTTCCAAGTATGCGGCGG",
+  "b": "A",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -58.0
+ },
+ {
+  "a": "AGGACAGCCCTTCAGATAGTCCGTAATCAGTGGGACACGACCCTTCCAAGTATGCGGCGG",
+  "b": "A",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -172.0
+ },
+ {
+  "a": "AGGACAGCCCTTCAGATAGTCCGTAATCAGTGGGACACGACCCTTCCAAGTATGCGGCGG",
+  "b": "A",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 2.0
+ },
+ {
+  "a": "AGGACAGCCCTTCAGATAGTCCGTAATCAGTGGGACACGACCCTTCCAAGTATGCGGCGG",
+  "b": "A",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 1.0
+ },
+ {
+  "a": "AGGACAGCCCTTCAGATAGTCCGTAATCAGTGGGACACGACCCTTCCAAGTATGCGGCGG",
+  "b": "A",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 5.0
+ },
+ {
+  "a": "CATGTACTTTACCGTATCCTATCTGACA",
+  "b": "ACGCATGATTAGAACTAACA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 14.0
+ },
+ {
+  "a": "CATGTACTTTACCGTATCCTATCTGACA",
+  "b": "ACGCATGATTAGAACTAACA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "CATGTACTTTACCGTATCCTATCTGACA",
+  "b": "ACGCATGATTAGAACTAACA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 35.0
+ },
+ {
+  "a": "CATGTACTTTACCGTATCCTATCTGACA",
+  "b": "ACGCATGATTAGAACTAACA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 9.0
+ },
+ {
+  "a": "CATGTACTTTACCGTATCCTATCTGACA",
+  "b": "ACGCATGATTAGAACTAACA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "CATGTACTTTACCGTATCCTATCTGACA",
+  "b": "ACGCATGATTAGAACTAACA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 43.0
+ },
+ {
+  "a": "CATGTACTTTACCGTATCCTATCTGACA",
+  "b": "ACGCATGATTAGAACTAACA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 14.0
+ },
+ {
+  "a": "CATGTACTTTACCGTATCCTATCTGACA",
+  "b": "ACGCATGATTAGAACTAACA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "CATGTACTTTACCGTATCCTATCTGACA",
+  "b": "ACGCATGATTAGAACTAACA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 43.0
+ },
+ {
+  "a": "CCATCACCGCAAGTAGCGGGGAGCGT",
+  "b": "AAGTACCGCGAGCG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 20.0
+ },
+ {
+  "a": "CCATCACCGCAAGTAGCGGGGAGCGT",
+  "b": "AAGTACCGCGAGCG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 9.0
+ },
+ {
+  "a": "CCATCACCGCAAGTAGCGGGGAGCGT",
+  "b": "AAGTACCGCGAGCG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 49.0
+ },
+ {
+  "a": "CCATCACCGCAAGTAGCGGGGAGCGT",
+  "b": "AAGTACCGCGAGCG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -2.0
+ },
+ {
+  "a": "CCATCACCGCAAGTAGCGGGGAGCGT",
+  "b": "AAGTACCGCGAGCG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -2.0
+ },
+ {
+  "a": "CCATCACCGCAAGTAGCGGGGAGCGT",
+  "b": "AAGTACCGCGAGCG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 16.0
+ },
+ {
+  "a": "CCATCACCGCAAGTAGCGGGGAGCGT",
+  "b": "AAGTACCGCGAGCG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 20.0
+ },
+ {
+  "a": "CCATCACCGCAAGTAGCGGGGAGCGT",
+  "b": "AAGTACCGCGAGCG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 9.0
+ },
+ {
+  "a": "CCATCACCGCAAGTAGCGGGGAGCGT",
+  "b": "AAGTACCGCGAGCG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 49.0
+ },
+ {
+  "a": "ACAGCCTCGTGAGCGCCC",
+  "b": "GCTTGCCTTCTGAGTCGAAGCTGTTGA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 3.0
+ },
+ {
+  "a": "ACAGCCTCGTGAGCGCCC",
+  "b": "GCTTGCCTTCTGAGTCGAAGCTGTTGA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -1.0
+ },
+ {
+  "a": "ACAGCCTCGTGAGCGCCC",
+  "b": "GCTTGCCTTCTGAGTCGAAGCTGTTGA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 22.0
+ },
+ {
+  "a": "ACAGCCTCGTGAGCGCCC",
+  "b": "GCTTGCCTTCTGAGTCGAAGCTGTTGA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 12.0
+ },
+ {
+  "a": "ACAGCCTCGTGAGCGCCC",
+  "b": "GCTTGCCTTCTGAGTCGAAGCTGTTGA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "ACAGCCTCGTGAGCGCCC",
+  "b": "GCTTGCCTTCTGAGTCGAAGCTGTTGA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 35.0
+ },
+ {
+  "a": "ACAGCCTCGTGAGCGCCC",
+  "b": "GCTTGCCTTCTGAGTCGAAGCTGTTGA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 12.0
+ },
+ {
+  "a": "ACAGCCTCGTGAGCGCCC",
+  "b": "GCTTGCCTTCTGAGTCGAAGCTGTTGA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 5.0
+ },
+ {
+  "a": "ACAGCCTCGTGAGCGCCC",
+  "b": "GCTTGCCTTCTGAGTCGAAGCTGTTGA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 35.0
+ },
+ {
+  "a": "GGCAATCGCATCTCATACCCTATCAATGC",
+  "b": "GAAATACT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 6.0
+ },
+ {
+  "a": "GGCAATCGCATCTCATACCCTATCAATGC",
+  "b": "GAAATACT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "GGCAATCGCATCTCATACCCTATCAATGC",
+  "b": "GAAATACT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 19.0
+ },
+ {
+  "a": "GGCAATCGCATCTCATACCCTATCAATGC",
+  "b": "GAAATACT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -26.0
+ },
+ {
+  "a": "GGCAATCGCATCTCATACCCTATCAATGC",
+  "b": "GAAATACT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -13.0
+ },
+ {
+  "a": "GGCAATCGCATCTCATACCCTATCAATGC",
+  "b": "GAAATACT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -23.0
+ },
+ {
+  "a": "GGCAATCGCATCTCATACCCTATCAATGC",
+  "b": "GAAATACT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 6.0
+ },
+ {
+  "a": "GGCAATCGCATCTCATACCCTATCAATGC",
+  "b": "GAAATACT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "GGCAATCGCATCTCATACCCTATCAATGC",
+  "b": "GAAATACT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 19.0
+ },
+ {
+  "a": "AGGTTTTACTC",
+  "b": "TGAGCACTGCGCGTTAAGGTTACAGCTGAGGAATAAAAGCATATGTCAGCCACTCC",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -68.0
+ },
+ {
+  "a": "AGGTTTTACTC",
+  "b": "TGAGCACTGCGCGTTAAGGTTACAGCTGAGGAATAAAAGCATATGTCAGCCACTCC",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -34.0
+ },
+ {
+  "a": "AGGTTTTACTC",
+  "b": "TGAGCACTGCGCGTTAAGGTTACAGCTGAGGAATAAAAGCATATGTCAGCCACTCC",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -80.0
+ },
+ {
+  "a": "AGGTTTTACTC",
+  "b": "TGAGCACTGCGCGTTAAGGTTACAGCTGAGGAATAAAAGCATATGTCAGCCACTCC",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 11.0
+ },
+ {
+  "a": "AGGTTTTACTC",
+  "b": "TGAGCACTGCGCGTTAAGGTTACAGCTGAGGAATAAAAGCATATGTCAGCCACTCC",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "AGGTTTTACTC",
+  "b": "TGAGCACTGCGCGTTAAGGTTACAGCTGAGGAATAAAAGCATATGTCAGCCACTCC",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 27.0
+ },
+ {
+  "a": "AGGTTTTACTC",
+  "b": "TGAGCACTGCGCGTTAAGGTTACAGCTGAGGAATAAAAGCATATGTCAGCCACTCC",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 11.0
+ },
+ {
+  "a": "AGGTTTTACTC",
+  "b": "TGAGCACTGCGCGTTAAGGTTACAGCTGAGGAATAAAAGCATATGTCAGCCACTCC",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "AGGTTTTACTC",
+  "b": "TGAGCACTGCGCGTTAAGGTTACAGCTGAGGAATAAAAGCATATGTCAGCCACTCC",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 27.0
+ },
+ {
+  "a": "AGGCTTGTTCGTATCAGGCTGCGTGGCATAATATTCCCTAGCAGCACCTCCTTTGTCCCTTTAGGCACAACGTTCAGA",
+  "b": "CGCTTGCTCGCTATCAGGCTACGTGGTATAATAATCCCTAGCAAGCACCTCCATTGT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 88.0
+ },
+ {
+  "a": "AGGCTTGTTCGTATCAGGCTGCGTGGCATAATATTCCCTAGCAGCACCTCCTTTGTCCCTTTAGGCACAACGTTCAGA",
+  "b": "CGCTTGCTCGCTATCAGGCTACGTGGTATAATAATCCCTAGCAAGCACCTCCATTGT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 41.0
+ },
+ {
+  "a": "AGGCTTGTTCGTATCAGGCTGCGTGGCATAATATTCCCTAGCAGCACCTCCTTTGTCCCTTTAGGCACAACGTTCAGA",
+  "b": "CGCTTGCTCGCTATCAGGCTACGTGGTATAATAATCCCTAGCAAGCACCTCCATTGT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 216.0
+ },
+ {
+  "a": "AGGCTTGTTCGTATCAGGCTGCGTGGCATAATATTCCCTAGCAGCACCTCCTTTGTCCCTTTAGGCACAACGTTCAGA",
+  "b": "CGCTTGCTCGCTATCAGGCTACGTGGTATAATAATCCCTAGCAAGCACCTCCATTGT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 42.0
+ },
+ {
+  "a": "AGGCTTGTTCGTATCAGGCTGCGTGGCATAATATTCCCTAGCAGCACCTCCTTTGTCCCTTTAGGCACAACGTTCAGA",
+  "b": "CGCTTGCTCGCTATCAGGCTACGTGGTATAATAATCCCTAGCAAGCACCTCCATTGT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 18.0
+ },
+ {
+  "a": "AGGCTTGTTCGTATCAGGCTGCGTGGCATAATATTCCCTAGCAGCACCTCCTTTGTCCCTTTAGGCACAACGTTCAGA",
+  "b": "CGCTTGCTCGCTATCAGGCTACGTGGTATAATAATCCCTAGCAAGCACCTCCATTGT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 148.0
+ },
+ {
+  "a": "AGGCTTGTTCGTATCAGGCTGCGTGGCATAATATTCCCTAGCAGCACCTCCTTTGTCCCTTTAGGCACAACGTTCAGA",
+  "b": "CGCTTGCTCGCTATCAGGCTACGTGGTATAATAATCCCTAGCAAGCACCTCCATTGT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 88.0
+ },
+ {
+  "a": "AGGCTTGTTCGTATCAGGCTGCGTGGCATAATATTCCCTAGCAGCACCTCCTTTGTCCCTTTAGGCACAACGTTCAGA",
+  "b": "CGCTTGCTCGCTATCAGGCTACGTGGTATAATAATCCCTAGCAAGCACCTCCATTGT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 41.0
+ },
+ {
+  "a": "AGGCTTGTTCGTATCAGGCTGCGTGGCATAATATTCCCTAGCAGCACCTCCTTTGTCCCTTTAGGCACAACGTTCAGA",
+  "b": "CGCTTGCTCGCTATCAGGCTACGTGGTATAATAATCCCTAGCAAGCACCTCCATTGT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 216.0
+ },
+ {
+  "a": "AAAGCTAGATGTCGTCGCTGCAGAAATGACGCAT",
+  "b": "CCTAGCTACTTGGCCCACGGGAATCACGCTAA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 21.0
+ },
+ {
+  "a": "AAAGCTAGATGTCGTCGCTGCAGAAATGACGCAT",
+  "b": "CCTAGCTACTTGGCCCACGGGAATCACGCTAA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 6.0
+ },
+ {
+  "a": "AAAGCTAGATGTCGTCGCTGCAGAAATGACGCAT",
+  "b": "CCTAGCTACTTGGCCCACGGGAATCACGCTAA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 54.0
+ },
+ {
+  "a": "AAAGCTAGATGTCGTCGCTGCAGAAATGACGCAT",
+  "b": "CCTAGCTACTTGGCCCACGGGAATCACGCTAA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 21.0
+ },
+ {
+  "a": "AAAGCTAGATGTCGTCGCTGCAGAAATGACGCAT",
+  "b": "CCTAGCTACTTGGCCCACGGGAATCACGCTAA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 6.0
+ },
+ {
+  "a": "AAAGCTAGATGTCGTCGCTGCAGAAATGACGCAT",
+  "b": "CCTAGCTACTTGGCCCACGGGAATCACGCTAA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 56.0
+ },
+ {
+  "a": "AAAGCTAGATGTCGTCGCTGCAGAAATGACGCAT",
+  "b": "CCTAGCTACTTGGCCCACGGGAATCACGCTAA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 22.0
+ },
+ {
+  "a": "AAAGCTAGATGTCGTCGCTGCAGAAATGACGCAT",
+  "b": "CCTAGCTACTTGGCCCACGGGAATCACGCTAA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 7.0
+ },
+ {
+  "a": "AAAGCTAGATGTCGTCGCTGCAGAAATGACGCAT",
+  "b": "CCTAGCTACTTGGCCCACGGGAATCACGCTAA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 57.0
+ },
+ {
+  "a": "GATCCGCTTCCTGTACTCGGGTTGAGTGGTGTCTCCAATGAGGACCAGGCAGCAGCCACTAGAAATGCTG",
+  "b": "GCCTGCATGGGTAAAGGTGTCTCCAATAGGCCAGGCACAACCACAGA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 63.0
+ },
+ {
+  "a": "GATCCGCTTCCTGTACTCGGGTTGAGTGGTGTCTCCAATGAGGACCAGGCAGCAGCCACTAGAAATGCTG",
+  "b": "GCCTGCATGGGTAAAGGTGTCTCCAATAGGCCAGGCACAACCACAGA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 29.0
+ },
+ {
+  "a": "GATCCGCTTCCTGTACTCGGGTTGAGTGGTGTCTCCAATGAGGACCAGGCAGCAGCCACTAGAAATGCTG",
+  "b": "GCCTGCATGGGTAAAGGTGTCTCCAATAGGCCAGGCACAACCACAGA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 167.0
+ },
+ {
+  "a": "GATCCGCTTCCTGTACTCGGGTTGAGTGGTGTCTCCAATGAGGACCAGGCAGCAGCCACTAGAAATGCTG",
+  "b": "GCCTGCATGGGTAAAGGTGTCTCCAATAGGCCAGGCACAACCACAGA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 36.0
+ },
+ {
+  "a": "GATCCGCTTCCTGTACTCGGGTTGAGTGGTGTCTCCAATGAGGACCAGGCAGCAGCCACTAGAAATGCTG",
+  "b": "GCCTGCATGGGTAAAGGTGTCTCCAATAGGCCAGGCACAACCACAGA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 16.0
+ },
+ {
+  "a": "GATCCGCTTCCTGTACTCGGGTTGAGTGGTGTCTCCAATGAGGACCAGGCAGCAGCCACTAGAAATGCTG",
+  "b": "GCCTGCATGGGTAAAGGTGTCTCCAATAGGCCAGGCACAACCACAGA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 130.0
+ },
+ {
+  "a": "GATCCGCTTCCTGTACTCGGGTTGAGTGGTGTCTCCAATGAGGACCAGGCAGCAGCCACTAGAAATGCTG",
+  "b": "GCCTGCATGGGTAAAGGTGTCTCCAATAGGCCAGGCACAACCACAGA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 63.0
+ },
+ {
+  "a": "GATCCGCTTCCTGTACTCGGGTTGAGTGGTGTCTCCAATGAGGACCAGGCAGCAGCCACTAGAAATGCTG",
+  "b": "GCCTGCATGGGTAAAGGTGTCTCCAATAGGCCAGGCACAACCACAGA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 29.0
+ },
+ {
+  "a": "GATCCGCTTCCTGTACTCGGGTTGAGTGGTGTCTCCAATGAGGACCAGGCAGCAGCCACTAGAAATGCTG",
+  "b": "GCCTGCATGGGTAAAGGTGTCTCCAATAGGCCAGGCACAACCACAGA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 167.0
+ },
+ {
+  "a": "GGTGGGAGAAGAGGTTAGATCACTACCCGCTTACCATGTCAGAGA",
+  "b": "GCAGACGAAGGAGAACTGATCAAGCTCGAAATTGGGATT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 20.0
+ },
+ {
+  "a": "GGTGGGAGAAGAGGTTAGATCACTACCCGCTTACCATGTCAGAGA",
+  "b": "GCAGACGAAGGAGAACTGATCAAGCTCGAAATTGGGATT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 5.0
+ },
+ {
+  "a": "GGTGGGAGAAGAGGTTAGATCACTACCCGCTTACCATGTCAGAGA",
+  "b": "GCAGACGAAGGAGAACTGATCAAGCTCGAAATTGGGATT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 61.0
+ },
+ {
+  "a": "GGTGGGAGAAGAGGTTAGATCACTACCCGCTTACCATGTCAGAGA",
+  "b": "GCAGACGAAGGAGAACTGATCAAGCTCGAAATTGGGATT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 14.0
+ },
+ {
+  "a": "GGTGGGAGAAGAGGTTAGATCACTACCCGCTTACCATGTCAGAGA",
+  "b": "GCAGACGAAGGAGAACTGATCAAGCTCGAAATTGGGATT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 3.0
+ },
+ {
+  "a": "GGTGGGAGAAGAGGTTAGATCACTACCCGCTTACCATGTCAGAGA",
+  "b": "GCAGACGAAGGAGAACTGATCAAGCTCGAAATTGGGATT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 54.0
+ },
+ {
+  "a": "GGTGGGAGAAGAGGTTAGATCACTACCCGCTTACCATGTCAGAGA",
+  "b": "GCAGACGAAGGAGAACTGATCAAGCTCGAAATTGGGATT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 21.0
+ },
+ {
+  "a": "GGTGGGAGAAGAGGTTAGATCACTACCCGCTTACCATGTCAGAGA",
+  "b": "GCAGACGAAGGAGAACTGATCAAGCTCGAAATTGGGATT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 7.0
+ },
+ {
+  "a": "GGTGGGAGAAGAGGTTAGATCACTACCCGCTTACCATGTCAGAGA",
+  "b": "GCAGACGAAGGAGAACTGATCAAGCTCGAAATTGGGATT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 67.0
+ },
+ {
+  "a": "TATCGCGAACGCGGCAACGGTCTCTCTTTCTATCGTAACTAAAAACAGAGAGAACTAGTCGCCGTGCCCACGT",
+  "b": "GGTCTCTTTTTTTCGTGTCGAAAACAGAGAGAACCAGTCG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 59.0
+ },
+ {
+  "a": "TATCGCGAACGCGGCAACGGTCTCTCTTTCTATCGTAACTAAAAACAGAGAGAACTAGTCGCCGTGCCCACGT",
+  "b": "GGTCTCTTTTTTTCGTGTCGAAAACAGAGAGAACCAGTCG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 27.0
+ },
+ {
+  "a": "TATCGCGAACGCGGCAACGGTCTCTCTTTCTATCGTAACTAAAAACAGAGAGAACTAGTCGCCGTGCCCACGT",
+  "b": "GGTCTCTTTTTTTCGTGTCGAAAACAGAGAGAACCAGTCG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 146.0
+ },
+ {
+  "a": "TATCGCGAACGCGGCAACGGTCTCTCTTTCTATCGTAACTAAAAACAGAGAGAACTAGTCGCCGTGCCCACGT",
+  "b": "GGTCTCTTTTTTTCGTGTCGAAAACAGAGAGAACCAGTCG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -1.0
+ },
+ {
+  "a": "TATCGCGAACGCGGCAACGGTCTCTCTTTCTATCGTAACTAAAAACAGAGAGAACTAGTCGCCGTGCCCACGT",
+  "b": "GGTCTCTTTTTTTCGTGTCGAAAACAGAGAGAACCAGTCG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -3.0
+ },
+ {
+  "a": "TATCGCGAACGCGGCAACGGTCTCTCTTTCTATCGTAACTAAAAACAGAGAGAACTAGTCGCCGTGCCCACGT",
+  "b": "GGTCTCTTTTTTTCGTGTCGAAAACAGAGAGAACCAGTCG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 56.0
+ },
+ {
+  "a": "TATCGCGAACGCGGCAACGGTCTCTCTTTCTATCGTAACTAAAAACAGAGAGAACTAGTCGCCGTGCCCACGT",
+  "b": "GGTCTCTTTTTTTCGTGTCGAAAACAGAGAGAACCAGTCG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 59.0
+ },
+ {
+  "a": "TATCGCGAACGCGGCAACGGTCTCTCTTTCTATCGTAACTAAAAACAGAGAGAACTAGTCGCCGTGCCCACGT",
+  "b": "GGTCTCTTTTTTTCGTGTCGAAAACAGAGAGAACCAGTCG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 27.0
+ },
+ {
+  "a": "TATCGCGAACGCGGCAACGGTCTCTCTTTCTATCGTAACTAAAAACAGAGAGAACTAGTCGCCGTGCCCACGT",
+  "b": "GGTCTCTTTTTTTCGTGTCGAAAACAGAGAGAACCAGTCG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 146.0
+ },
+ {
+  "a": "CGGAACTAGTTTTCGGCCCTCTACCAACGAACATG",
+  "b": "GAATACCTAA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 7.0
+ },
+ {
+  "a": "CGGAACTAGTTTTCGGCCCTCTACCAACGAACATG",
+  "b": "GAATACCTAA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "CGGAACTAGTTTTCGGCCCTCTACCAACGAACATG",
+  "b": "GAATACCTAA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 18.0
+ },
+ {
+  "a": "CGGAACTAGTTTTCGGCCCTCTACCAACGAACATG",
+  "b": "GAATACCTAA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -30.0
+ },
+ {
+  "a": "CGGAACTAGTTTTCGGCCCTCTACCAACGAACATG",
+  "b": "GAATACCTAA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -15.0
+ },
+ {
+  "a": "CGGAACTAGTTTTCGGCCCTCTACCAACGAACATG",
+  "b": "GAATACCTAA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -25.0
+ },
+ {
+  "a": "CGGAACTAGTTTTCGGCCCTCTACCAACGAACATG",
+  "b": "GAATACCTAA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 7.0
+ },
+ {
+  "a": "CGGAACTAGTTTTCGGCCCTCTACCAACGAACATG",
+  "b": "GAATACCTAA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "CGGAACTAGTTTTCGGCCCTCTACCAACGAACATG",
+  "b": "GAATACCTAA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 18.0
+ },
+ {
+  "a": "AATAATCTAACCTTTACTCGTTACCCTGA",
+  "b": "TCCCCTTTGCTCGTACCGG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 22.0
+ },
+ {
+  "a": "AATAATCTAACCTTTACTCGTTACCCTGA",
+  "b": "TCCCCTTTGCTCGTACCGG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 9.0
+ },
+ {
+  "a": "AATAATCTAACCTTTACTCGTTACCCTGA",
+  "b": "TCCCCTTTGCTCGTACCGG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 56.0
+ },
+ {
+  "a": "AATAATCTAACCTTTACTCGTTACCCTGA",
+  "b": "TCCCCTTTGCTCGTACCGG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 9.0
+ },
+ {
+  "a": "AATAATCTAACCTTTACTCGTTACCCTGA",
+  "b": "TCCCCTTTGCTCGTACCGG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 3.0
+ },
+ {
+  "a": "AATAATCTAACCTTTACTCGTTACCCTGA",
+  "b": "TCCCCTTTGCTCGTACCGG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 39.0
+ },
+ {
+  "a": "AATAATCTAACCTTTACTCGTTACCCTGA",
+  "b": "TCCCCTTTGCTCGTACCGG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 22.0
+ },
+ {
+  "a": "AATAATCTAACCTTTACTCGTTACCCTGA",
+  "b": "TCCCCTTTGCTCGTACCGG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 9.0
+ },
+ {
+  "a": "AATAATCTAACCTTTACTCGTTACCCTGA",
+  "b": "TCCCCTTTGCTCGTACCGG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 56.0
+ },
+ {
+  "a": "TAC",
+  "b": "TTATCCGCCTAAGCTTTCACCACTGTTTCCGACCTTTTGCAAATGGAAGCC",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -90.0
+ },
+ {
+  "a": "TAC",
+  "b": "TTATCCGCCTAAGCTTTCACCACTGTTTCCGACCTTTTGCAAATGGAAGCC",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -45.0
+ },
+ {
+  "a": "TAC",
+  "b": "TTATCCGCCTAAGCTTTCACCACTGTTTCCGACCTTTTGCAAATGGAAGCC",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -129.0
+ },
+ {
+  "a": "TAC",
+  "b": "TTATCCGCCTAAGCTTTCACCACTGTTTCCGACCTTTTGCAAATGGAAGCC",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 4.0
+ },
+ {
+  "a": "TAC",
+  "b": "TTATCCGCCTAAGCTTTCACCACTGTTTCCGACCTTTTGCAAATGGAAGCC",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "TAC",
+  "b": "TTATCCGCCTAAGCTTTCACCACTGTTTCCGACCTTTTGCAAATGGAAGCC",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 12.0
+ },
+ {
+  "a": "TAC",
+  "b": "TTATCCGCCTAAGCTTTCACCACTGTTTCCGACCTTTTGCAAATGGAAGCC",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 4.0
+ },
+ {
+  "a": "TAC",
+  "b": "TTATCCGCCTAAGCTTTCACCACTGTTTCCGACCTTTTGCAAATGGAAGCC",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "TAC",
+  "b": "TTATCCGCCTAAGCTTTCACCACTGTTTCCGACCTTTTGCAAATGGAAGCC",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 12.0
+ },
+ {
+  "a": "TGAATCTTATTTGACGTTTTCCGAAGCGGGTATCTTGATTCCACCGTGAGTTGAGAGATAG",
+  "b": "GAGGCGGTTGTGTTGA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 20.0
+ },
+ {
+  "a": "TGAATCTTATTTGACGTTTTCCGAAGCGGGTATCTTGATTCCACCGTGAGTTGAGAGATAG",
+  "b": "GAGGCGGTTGTGTTGA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 8.0
+ },
+ {
+  "a": "TGAATCTTATTTGACGTTTTCCGAAGCGGGTATCTTGATTCCACCGTGAGTTGAGAGATAG",
+  "b": "GAGGCGGTTGTGTTGA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 44.0
+ },
+ {
+  "a": "TGAATCTTATTTGACGTTTTCCGAAGCGGGTATCTTGATTCCACCGTGAGTTGAGAGATAG",
+  "b": "GAGGCGGTTGTGTTGA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -58.0
+ },
+ {
+  "a": "TGAATCTTATTTGACGTTTTCCGAAGCGGGTATCTTGATTCCACCGTGAGTTGAGAGATAG",
+  "b": "GAGGCGGTTGTGTTGA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -29.0
+ },
+ {
+  "a": "TGAATCTTATTTGACGTTTTCCGAAGCGGGTATCTTGATTCCACCGTGAGTTGAGAGATAG",
+  "b": "GAGGCGGTTGTGTTGA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -55.0
+ },
+ {
+  "a": "TGAATCTTATTTGACGTTTTCCGAAGCGGGTATCTTGATTCCACCGTGAGTTGAGAGATAG",
+  "b": "GAGGCGGTTGTGTTGA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 20.0
+ },
+ {
+  "a": "TGAATCTTATTTGACGTTTTCCGAAGCGGGTATCTTGATTCCACCGTGAGTTGAGAGATAG",
+  "b": "GAGGCGGTTGTGTTGA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 8.0
+ },
+ {
+  "a": "TGAATCTTATTTGACGTTTTCCGAAGCGGGTATCTTGATTCCACCGTGAGTTGAGAGATAG",
+  "b": "GAGGCGGTTGTGTTGA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 44.0
+ },
+ {
+  "a": "GCACGTCGACATTGACAAGGCGCCCACTGGTTAT",
+  "b": "CGCACTACACCGCCGATTGCTCGTCATGTGGGCTTTTTATGCCAGA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 2.0
+ },
+ {
+  "a": "GCACGTCGACATTGACAAGGCGCCCACTGGTTAT",
+  "b": "CGCACTACACCGCCGATTGCTCGTCATGTGGGCTTTTTATGCCAGA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -3.0
+ },
+ {
+  "a": "GCACGTCGACATTGACAAGGCGCCCACTGGTTAT",
+  "b": "CGCACTACACCGCCGATTGCTCGTCATGTGGGCTTTTTATGCCAGA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 32.0
+ },
+ {
+  "a": "GCACGTCGACATTGACAAGGCGCCCACTGGTTAT",
+  "b": "CGCACTACACCGCCGATTGCTCGTCATGTGGGCTTTTTATGCCAGA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 19.0
+ },
+ {
+  "a": "GCACGTCGACATTGACAAGGCGCCCACTGGTTAT",
+  "b": "CGCACTACACCGCCGATTGCTCGTCATGTGGGCTTTTTATGCCAGA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 5.0
+ },
+ {
+  "a": "GCACGTCGACATTGACAAGGCGCCCACTGGTTAT",
+  "b": "CGCACTACACCGCCGATTGCTCGTCATGTGGGCTTTTTATGCCAGA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 54.0
+ },
+ {
+  "a": "GCACGTCGACATTGACAAGGCGCCCACTGGTTAT",
+  "b": "CGCACTACACCGCCGATTGCTCGTCATGTGGGCTTTTTATGCCAGA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 19.0
+ },
+ {
+  "a": "GCACGTCGACATTGACAAGGCGCCCACTGGTTAT",
+  "b": "CGCACTACACCGCCGATTGCTCGTCATGTGGGCTTTTTATGCCAGA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 7.0
+ },
+ {
+  "a": "GCACGTCGACATTGACAAGGCGCCCACTGGTTAT",
+  "b": "CGCACTACACCGCCGATTGCTCGTCATGTGGGCTTTTTATGCCAGA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 54.0
+ },
+ {
+  "a": "CCGGAATTGTAAGAAGTTTCACGCTCGGGGGG",
+  "b": "CGGAAT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 12.0
+ },
+ {
+  "a": "CCGGAATTGTAAGAAGTTTCACGCTCGGGGGG",
+  "b": "CGGAAT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 6.0
+ },
+ {
+  "a": "CCGGAATTGTAAGAAGTTTCACGCTCGGGGGG",
+  "b": "CGGAAT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 30.0
+ },
+ {
+  "a": "CCGGAATTGTAAGAAGTTTCACGCTCGGGGGG",
+  "b": "CGGAAT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -40.0
+ },
+ {
+  "a": "CCGGAATTGTAAGAAGTTTCACGCTCGGGGGG",
+  "b": "CGGAAT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -20.0
+ },
+ {
+  "a": "CCGGAATTGTAAGAAGTTTCACGCTCGGGGGG",
+  "b": "CGGAAT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -48.0
+ },
+ {
+  "a": "CCGGAATTGTAAGAAGTTTCACGCTCGGGGGG",
+  "b": "CGGAAT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 12.0
+ },
+ {
+  "a": "CCGGAATTGTAAGAAGTTTCACGCTCGGGGGG",
+  "b": "CGGAAT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 6.0
+ },
+ {
+  "a": "CCGGAATTGTAAGAAGTTTCACGCTCGGGGGG",
+  "b": "CGGAAT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 30.0
+ },
+ {
+  "a": "TCCGTAGGGA",
+  "b": "A",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 2.0
+ },
+ {
+  "a": "TCCGTAGGGA",
+  "b": "A",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 1.0
+ },
+ {
+  "a": "TCCGTAGGGA",
+  "b": "A",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 5.0
+ },
+ {
+  "a": "TCCGTAGGGA",
+  "b": "A",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -16.0
+ },
+ {
+  "a": "TCCGTAGGGA",
+  "b": "A",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -8.0
+ },
+ {
+  "a": "TCCGTAGGGA",
+  "b": "A",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -22.0
+ },
+ {
+  "a": "TCCGTAGGGA",
+  "b": "A",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 2.0
+ },
+ {
+  "a": "TCCGTAGGGA",
+  "b": "A",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 1.0
+ },
+ {
+  "a": "TCCGTAGGGA",
+  "b": "A",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 5.0
+ },
+ {
+  "a": "TGACGTGCTTTGGGTCAGCGCAGCCGGTCGCTTTTG",
+  "b": "TAGG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 5.0
+ },
+ {
+  "a": "TGACGTGCTTTGGGTCAGCGCAGCCGGTCGCTTTTG",
+  "b": "TAGG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "TGACGTGCTTTGGGTCAGCGCAGCCGGTCGCTTTTG",
+  "b": "TAGG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 14.0
+ },
+ {
+  "a": "TGACGTGCTTTGGGTCAGCGCAGCCGGTCGCTTTTG",
+  "b": "TAGG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -56.0
+ },
+ {
+  "a": "TGACGTGCTTTGGGTCAGCGCAGCCGGTCGCTTTTG",
+  "b": "TAGG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -28.0
+ },
+ {
+  "a": "TGACGTGCTTTGGGTCAGCGCAGCCGGTCGCTTTTG",
+  "b": "TAGG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -76.0
+ },
+ {
+  "a": "TGACGTGCTTTGGGTCAGCGCAGCCGGTCGCTTTTG",
+  "b": "TAGG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 5.0
+ },
+ {
+  "a": "TGACGTGCTTTGGGTCAGCGCAGCCGGTCGCTTTTG",
+  "b": "TAGG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "TGACGTGCTTTGGGTCAGCGCAGCCGGTCGCTTTTG",
+  "b": "TAGG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 14.0
+ },
+ {
+  "a": "TTGGATGTCTAGAACTGTGCCCGAGCCCCTTATCCG",
+  "b": "GGTAGGGTAGGTGTGAACTGGAAGCGTGCCCCCACACGGCTCAGACGACG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 14.0
+ },
+ {
+  "a": "TTGGATGTCTAGAACTGTGCCCGAGCCCCTTATCCG",
+  "b": "GGTAGGGTAGGTGTGAACTGGAAGCGTGCCCCCACACGGCTCAGACGACG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "TTGGATGTCTAGAACTGTGCCCGAGCCCCTTATCCG",
+  "b": "GGTAGGGTAGGTGTGAACTGGAAGCGTGCCCCCACACGGCTCAGACGACG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 63.0
+ },
+ {
+  "a": "TTGGATGTCTAGAACTGTGCCCGAGCCCCTTATCCG",
+  "b": "GGTAGGGTAGGTGTGAACTGGAAGCGTGCCCCCACACGGCTCAGACGACG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 27.0
+ },
+ {
+  "a": "TTGGATGTCTAGAACTGTGCCCGAGCCCCTTATCCG",
+  "b": "GGTAGGGTAGGTGTGAACTGGAAGCGTGCCCCCACACGGCTCAGACGACG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 10.0
+ },
+ {
+  "a": "TTGGATGTCTAGAACTGTGCCCGAGCCCCTTATCCG",
+  "b": "GGTAGGGTAGGTGTGAACTGGAAGCGTGCCCCCACACGGCTCAGACGACG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 73.0
+ },
+ {
+  "a": "TTGGATGTCTAGAACTGTGCCCGAGCCCCTTATCCG",
+  "b": "GGTAGGGTAGGTGTGAACTGGAAGCGTGCCCCCACACGGCTCAGACGACG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 27.0
+ },
+ {
+  "a": "TTGGATGTCTAGAACTGTGCCCGAGCCCCTTATCCG",
+  "b": "GGTAGGGTAGGTGTGAACTGGAAGCGTGCCCCCACACGGCTCAGACGACG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 10.0
+ },
+ {
+  "a": "TTGGATGTCTAGAACTGTGCCCGAGCCCCTTATCCG",
+  "b": "GGTAGGGTAGGTGTGAACTGGAAGCGTGCCCCCACACGGCTCAGACGACG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 73.0
+ },
+ {
+  "a": "TTGAGCAGTGATAGACTTTGAAGCTAGGATGAATCCCA",
+  "b": "TGATAGATTTTTAAGCT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 28.0
+ },
+ {
+  "a": "TTGAGCAGTGATAGACTTTGAAGCTAGGATGAATCCCA",
+  "b": "TGATAGATTTTTAAGCT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 13.0
+ },
+ {
+  "a": "TTGAGCAGTGATAGACTTTGAAGCTAGGATGAATCCCA",
+  "b": "TGATAGATTTTTAAGCT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 67.0
+ },
+ {
+  "a": "TTGAGCAGTGATAGACTTTGAAGCTAGGATGAATCCCA",
+  "b": "TGATAGATTTTTAAGCT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -14.0
+ },
+ {
+  "a": "TTGAGCAGTGATAGACTTTGAAGCTAGGATGAATCCCA",
+  "b": "TGATAGATTTTTAAGCT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -8.0
+ },
+ {
+  "a": "TTGAGCAGTGATAGACTTTGAAGCTAGGATGAATCCCA",
+  "b": "TGATAGATTTTTAAGCT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 5.0
+ },
+ {
+  "a": "TTGAGCAGTGATAGACTTTGAAGCTAGGATGAATCCCA",
+  "b": "TGATAGATTTTTAAGCT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 28.0
+ },
+ {
+  "a": "TTGAGCAGTGATAGACTTTGAAGCTAGGATGAATCCCA",
+  "b": "TGATAGATTTTTAAGCT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 13.0
+ },
+ {
+  "a": "TTGAGCAGTGATAGACTTTGAAGCTAGGATGAATCCCA",
+  "b": "TGATAGATTTTTAAGCT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 67.0
+ },
+ {
+  "a": "CTATGCGTACCAATAATAAAGAGTACGAGGCTTTT",
+  "b": "GACTATTTGAT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 7.0
+ },
+ {
+  "a": "CTATGCGTACCAATAATAAAGAGTACGAGGCTTTT",
+  "b": "GACTATTTGAT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "CTATGCGTACCAATAATAAAGAGTACGAGGCTTTT",
+  "b": "GACTATTTGAT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 18.0
+ },
+ {
+  "a": "CTATGCGTACCAATAATAAAGAGTACGAGGCTTTT",
+  "b": "GACTATTTGAT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -29.0
+ },
+ {
+  "a": "CTATGCGTACCAATAATAAAGAGTACGAGGCTTTT",
+  "b": "GACTATTTGAT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -15.0
+ },
+ {
+  "a": "CTATGCGTACCAATAATAAAGAGTACGAGGCTTTT",
+  "b": "GACTATTTGAT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -25.0
+ },
+ {
+  "a": "CTATGCGTACCAATAATAAAGAGTACGAGGCTTTT",
+  "b": "GACTATTTGAT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 9.0
+ },
+ {
+  "a": "CTATGCGTACCAATAATAAAGAGTACGAGGCTTTT",
+  "b": "GACTATTTGAT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "CTATGCGTACCAATAATAAAGAGTACGAGGCTTTT",
+  "b": "GACTATTTGAT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 26.0
+ },
+ {
+  "a": "CTCTTCCCATAGGTACGATGGTAGCAAAAGTCCAGTGATGAACTAGAGCCAC",
+  "b": "GTAGCAAAGACCCATTAAAACTAGAG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 33.0
+ },
+ {
+  "a": "CTCTTCCCATAGGTACGATGGTAGCAAAAGTCCAGTGATGAACTAGAGCCAC",
+  "b": "GTAGCAAAGACCCATTAAAACTAGAG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 15.0
+ },
+ {
+  "a": "CTCTTCCCATAGGTACGATGGTAGCAAAAGTCCAGTGATGAACTAGAGCCAC",
+  "b": "GTAGCAAAGACCCATTAAAACTAGAG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 86.0
+ },
+ {
+  "a": "CTCTTCCCATAGGTACGATGGTAGCAAAAGTCCAGTGATGAACTAGAGCCAC",
+  "b": "GTAGCAAAGACCCATTAAAACTAGAG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -15.0
+ },
+ {
+  "a": "CTCTTCCCATAGGTACGATGGTAGCAAAAGTCCAGTGATGAACTAGAGCCAC",
+  "b": "GTAGCAAAGACCCATTAAAACTAGAG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -9.0
+ },
+ {
+  "a": "CTCTTCCCATAGGTACGATGGTAGCAAAAGTCCAGTGATGAACTAGAGCCAC",
+  "b": "GTAGCAAAGACCCATTAAAACTAGAG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 14.0
+ },
+ {
+  "a": "CTCTTCCCATAGGTACGATGGTAGCAAAAGTCCAGTGATGAACTAGAGCCAC",
+  "b": "GTAGCAAAGACCCATTAAAACTAGAG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 33.0
+ },
+ {
+  "a": "CTCTTCCCATAGGTACGATGGTAGCAAAAGTCCAGTGATGAACTAGAGCCAC",
+  "b": "GTAGCAAAGACCCATTAAAACTAGAG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 15.0
+ },
+ {
+  "a": "CTCTTCCCATAGGTACGATGGTAGCAAAAGTCCAGTGATGAACTAGAGCCAC",
+  "b": "GTAGCAAAGACCCATTAAAACTAGAG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 86.0
+ },
+ {
+  "a": "CCGAACACTCCGGTTTCTGGTAGTTCTTATCCAACTAAGAACCGGTATAGTTATGCTACC",
+  "b": "GCCTGCCCAGGGGGGCTCCTT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 8.0
+ },
+ {
+  "a": "CCGAACACTCCGGTTTCTGGTAGTTCTTATCCAACTAAGAACCGGTATAGTTATGCTACC",
+  "b": "GCCTGCCCAGGGGGGCTCCTT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 0.0
+ },
+ {
+  "a": "CCGAACACTCCGGTTTCTGGTAGTTCTTATCCAACTAAGAACCGGTATAGTTATGCTACC",
+  "b": "GCCTGCCCAGGGGGGCTCCTT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 28.0
+ },
+ {
+  "a": "CCGAACACTCCGGTTTCTGGTAGTTCTTATCCAACTAAGAACCGGTATAGTTATGCTACC",
+  "b": "GCCTGCCCAGGGGGGCTCCTT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -47.0
+ },
+ {
+  "a": "CCGAACACTCCGGTTTCTGGTAGTTCTTATCCAACTAAGAACCGGTATAGTTATGCTACC",
+  "b": "GCCTGCCCAGGGGGGCTCCTT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -24.0
+ },
+ {
+  "a": "CCGAACACTCCGGTTTCTGGTAGTTCTTATCCAACTAAGAACCGGTATAGTTATGCTACC",
+  "b": "GCCTGCCCAGGGGGGCTCCTT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -37.0
+ },
+ {
+  "a": "CCGAACACTCCGGTTTCTGGTAGTTCTTATCCAACTAAGAACCGGTATAGTTATGCTACC",
+  "b": "GCCTGCCCAGGGGGGCTCCTT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 9.0
+ },
+ {
+  "a": "CCGAACACTCCGGTTTCTGGTAGTTCTTATCCAACTAAGAACCGGTATAGTTATGCTACC",
+  "b": "GCCTGCCCAGGGGGGCTCCTT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 3.0
+ },
+ {
+  "a": "CCGAACACTCCGGTTTCTGGTAGTTCTTATCCAACTAAGAACCGGTATAGTTATGCTACC",
+  "b": "GCCTGCCCAGGGGGGCTCCTT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 28.0
+ },
+ {
+  "a": "TGTTGCGGTTCTAAGGCCGCGCCGGCAGGGCTTAGCTACGCAAAATCCAAGATTAGACCTCCTCT",
+  "b": "GTTGGGTTCTAAGGCCGCCCGGCTGAGTATTAACGAAGC",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 52.0
+ },
+ {
+  "a": "TGTTGCGGTTCTAAGGCCGCGCCGGCAGGGCTTAGCTACGCAAAATCCAAGATTAGACCTCCTCT",
+  "b": "GTTGGGTTCTAAGGCCGCCCGGCTGAGTATTAACGAAGC",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 23.0
+ },
+ {
+  "a": "TGTTGCGGTTCTAAGGCCGCGCCGGCAGGGCTTAGCTACGCAAAATCCAAGATTAGACCTCCTCT",
+  "b": "GTTGGGTTCTAAGGCCGCCCGGCTGAGTATTAACGAAGC",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 127.0
+ },
+ {
+  "a": "TGTTGCGGTTCTAAGGCCGCGCCGGCAGGGCTTAGCTACGCAAAATCCAAGATTAGACCTCCTCT",
+  "b": "GTTGGGTTCTAAGGCCGCCCGGCTGAGTATTAACGAAGC",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 17.0
+ },
+ {
+  "a": "TGTTGCGGTTCTAAGGCCGCGCCGGCAGGGCTTAGCTACGCAAAATCCAAGATTAGACCTCCTCT",
+  "b": "GTTGGGTTCTAAGGCCGCCCGGCTGAGTATTAACGAAGC",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 7.0
+ },
+ {
+  "a": "TGTTGCGGTTCTAAGGCCGCGCCGGCAGGGCTTAGCTACGCAAAATCCAAGATTAGACCTCCTCT",
+  "b": "GTTGGGTTCTAAGGCCGCCCGGCTGAGTATTAACGAAGC",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 90.0
+ },
+ {
+  "a": "TGTTGCGGTTCTAAGGCCGCGCCGGCAGGGCTTAGCTACGCAAAATCCAAGATTAGACCTCCTCT",
+  "b": "GTTGGGTTCTAAGGCCGCCCGGCTGAGTATTAACGAAGC",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 52.0
+ },
+ {
+  "a": "TGTTGCGGTTCTAAGGCCGCGCCGGCAGGGCTTAGCTACGCAAAATCCAAGATTAGACCTCCTCT",
+  "b": "GTTGGGTTCTAAGGCCGCCCGGCTGAGTATTAACGAAGC",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 23.0
+ },
+ {
+  "a": "TGTTGCGGTTCTAAGGCCGCGCCGGCAGGGCTTAGCTACGCAAAATCCAAGATTAGACCTCCTCT",
+  "b": "GTTGGGTTCTAAGGCCGCCCGGCTGAGTATTAACGAAGC",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 127.0
+ },
+ {
+  "a": "GCGATGACAGCTTCCAGTGATAGCTCAAGAATAGGC",
+  "b": "AAGACATGACCTAATTATA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 14.0
+ },
+ {
+  "a": "GCGATGACAGCTTCCAGTGATAGCTCAAGAATAGGC",
+  "b": "AAGACATGACCTAATTATA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 5.0
+ },
+ {
+  "a": "GCGATGACAGCTTCCAGTGATAGCTCAAGAATAGGC",
+  "b": "AAGACATGACCTAATTATA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 37.0
+ },
+ {
+  "a": "GCGATGACAGCTTCCAGTGATAGCTCAAGAATAGGC",
+  "b": "AAGACATGACCTAATTATA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -8.0
+ },
+ {
+  "a": "GCGATGACAGCTTCCAGTGATAGCTCAAGAATAGGC",
+  "b": "AAGACATGACCTAATTATA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -5.0
+ },
+ {
+  "a": "GCGATGACAGCTTCCAGTGATAGCTCAAGAATAGGC",
+  "b": "AAGACATGACCTAATTATA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 17.0
+ },
+ {
+  "a": "GCGATGACAGCTTCCAGTGATAGCTCAAGAATAGGC",
+  "b": "AAGACATGACCTAATTATA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 14.0
+ },
+ {
+  "a": "GCGATGACAGCTTCCAGTGATAGCTCAAGAATAGGC",
+  "b": "AAGACATGACCTAATTATA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 5.0
+ },
+ {
+  "a": "GCGATGACAGCTTCCAGTGATAGCTCAAGAATAGGC",
+  "b": "AAGACATGACCTAATTATA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 41.0
+ },
+ {
+  "a": "GCGGAGAGCGGACATCGAGACGCGATCCGACTAGTCATCGCAAAACTTCGGTACTTGAGCAACCATAAACG",
+  "b": "CGAC",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 8.0
+ },
+ {
+  "a": "GCGGAGAGCGGACATCGAGACGCGATCCGACTAGTCATCGCAAAACTTCGGTACTTGAGCAACCATAAACG",
+  "b": "CGAC",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "GCGGAGAGCGGACATCGAGACGCGATCCGACTAGTCATCGCAAAACTTCGGTACTTGAGCAACCATAAACG",
+  "b": "CGAC",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 20.0
+ },
+ {
+  "a": "GCGGAGAGCGGACATCGAGACGCGATCCGACTAGTCATCGCAAAACTTCGGTACTTGAGCAACCATAAACG",
+  "b": "CGAC",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -126.0
+ },
+ {
+  "a": "GCGGAGAGCGGACATCGAGACGCGATCCGACTAGTCATCGCAAAACTTCGGTACTTGAGCAACCATAAACG",
+  "b": "CGAC",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -63.0
+ },
+ {
+  "a": "GCGGAGAGCGGACATCGAGACGCGATCCGACTAGTCATCGCAAAACTTCGGTACTTGAGCAACCATAAACG",
+  "b": "CGAC",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -181.0
+ },
+ {
+  "a": "GCGGAGAGCGGACATCGAGACGCGATCCGACTAGTCATCGCAAAACTTCGGTACTTGAGCAACCATAAACG",
+  "b": "CGAC",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 8.0
+ },
+ {
+  "a": "GCGGAGAGCGGACATCGAGACGCGATCCGACTAGTCATCGCAAAACTTCGGTACTTGAGCAACCATAAACG",
+  "b": "CGAC",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "GCGGAGAGCGGACATCGAGACGCGATCCGACTAGTCATCGCAAAACTTCGGTACTTGAGCAACCATAAACG",
+  "b": "CGAC",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 20.0
+ },
+ {
+  "a": "TC",
+  "b": "GCCTGGAATGAAGGTACGCTGGCCATAGGGCGATCCTCTGACAGTTCATA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -92.0
+ },
+ {
+  "a": "TC",
+  "b": "GCCTGGAATGAAGGTACGCTGGCCATAGGGCGATCCTCTGACAGTTCATA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -46.0
+ },
+ {
+  "a": "TC",
+  "b": "GCCTGGAATGAAGGTACGCTGGCCATAGGGCGATCCTCTGACAGTTCATA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -134.0
+ },
+ {
+  "a": "TC",
+  "b": "GCCTGGAATGAAGGTACGCTGGCCATAGGGCGATCCTCTGACAGTTCATA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 4.0
+ },
+ {
+  "a": "TC",
+  "b": "GCCTGGAATGAAGGTACGCTGGCCATAGGGCGATCCTCTGACAGTTCATA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "TC",
+  "b": "GCCTGGAATGAAGGTACGCTGGCCATAGGGCGATCCTCTGACAGTTCATA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 10.0
+ },
+ {
+  "a": "TC",
+  "b": "GCCTGGAATGAAGGTACGCTGGCCATAGGGCGATCCTCTGACAGTTCATA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 4.0
+ },
+ {
+  "a": "TC",
+  "b": "GCCTGGAATGAAGGTACGCTGGCCATAGGGCGATCCTCTGACAGTTCATA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "TC",
+  "b": "GCCTGGAATGAAGGTACGCTGGCCATAGGGCGATCCTCTGACAGTTCATA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 10.0
+ },
+ {
+  "a": "GTCATGGTTCCGGTTAGGTCGGGCACTGGTCCCGATCCGAGGGGCGCACGGACCTACGTGGATGATTTTA",
+  "b": "CACTGGTTCCAGATCCGA",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 29.0
+ },
+ {
+  "a": "GTCATGGTTCCGGTTAGGTCGGGCACTGGTCCCGATCCGAGGGGCGCACGGACCTACGTGGATGATTTTA",
+  "b": "CACTGGTTCCAGATCCGA",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 14.0
+ },
+ {
+  "a": "GTCATGGTTCCGGTTAGGTCGGGCACTGGTCCCGATCCGAGGGGCGCACGGACCTACGTGGATGATTTTA",
+  "b": "CACTGGTTCCAGATCCGA",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 73.0
+ },
+ {
+  "a": "GTCATGGTTCCGGTTAGGTCGGGCACTGGTCCCGATCCGAGGGGCGCACGGACCTACGTGGATGATTTTA",
+  "b": "CACTGGTTCCAGATCCGA",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -71.0
+ },
+ {
+  "a": "GTCATGGTTCCGGTTAGGTCGGGCACTGGTCCCGATCCGAGGGGCGCACGGACCTACGTGGATGATTTTA",
+  "b": "CACTGGTTCCAGATCCGA",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -36.0
+ },
+ {
+  "a": "GTCATGGTTCCGGTTAGGTCGGGCACTGGTCCCGATCCGAGGGGCGCACGGACCTACGTGGATGATTTTA",
+  "b": "CACTGGTTCCAGATCCGA",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -75.0
+ },
+ {
+  "a": "GTCATGGTTCCGGTTAGGTCGGGCACTGGTCCCGATCCGAGGGGCGCACGGACCTACGTGGATGATTTTA",
+  "b": "CACTGGTTCCAGATCCGA",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 29.0
+ },
+ {
+  "a": "GTCATGGTTCCGGTTAGGTCGGGCACTGGTCCCGATCCGAGGGGCGCACGGACCTACGTGGATGATTTTA",
+  "b": "CACTGGTTCCAGATCCGA",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 14.0
+ },
+ {
+  "a": "GTCATGGTTCCGGTTAGGTCGGGCACTGGTCCCGATCCGAGGGGCGCACGGACCTACGTGGATGATTTTA",
+  "b": "CACTGGTTCCAGATCCGA",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 73.0
+ },
+ {
+  "a": "TACTCCTAGCCGATAGTT",
+  "b": "AGCCTC",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 6.0
+ },
+ {
+  "a": "TACTCCTAGCCGATAGTT",
+  "b": "AGCCTC",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "TACTCCTAGCCGATAGTT",
+  "b": "AGCCTC",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 16.0
+ },
+ {
+  "a": "TACTCCTAGCCGATAGTT",
+  "b": "AGCCTC",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -15.0
+ },
+ {
+  "a": "TACTCCTAGCCGATAGTT",
+  "b": "AGCCTC",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -8.0
+ },
+ {
+  "a": "TACTCCTAGCCGATAGTT",
+  "b": "AGCCTC",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -14.0
+ },
+ {
+  "a": "TACTCCTAGCCGATAGTT",
+  "b": "AGCCTC",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 6.0
+ },
+ {
+  "a": "TACTCCTAGCCGATAGTT",
+  "b": "AGCCTC",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 2.0
+ },
+ {
+  "a": "TACTCCTAGCCGATAGTT",
+  "b": "AGCCTC",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 16.0
+ },
+ {
+  "a": "CGCAAAGCGCGACACGTCAAAAGCCTTGTGTCTTTG",
+  "b": "TCAAAGCGCTTCTT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 17.0
+ },
+ {
+  "a": "CGCAAAGCGCGACACGTCAAAAGCCTTGTGTCTTTG",
+  "b": "TCAAAGCGCTTCTT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 8.0
+ },
+ {
+  "a": "CGCAAAGCGCGACACGTCAAAAGCCTTGTGTCTTTG",
+  "b": "TCAAAGCGCTTCTT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 47.0
+ },
+ {
+  "a": "CGCAAAGCGCGACACGTCAAAAGCCTTGTGTCTTTG",
+  "b": "TCAAAGCGCTTCTT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -19.0
+ },
+ {
+  "a": "CGCAAAGCGCGACACGTCAAAAGCCTTGTGTCTTTG",
+  "b": "TCAAAGCGCTTCTT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -10.0
+ },
+ {
+  "a": "CGCAAAGCGCGACACGTCAAAAGCCTTGTGTCTTTG",
+  "b": "TCAAAGCGCTTCTT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -4.0
+ },
+ {
+  "a": "CGCAAAGCGCGACACGTCAAAAGCCTTGTGTCTTTG",
+  "b": "TCAAAGCGCTTCTT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 17.0
+ },
+ {
+  "a": "CGCAAAGCGCGACACGTCAAAAGCCTTGTGTCTTTG",
+  "b": "TCAAAGCGCTTCTT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 8.0
+ },
+ {
+  "a": "CGCAAAGCGCGACACGTCAAAAGCCTTGTGTCTTTG",
+  "b": "TCAAAGCGCTTCTT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 47.0
+ },
+ {
+  "a": "CCTGGTCCTTTCTGTCGCCAGGAGCTTACTCA",
+  "b": "TGAGTTCCCATTG",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 10.0
+ },
+ {
+  "a": "CCTGGTCCTTTCTGTCGCCAGGAGCTTACTCA",
+  "b": "TGAGTTCCCATTG",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "CCTGGTCCTTTCTGTCGCCAGGAGCTTACTCA",
+  "b": "TGAGTTCCCATTG",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 28.0
+ },
+ {
+  "a": "CCTGGTCCTTTCTGTCGCCAGGAGCTTACTCA",
+  "b": "TGAGTTCCCATTG",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -21.0
+ },
+ {
+  "a": "CCTGGTCCTTTCTGTCGCCAGGAGCTTACTCA",
+  "b": "TGAGTTCCCATTG",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -11.0
+ },
+ {
+  "a": "CCTGGTCCTTTCTGTCGCCAGGAGCTTACTCA",
+  "b": "TGAGTTCCCATTG",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -11.0
+ },
+ {
+  "a": "CCTGGTCCTTTCTGTCGCCAGGAGCTTACTCA",
+  "b": "TGAGTTCCCATTG",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 10.0
+ },
+ {
+  "a": "CCTGGTCCTTTCTGTCGCCAGGAGCTTACTCA",
+  "b": "TGAGTTCCCATTG",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 4.0
+ },
+ {
+  "a": "CCTGGTCCTTTCTGTCGCCAGGAGCTTACTCA",
+  "b": "TGAGTTCCCATTG",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 28.0
+ },
+ {
+  "a": "TGAAACTATTTGTTTCTAAAGTAATAACAAAGATTGACAGG",
+  "b": "TCTAACGT",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 13.0
+ },
+ {
+  "a": "TGAAACTATTTGTTTCTAAAGTAATAACAAAGATTGACAGG",
+  "b": "TCTAACGT",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 6.0
+ },
+ {
+  "a": "TGAAACTATTTGTTTCTAAAGTAATAACAAAGATTGACAGG",
+  "b": "TCTAACGT",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 31.0
+ },
+ {
+  "a": "TGAAACTATTTGTTTCTAAAGTAATAACAAAGATTGACAGG",
+  "b": "TCTAACGT",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": -50.0
+ },
+ {
+  "a": "TGAAACTATTTGTTTCTAAAGTAATAACAAAGATTGACAGG",
+  "b": "TCTAACGT",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": -25.0
+ },
+ {
+  "a": "TGAAACTATTTGTTTCTAAAGTAATAACAAAGATTGACAGG",
+  "b": "TCTAACGT",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": -59.0
+ },
+ {
+  "a": "TGAAACTATTTGTTTCTAAAGTAATAACAAAGATTGACAGG",
+  "b": "TCTAACGT",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 13.0
+ },
+ {
+  "a": "TGAAACTATTTGTTTCTAAAGTAATAACAAAGATTGACAGG",
+  "b": "TCTAACGT",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 6.0
+ },
+ {
+  "a": "TGAAACTATTTGTTTCTAAAGTAATAACAAAGATTGACAGG",
+  "b": "TCTAACGT",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 31.0
+ },
+ {
+  "a": "TCCGAGACCTAGAAAGTACTGCATGCTTATTTATGACCCCCAATC",
+  "b": "TCGGTTGCACCGAACCAAAAGATTCGGCGGATATAGCC",
+  "overhang": "a",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 19.0
+ },
+ {
+  "a": "TCCGAGACCTAGAAAGTACTGCATGCTTATTTATGACCCCCAATC",
+  "b": "TCGGTTGCACCGAACCAAAAGATTCGGCGGATATAGCC",
+  "overhang": "a",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 5.0
+ },
+ {
+  "a": "TCCGAGACCTAGAAAGTACTGCATGCTTATTTATGACCCCCAATC",
+  "b": "TCGGTTGCACCGAACCAAAAGATTCGGCGGATATAGCC",
+  "overhang": "a",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 59.0
+ },
+ {
+  "a": "TCCGAGACCTAGAAAGTACTGCATGCTTATTTATGACCCCCAATC",
+  "b": "TCGGTTGCACCGAACCAAAAGATTCGGCGGATATAGCC",
+  "overhang": "b",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 12.0
+ },
+ {
+  "a": "TCCGAGACCTAGAAAGTACTGCATGCTTATTTATGACCCCCAATC",
+  "b": "TCGGTTGCACCGAACCAAAAGATTCGGCGGATATAGCC",
+  "overhang": "b",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 3.0
+ },
+ {
+  "a": "TCCGAGACCTAGAAAGTACTGCATGCTTATTTATGACCCCCAATC",
+  "b": "TCGGTTGCACCGAACCAAAAGATTCGGCGGATATAGCC",
+  "overhang": "b",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 52.0
+ },
+ {
+  "a": "TCCGAGACCTAGAAAGTACTGCATGCTTATTTATGACCCCCAATC",
+  "b": "TCGGTTGCACCGAACCAAAAGATTCGGCGGATATAGCC",
+  "overhang": "both",
+  "match": 2,
+  "mismatch": -1,
+  "gap": -2,
+  "score": 26.0
+ },
+ {
+  "a": "TCCGAGACCTAGAAAGTACTGCATGCTTATTTATGACCCCCAATC",
+  "b": "TCGGTTGCACCGAACCAAAAGATTCGGCGGATATAGCC",
+  "overhang": "both",
+  "match": 1,
+  "mismatch": -1,
+  "gap": -1,
+  "score": 10.0
+ },
+ {
+  "a": "TCCGAGACCTAGAAAGTACTGCATGCTTATTTATGACCCCCAATC",
+  "b": "TCGGTTGCACCGAACCAAAAGATTCGGCGGATATAGCC",
+  "overhang": "both",
+  "match": 5,
+  "mismatch": -4,
+  "gap": -3,
+  "score": 73.0
+ }
+]
