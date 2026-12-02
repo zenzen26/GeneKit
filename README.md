@@ -26,7 +26,7 @@ Other pages:
 - **File Check:** statistics, quality charts and a preview for FASTQ, FASTA and VCF files of any size, plain or gzipped. The file is read as a stream in a Web Worker, so memory stays low. A damaged file is reported with the line number of the first bad record, and the statistics up to that point are kept.
 - **Search:** the sidebar and the home page both have a search box that filters tools and pages by name, group or description. Press Ctrl+K (Cmd+K on a Mac) to jump to it, and Enter to open the first result.
 - **Workflows:** preset recipes that chain tools, such as Clean, Reverse-Complement, Translate. Each step passes its output to the next, and incompatible steps are rejected before anything runs.
-- **Codon or Amino Acid Lookup:** type a codon to see what it codes for and highlight it in the codon table, or type an amino acid name, three-letter code, one-letter code or codon to filter the list. Works for the standard and vertebrate mitochondrial genetic codes, written as RNA or DNA.
+- **Codon Lookup and Amino Acid Lookup** (their own section in the menu): type a codon to see what it codes for and highlight it in the codon table, or type an amino acid name, three-letter code, one-letter code or codon to filter the list. Works for the standard and vertebrate mitochondrial genetic codes, written as RNA or DNA.
 
 Input can be pasted, loaded from a file, dragged in, or fetched from a URL (size capped; the site you fetch from must allow cross-origin requests). FASTA input with several records is processed record by record.
 

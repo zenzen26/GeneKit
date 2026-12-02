@@ -6,7 +6,7 @@ const names = (query: string) => searchEntries(ENTRIES, query).map((entry) => en
 
 describe('search entries', () => {
   it('lists every tool and page', () => {
-    expect(ENTRIES).toHaveLength(TOOLS.length + 3);
+    expect(ENTRIES).toHaveLength(TOOLS.length + 4);
     expect(new Set(ENTRIES.map((entry) => entry.href)).size).toBe(ENTRIES.length);
   });
 
@@ -42,8 +42,8 @@ describe('search entries', () => {
   });
 
   it('finds the pages as well as the tools', () => {
-    expect(names('codon')).toEqual(expect.arrayContaining(['Codon or Amino Acid Lookup']));
-    expect(names('amino')).toEqual(expect.arrayContaining(['Codon or Amino Acid Lookup']));
+    expect(names('codon')).toEqual(expect.arrayContaining(['Codon Lookup']));
+    expect(names('amino')).toEqual(expect.arrayContaining(['Amino Acid Lookup']));
     expect(names('chain')).toEqual(expect.arrayContaining(['Workflows']));
   });
 

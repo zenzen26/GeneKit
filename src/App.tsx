@@ -5,7 +5,7 @@ import { useHashRoute } from './lib/useHashRoute';
 import AboutPage from './pages/AboutPage';
 import FileCheckPage from './pages/FileCheckPage';
 import Home from './pages/Home';
-import LookupPage from './pages/LookupPage';
+import { AminoAcidLookupPage, CodonLookupPage } from './pages/LookupPage';
 import ToolPage from './pages/ToolPage';
 import WorkflowsPage from './pages/WorkflowsPage';
 import { getTool } from './tools/registry';
@@ -31,7 +31,8 @@ function Page({ route, query, onQueryChange }: { route: string[]; query: string;
   if (section === 'file-check') return <FileCheckPage />;
   if (section === 'workflows') return <WorkflowsPage recipeId={id} />;
   if (section === 'about') return <AboutPage sectionId={id} />;
-  if (section === 'lookup') return <LookupPage codeKey={id} alphabetKey={route[2]} />;
+  if (section === 'codons') return <CodonLookupPage codeKey={id} alphabetKey={route[2]} />;
+  if (section === 'amino-acids') return <AminoAcidLookupPage codeKey={id} alphabetKey={route[2]} />;
   return <NotFound />;
 }
 
@@ -40,7 +41,9 @@ export default function App() {
   const [query, setQuery] = useState('');
 
   useEffect(() => {
-    if (route[0] === 'reference') window.location.replace(`#/lookup${route.slice(1).map((part) => `/${part}`).join('')}`);
+    if (route[0] === 'reference' || route[0] === 'lookup') {
+      window.location.replace(`#/codons${route.slice(1).map((part) => `/${part}`).join('')}`);
+    }
   }, [route]);
 
   return (

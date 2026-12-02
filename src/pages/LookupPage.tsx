@@ -134,17 +134,48 @@ function AminoAcidList({ code, alphabet, query }: { code: Code; alphabet: CodonA
   );
 }
 
-export default function LookupPage({ codeKey, alphabetKey }: { codeKey?: string; alphabetKey?: string }) {
-  const codeId = useId();
-  const alphabetId = useId();
-  const codonId = useId();
-  const aminoId = useId();
-  const [codonText, setCodonText] = useState('');
-  const [aminoText, setAminoText] = useState('');
-
+function useLookupControls(codeKey: string | undefined, alphabetKey: string | undefined, page: string) {
   const key = keys.find((k) => k === codeKey) ?? 'standard';
   const alphabet: CodonAlphabet = alphabetKey === 'dna' ? 'dna' : 'rna';
-  const code = GENETIC_CODES[key];
+  const go = (nextKey: string, nextAlphabet: string) => {
+    window.location.hash = `#/${page}/${nextKey}/${nextAlphabet}`;
+  };
+  return { key, alphabet, code: GENETIC_CODES[key], go };
+}
+
+function Controls({ keyName, alphabet, go }: { keyName: GeneticCodeKey; alphabet: CodonAlphabet; go(code: string, alphabet: string): void }) {
+  const codeId = useId();
+  const alphabetId = useId();
+  return (
+    <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+      <div className="flex items-center gap-2">
+        <label htmlFor={codeId}>Genetic code</label>
+        <select id={codeId} name="code" value={keyName} onChange={(event) => go(event.target.value, alphabet)} className={SELECT}>
+          {keys.map((k) => (
+            <option key={k} value={k}>{`${GENETIC_CODES[k].id}. ${GENETIC_CODES[k].name}`}</option>
+          ))}
+        </select>
+      </div>
+      <div className="flex items-center gap-2">
+        <label htmlFor={alphabetId}>Write codons as</label>
+        <select id={alphabetId} name="alphabet" value={alphabet} onChange={(event) => go(keyName, event.target.value)} className={SELECT}>
+          <option value="rna">RNA (U)</option>
+          <option value="dna">DNA (T)</option>
+        </select>
+      </div>
+    </div>
+  );
+}
+
+interface LookupPageProps {
+  codeKey?: string;
+  alphabetKey?: string;
+}
+
+export function CodonLookupPage({ codeKey, alphabetKey }: LookupPageProps) {
+  const codonId = useId();
+  const [codonText, setCodonText] = useState('');
+  const { key, alphabet, code, go } = useLookupControls(codeKey, alphabetKey, 'codons');
   const lookup = lookupCodon(code, codonText);
   const foundCodon = lookup.status === 'found' ? lookup.codon : '';
 
@@ -152,36 +183,14 @@ export default function LookupPage({ codeKey, alphabetKey }: { codeKey?: string;
     if (foundCodon) document.getElementById(`codon-${foundCodon}`)?.scrollIntoView({ block: 'nearest' });
   }, [foundCodon, key]);
 
-  const go = (nextKey: string, nextAlphabet: string) => {
-    window.location.hash = `#/lookup/${nextKey}/${nextAlphabet}`;
-  };
-
   return (
     <>
-      <h1 className="text-2xl font-semibold tracking-tight">Codon or Amino Acid Lookup</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">Codon Lookup</h1>
       <p className="mt-1 text-ink-soft text-pretty">
-        Look up what a codon codes for, or which codons encode an amino acid, under the standard or the vertebrate
-        mitochondrial genetic code. Amino acids are shown with their one-letter code (the letters FASTA protein files
-        use) and their three-letter name.
+        Look up what a codon codes for under the standard or the vertebrate mitochondrial genetic code. Amino acids are
+        shown with their one-letter code (the letters FASTA protein files use) and their three-letter name.
       </p>
-
-      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-        <div className="flex items-center gap-2">
-          <label htmlFor={codeId}>Genetic code</label>
-          <select id={codeId} name="code" value={key} onChange={(event) => go(event.target.value, alphabet)} className={SELECT}>
-            {keys.map((k) => (
-              <option key={k} value={k}>{`${GENETIC_CODES[k].id}. ${GENETIC_CODES[k].name}`}</option>
-            ))}
-          </select>
-        </div>
-        <div className="flex items-center gap-2">
-          <label htmlFor={alphabetId}>Write codons as</label>
-          <select id={alphabetId} name="alphabet" value={alphabet} onChange={(event) => go(key, event.target.value)} className={SELECT}>
-            <option value="rna">RNA (U)</option>
-            <option value="dna">DNA (T)</option>
-          </select>
-        </div>
-      </div>
+      <Controls keyName={key} alphabet={alphabet} go={go} />
 
       <section className="mt-8" aria-labelledby="grid-title">
         <h2 id="grid-title" className="text-lg font-semibold tracking-tight">Codon Table</h2>
@@ -211,8 +220,25 @@ export default function LookupPage({ codeKey, alphabetKey }: { codeKey?: string;
           Start codons: <span className="font-mono">{code.starts.map((codon) => show(codon, alphabet)).join(', ')}</span>
         </p>
       </section>
+    </>
+  );
+}
 
-      <section className="mt-10" aria-labelledby="list-title">
+export function AminoAcidLookupPage({ codeKey, alphabetKey }: LookupPageProps) {
+  const aminoId = useId();
+  const [aminoText, setAminoText] = useState('');
+  const { key, alphabet, code, go } = useLookupControls(codeKey, alphabetKey, 'amino-acids');
+
+  return (
+    <>
+      <h1 className="text-2xl font-semibold tracking-tight">Amino Acid Lookup</h1>
+      <p className="mt-1 text-ink-soft text-pretty">
+        Find which codons encode an amino acid, under the standard or the vertebrate mitochondrial genetic code. Search
+        by name, three-letter code, one-letter code or codon.
+      </p>
+      <Controls keyName={key} alphabet={alphabet} go={go} />
+
+      <section className="mt-8" aria-labelledby="list-title">
         <h2 id="list-title" className="text-lg font-semibold tracking-tight">Amino Acids and Their Codons</h2>
         <label htmlFor={aminoId} className="mt-2 block text-sm text-ink-soft">
           Type an amino acid name, a three-letter code, a one-letter code, or a codon to filter the list.
