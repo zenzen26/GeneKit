@@ -47,7 +47,7 @@ describe('orf-finder', () => {
 
 describe('find-motif', () => {
   it('lists hits with 1-based coordinates', () => {
-    expect(run('find-motif', 'TTGAATTCAA', { pattern: 'RAATTY' })).toBe('1 match\nStart\tEnd\tStrand\tMatch\n3\t8\t+\tGAATTC');
+    expect(run('find-motif', 'TTGAATTCAA', { pattern: 'RAATTY' })).toBe('1 match\nStart\tEnd\tStrand\tMatch\tMismatches\n3\t8\t+\tGAATTC\t0');
   });
 
   it('says so when there are no matches', () => {
@@ -60,7 +60,7 @@ describe('find-motif', () => {
   });
 
   it('searches the reverse strand on request', () => {
-    expect(run('find-motif', 'AAAGGGTTT', { pattern: 'CCC', bothStrands: true })).toContain('4\t6\t-\tCCC');
+    expect(run('find-motif', 'AAAGGGTTT', { pattern: 'CCC', bothStrands: true })).toContain('4\t6\t-\tCCC\t0');
   });
 });
 
@@ -380,5 +380,25 @@ describe('pairwise-alignment semiglobal modes', () => {
 
   it('still labels local mode', () => {
     expect(run('pairwise-alignment', fasta, { mode: 'local' })).toContain('Local alignment, score 6');
+  });
+});
+
+describe('find-motif with mismatches', () => {
+  it('finds near matches and reports how many bases differ', () => {
+    const report = run('find-motif', 'AAGAGTTCAA', { pattern: 'GAATTC', mismatches: 1 });
+    expect(report).toBe('1 match\nStart\tEnd\tStrand\tMatch\tMismatches\n3\t8\t+\tGAGTTC\t1');
+  });
+
+  it('finds nothing when the allowance is too small', () => {
+    expect(run('find-motif', 'AAGAGTTCAA', { pattern: 'GAATTC', mismatches: 0 })).toBe('No matches.');
+  });
+
+  it('searches the other strand with mismatches too', () => {
+    const report = run('find-motif', 'AAAGGGTTT', { pattern: 'CCC', mismatches: 1, bothStrands: true });
+    expect(report).toBe('3 matches\nStart\tEnd\tStrand\tMatch\tMismatches\n3\t5\t-\tCCT\t1\n4\t6\t-\tCCC\t0\n5\t7\t-\tACC\t1');
+  });
+
+  it('rejects an allowance outside 0 to 10', () => {
+    expect(() => run('find-motif', 'ACGT', { pattern: 'AC', mismatches: 11 })).toThrow(/Allowed mismatches must be a number between 0 and 10/);
   });
 });
