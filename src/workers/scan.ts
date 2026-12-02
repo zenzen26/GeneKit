@@ -1,6 +1,6 @@
 import { FormatError } from '../core/parse/FormatError';
 import { createFastqReader } from '../core/parse/fastq';
-import { iterateStream, streamLines } from '../core/parse/lines';
+import { openLines, type Progress } from '../core/parse/openLines';
 import { createFastaStats, type FastaStats } from '../core/stats/fastaStats';
 import { createFastqStats, type FastqStats } from '../core/stats/fastqStats';
 import { createVcfReader, type VcfRecord } from '../core/parse/vcf';
@@ -55,9 +55,7 @@ export interface PreviewOutcome extends Common {
   samples: string[];
 }
 
-export type Progress = (bytesRead: number, totalBytes: number) => void;
 
-const PROGRESS_INTERVAL_MS = 100;
 const PREVIEW_SEQUENCE_CHARS = 120;
 const PREVIEW_MAX_CHARS = 10_000_000;
 const MAX_ALLELE_CHARS = 60;
@@ -74,30 +72,6 @@ function toRow(record: VcfRecord): VariantRow {
     filter: record.filter?.join(';') ?? '.',
     type: recordType(record),
   };
-}
-
-async function openLines(file: Blob, onProgress?: Progress) {
-  const magic = new Uint8Array(await file.slice(0, 2).arrayBuffer());
-  const gzip = magic[0] === 0x1f && magic[1] === 0x8b;
-
-  let bytesRead = 0;
-  let lastReport = 0;
-  const counter = new TransformStream<Uint8Array, Uint8Array>({
-    transform(chunk, controller) {
-      bytesRead += chunk.byteLength;
-      const now = performance.now();
-      if (onProgress && now - lastReport >= PROGRESS_INTERVAL_MS) {
-        lastReport = now;
-        onProgress(bytesRead, file.size);
-      }
-      controller.enqueue(chunk);
-    },
-  });
-
-  let bytes: ReadableStream<Uint8Array> = file.stream().pipeThrough(counter);
-  if (gzip) bytes = bytes.pipeThrough(new DecompressionStream('gzip') as unknown as TransformStream<Uint8Array, Uint8Array>);
-  const text = bytes.pipeThrough(new TextDecoderStream() as unknown as TransformStream<Uint8Array, string>);
-  return { gzip, lines: streamLines(iterateStream(text)), finish: () => onProgress?.(file.size, file.size) };
 }
 
 async function* chain<T>(first: T, rest: AsyncIterator<T>): AsyncGenerator<T> {
