@@ -106,4 +106,4 @@ The About page in the app lists what is planned next.
 
 ## Author
 
-Zi En Tham, a web developer in Sydney with a growing interest in bioinformatics. [GitHub](https://github.com/zenzen26) · [Portfolio](https://zenzen26.github.io/)
+Zen, a web developer in Sydney with a growing interest in bioinformatics. [GitHub](https://github.com/zenzen26) · [Portfolio](https://zenzen26.github.io/)
