@@ -1,0 +1,193 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { MT_FEATURES, RCRS_LENGTH, RCRS_SEQUENCE, featuresAt, proteinEffects, refBase } from '../../src/core/mtdna/annotate';
+import { annotateCall, isMitoContig, readMtCalls } from '../../src/core/mtdna/calls';
+import { extractFeature, parseGenBank } from '../../src/core/parse/genbank';
+import { translate } from '../../src/core/translate/translate';
+
+// NCBI NC_012920.1, parsed here with GeneKit's own GenBank parser. The shipped table was generated with Biopython,
+// so these tests also check the two parsers against each other.
+const [record] = parseGenBank(readFileSync(new URL('../fixtures/NC_012920.1.gb', import.meta.url), 'utf8'));
+const cds = record.features.filter((feature) => feature.type === 'CDS');
+
+describe('the shipped mtDNA reference matches NCBI NC_012920.1', () => {
+  it('has the same sequence and length', () => {
+    expect(RCRS_LENGTH).toBe(16569);
+    expect(RCRS_SEQUENCE).toBe(record.sequence.toUpperCase());
+  });
+
+  it('lists every gene: 13 proteins, 2 rRNAs, 22 tRNAs and the control region', () => {
+    const count = (kind: string) => MT_FEATURES.filter((feature) => feature.kind === kind).length;
+    expect([count('protein'), count('rRNA'), count('tRNA'), count('control')]).toEqual([13, 2, 22, 1]);
+  });
+
+  it('puts each gene at the coordinates in the GenBank record', () => {
+    const typeOf = { CDS: 'protein', rRNA: 'rRNA', tRNA: 'tRNA' } as const;
+    const expected = record.features
+      .filter((feature) => feature.type in typeOf)
+      .map((feature) => ({ kind: typeOf[feature.type as keyof typeof typeOf], ranges: feature.parts.map((p) => [p.start, p.end]).sort((a, b) => a[0] - b[0]), strand: feature.strand === -1 ? '-' : '+' }));
+    const actual = MT_FEATURES.filter((feature) => feature.kind !== 'control').map((feature) => ({ kind: feature.kind, ranges: feature.ranges, strand: feature.strand }));
+    const sort = (items: { ranges: readonly (readonly number[])[] }[]) => [...items].sort((a, b) => a.ranges[0][0] - b.ranges[0][0]);
+    expect(sort(actual)).toEqual(sort(expected));
+    const control = MT_FEATURES.find((feature) => feature.kind === 'control')!;
+    expect(control.ranges).toEqual([[1, 576], [16024, 16569]]);
+  });
+
+  it('translates every gene (genetic code 2) to the protein NCBI lists, apart from the start residue', () => {
+    expect(cds).toHaveLength(13);
+    for (const feature of cds) {
+      const published = feature.qualifiers.translation[0];
+      const ours = translate(extractFeature(record, feature), { code: 'vertebrateMito' }).replace(/\*$/, '');
+      expect(ours.slice(1), feature.qualifiers.gene[0]).toBe(published.slice(1));
+    }
+  });
+});
+
+describe('protein effects of single-base changes', () => {
+  it('agrees with mutating the gene and translating it again, for every base of every protein gene', () => {
+    let checked = 0;
+    for (const feature of cds) {
+      const [start, end] = feature.parts[0] ? [feature.parts[0].start, feature.parts[0].end] : [0, 0];
+      const reverse = feature.strand === -1;
+      const geneName = MT_FEATURES.find((item) => item.kind === 'protein' && item.ranges[0][0] === start)!.name;
+      const whole = Math.floor((end - start + 1) / 3);
+      const original = translate(extractFeature(record, feature), { code: 'vertebrateMito' });
+      for (let position = start; position <= end; position++) {
+        for (const alt of 'ACGT') {
+          if (alt === RCRS_SEQUENCE[position - 1]) continue;
+          const mutated = RCRS_SEQUENCE.slice(0, position - 1) + alt + RCRS_SEQUENCE.slice(position);
+          const changed = translate(extractFeature({ sequence: mutated }, feature), { code: 'vertebrateMito' });
+          const offset = reverse ? end - position : position - start;
+          const index = Math.floor(offset / 3);
+          const effects = proteinEffects(position, RCRS_SEQUENCE[position - 1], alt).filter((e) => e.gene === geneName);
+          expect(effects).toHaveLength(1);
+          const effect = effects[0];
+          if (index >= whole) {
+            expect(effect.kind).toBe('stop codon');
+          } else {
+            const before = original[index];
+            const after = changed[index];
+            expect(effect.change).toBe(`${before === '*' ? 'Stop' : before} → ${after === '*' ? 'Stop' : after}`);
+            expect(effect.kind).toBe(before === after ? 'synonymous' : after === '*' ? 'nonsense' : before === '*' ? 'stop lost' : 'missense');
+          }
+          checked++;
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(11000);
+  });
+
+  it('reports both genes where genes overlap', () => {
+    // MT-ATP8 (8366-8572) and MT-ATP6 (8527-9207) overlap by 46 bases.
+    expect(featuresAt(8550).map((f) => f.name)).toEqual(['MT-ATP8', 'MT-ATP6']);
+    expect(proteinEffects(8550, RCRS_SEQUENCE[8549], RCRS_SEQUENCE[8549] === 'A' ? 'G' : 'A')).toHaveLength(2);
+  });
+
+  it('flags insertions and deletions in a gene as frameshifts unless they are a multiple of three', () => {
+    expect(proteinEffects(4600, 'A', 'AC')).toEqual([{ gene: 'MT-ND2', kind: 'frameshift' }]);
+    expect(proteinEffects(4600, 'A', 'ACCC')).toEqual([{ gene: 'MT-ND2', kind: 'in-frame indel' }]);
+    expect(proteinEffects(100, 'A', 'AC')).toEqual([]);
+  });
+});
+
+describe('annotating a call', () => {
+  const call = (position: number, ref: string, alt: string) => ({ sample: 's', position, ref, alt, alleleFraction: 0.5, depth: 100, filter: 'PASS' });
+
+  it('names the variant, its gene and its protein effect', () => {
+    // m.3243A>G, the MELAS variant, sits in MT-TL1.
+    const variant = annotateCall(call(3243, 'A', 'G'));
+    expect(variant).toMatchObject({ label: 'A3243G', loci: ['MT-TL1'], effects: [], refMatchesRcrs: true, notes: [] });
+    // m.11778G>A (LHON) is in MT-ND4 and changes arginine to histidine.
+    expect(annotateCall(call(11778, 'G', 'A'))).toMatchObject({ loci: ['MT-ND4'], effects: ['MT-ND4: missense, R → H (codon 340)'] });
+  });
+
+  it('flags a REF base that is not the rCRS base', () => {
+    const variant = annotateCall(call(263, RCRS_SEQUENCE[262] === 'A' ? 'C' : 'A', 'G'));
+    expect(variant.refMatchesRcrs).toBe(false);
+    expect(variant.notes[0]).toMatch(/not the rCRS base/);
+  });
+
+  it('notes the placeholder at 3107 and treats any REF there as a match', () => {
+    expect(refBase(3107)).toBe('N');
+    const variant = annotateCall(call(3107, 'C', 'T'));
+    expect(variant.refMatchesRcrs).toBe(true);
+    expect(variant.notes).toEqual(['Position 3107 is a placeholder N in the rCRS']);
+  });
+
+  it('reports a position outside the genome', () => {
+    expect(annotateCall(call(20000, 'A', 'G')).notes[0]).toMatch(/outside the 16569 bp reference/);
+  });
+});
+
+describe('reading calls', () => {
+  const vcf = (rows: string[], samples = 'S1\tS2') =>
+    [
+      '##fileformat=VCFv4.2',
+      '##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">',
+      '##FORMAT=<ID=AF,Number=1,Type=String,Description="Allele fraction">',
+      '##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Depth">',
+      '##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allele depths">',
+      `#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\t${samples}`,
+      ...rows,
+    ];
+
+  it('reads a multi-sample VCF in the mutserve style, where reference samples are a lone 0', async () => {
+    const set = await readMtCalls(vcf(['chrM\t263\t.\tA\tG\t.\tPASS\t.\tGT:AF:DP\t1:0.998:900\t0'], 'S1\tS2'));
+    expect(set.format).toBe('vcf');
+    expect(set.samples).toEqual(['S1', 'S2']);
+    expect(set.calls).toEqual([{ sample: 'S1', position: 263, ref: 'A', alt: 'G', alleleFraction: 0.998, depth: 900, filter: 'PASS' }]);
+  });
+
+  it('takes the fraction from AD when there is no AF, and reads each ALT of a multi-allelic site', async () => {
+    const set = await readMtCalls(vcf(['MT\t100\t.\tG\tA,T\t50\t.\t.\tGT:AD:DP\t0/1:90,10,0:100\t1/2:0,60,40:100'], 'S1\tS2'));
+    expect(set.calls.map((c) => [c.sample, c.alt, c.alleleFraction])).toEqual([
+      ['S1', 'A', 0.1],
+      ['S2', 'A', 0.6],
+      ['S2', 'T', 0.4],
+    ]);
+  });
+
+  it('treats a homozygous alternative genotype without a fraction as 100%', async () => {
+    const set = await readMtCalls(vcf(['chrM\t73\t.\tA\tG\t.\t.\t.\tGT\t1/1\t0/0']));
+    expect(set.calls).toEqual([{ sample: 'S1', position: 73, ref: 'A', alt: 'G', alleleFraction: 1, depth: null, filter: null }]);
+  });
+
+  it('reads fractions from INFO in a sites-only VCF', async () => {
+    const set = await readMtCalls([
+      '##fileformat=VCFv4.2',
+      '##INFO=<ID=AF,Number=A,Type=Float,Description="Allele fraction">',
+      '#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO',
+      'chrM\t8993\t.\tT\tG\t.\tPASS\tAF=0.35;DP=2000',
+    ]);
+    expect(set.samples).toEqual(['']);
+    expect(set.calls[0]).toMatchObject({ sample: '', position: 8993, alleleFraction: 0.35, depth: 2000 });
+  });
+
+  it('skips other contigs and says so when none is mitochondrial', async () => {
+    const mixed = await readMtCalls(vcf(['chr1\t10\t.\tA\tC\t.\t.\t.\tGT:AF\t1:1\t0', 'chrM\t16\t.\tA\tC\t.\t.\t.\tGT:AF\t1:0.5\t0']));
+    expect(mixed.skippedRecords).toBe(1);
+    expect(mixed.calls).toHaveLength(1);
+    await expect(readMtCalls(vcf(['chr1\t10\t.\tA\tC\t.\t.\t.\tGT\t1\t0']))).rejects.toThrow(/No mitochondrial records found.*chr1/);
+  });
+
+  it('reads a mutserve table', async () => {
+    const set = await readMtCalls([
+      'ID\tFilter\tPos\tRef\tVariant\tVariantLevel\tMajorBase\tMajorLevel\tMinorBase\tMinorLevel\tCoverage\tCoverageFWD\tCoverageREV\tType\tMeanBaseQuality',
+      'HG1.bam\tPASS\t64\tC\tT\t0.998\tT\t\t-\t\t9908\t4486\t5422\t1\t29.9',
+      'HG2.bam\tPASS\t152\tT\tC\t0.12\tT\t0.88\tC\t0.12\t5000\t2500\t2500\t2\t30',
+    ]);
+    expect(set.format).toBe('mutserve');
+    expect(set.samples).toEqual(['HG1.bam', 'HG2.bam']);
+    expect(set.calls[1]).toEqual({ sample: 'HG2.bam', position: 152, ref: 'T', alt: 'C', alleleFraction: 0.12, depth: 5000, filter: 'PASS' });
+  });
+
+  it('rejects other files with a clear message', async () => {
+    await expect(readMtCalls(['>seq1', 'ACGT'])).rejects.toThrow(/not a VCF or a mutserve table/);
+    await expect(readMtCalls([])).rejects.toThrow(/empty/);
+  });
+
+  it('knows the usual names of the mitochondrial contig', () => {
+    for (const name of ['chrM', 'MT', 'chrMT', 'NC_012920.1', 'rCRS']) expect(isMitoContig(name)).toBe(true);
+    expect(isMitoContig('chr1')).toBe(false);
+  });
+});
