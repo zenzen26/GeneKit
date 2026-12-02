@@ -210,3 +210,11 @@ engineering, not science.
 - Done: large files in the text tools: Paste / Load File / From URL tabs that each keep their content; loaded files run in a worker (100 MB of text, 500 MB on disk, workflows 25 MB, six-frame 20 MB); previews; full result as a download. Core reverse/complement/detectType now work in slices (a single 20 MB sequence used 1.7 GB before, 0.35 GB now).
 - Found and fixed: Chromium's DecompressionStream rejects multi-member gzip (all bgzip files); gunzip now uses fflate. mutserve writes several values in a Number=1 field; the VCF reader keeps them all.
 - Not done: no UI component tests; record-by-record streaming for the biggest files; haplogroup calling and parent/child comparison on the mtDNA map; more tools could use a `maxTextChars` after measuring.
+- Done (later the same day): tab-separated tool output is lined up into aligned columns for reading (`src/lib/alignColumns.ts`), with a View switch back to tab-separated for spreadsheets. Tables over 5 million characters copy and download as tab-separated.
+
+### Pending
+- Add a licence (the owner does this).
+- Optional: split each tool's metadata from its code so tool code loads on demand (about 25 kB gzipped is still in the main bundle).
+- Optional: measure peak memory for the remaining tools and set `maxTextChars` where needed.
+- Optional: record-by-record streaming for the biggest files; mtDNA map: compare two samples, call haplogroups.
+- Gap: no automated UI component tests.
