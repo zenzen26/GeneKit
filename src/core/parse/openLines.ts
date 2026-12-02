@@ -1,8 +1,28 @@
+import { Gunzip } from 'fflate';
 import { iterateStream, streamLines } from './lines';
 
 export type Progress = (bytesRead: number, totalBytes: number) => void;
 
 const PROGRESS_INTERVAL_MS = 100;
+
+/**
+ * Decompresses gzip as a stream, including files made of several gzip members, which is what bgzip (BGZF) and
+ * `cat a.gz b.gz` produce. The browsers' DecompressionStream rejects those with "Junk found after end of compressed data".
+ */
+export function gunzipStream(): TransformStream<Uint8Array, Uint8Array> {
+  let gunzip: Gunzip;
+  return new TransformStream<Uint8Array, Uint8Array>({
+    start(controller) {
+      gunzip = new Gunzip((chunk) => controller.enqueue(chunk));
+    },
+    transform(chunk) {
+      gunzip.push(chunk);
+    },
+    flush() {
+      gunzip.push(new Uint8Array(0), true);
+    },
+  });
+}
 
 /** Streams a file as lines, decompressing gzip when the file starts with the gzip signature. */
 export async function openLines(file: Blob, onProgress?: Progress) {
@@ -24,7 +44,7 @@ export async function openLines(file: Blob, onProgress?: Progress) {
   });
 
   let bytes: ReadableStream<Uint8Array> = file.stream().pipeThrough(counter);
-  if (gzip) bytes = bytes.pipeThrough(new DecompressionStream('gzip') as unknown as TransformStream<Uint8Array, Uint8Array>);
+  if (gzip) bytes = bytes.pipeThrough(gunzipStream());
   const text = bytes.pipeThrough(new TextDecoderStream() as unknown as TransformStream<Uint8Array, string>);
   return { gzip, lines: streamLines(iterateStream(text)), finish: () => onProgress?.(file.size, file.size) };
 }
