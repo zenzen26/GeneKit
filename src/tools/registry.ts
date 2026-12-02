@@ -16,6 +16,7 @@ import { sixFrameTool } from './six-frame';
 import { spliceIntronsTool } from './splice-introns';
 import { transcribeTool } from './transcribe';
 import { tsTvTool } from './ts-tv';
+import { vcfViewerTool } from './vcf-viewer';
 import { translateTool } from './translate';
 import type { Category, Tool } from './types';
 
@@ -39,9 +40,10 @@ export const TOOLS: readonly Tool[] = [
   consensusProfileTool,
   meltingTempTool,
   primerCheckTool,
+  vcfViewerTool,
 ];
 
-export const CATEGORIES: readonly Category[] = ['Sequence', 'Central Dogma', 'Motifs', 'Alignment', 'Primers'];
+export const CATEGORIES: readonly Category[] = ['Sequence', 'Central Dogma', 'Motifs', 'Alignment', 'Primers', 'Formats'];
 
 const byId = new Map(TOOLS.map((tool) => [tool.id, tool]));
 

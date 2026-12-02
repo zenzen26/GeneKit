@@ -251,3 +251,53 @@ describe('splice-introns', () => {
     expect(() => run('splice-introns', 'ACGT', { ranges: '1-40' })).toThrow(/runs past the end/);
   });
 });
+
+describe('vcf-viewer', () => {
+  const vcf = [
+    '##fileformat=VCFv4.2',
+    '##INFO=<ID=DP,Number=1,Type=Integer,Description="Depth">',
+    '##INFO=<ID=AF,Number=A,Type=Float,Description="Allele fraction">',
+    '#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO',
+    'chrM\t100\t.\tA\tG\t50\tPASS\tDP=200;AF=0.9',
+    'chrM\t200\t.\tC\tT\t10\tq10\tDP=20;AF=0.02',
+    'chrM\t300\t.\tAT\tA\t60\tPASS\tDP=150;AF=0.4',
+    'chr1\t400\t.\tA\tC\t70\tPASS\tDP=90',
+  ].join('\n');
+
+  it('shows a summary and a table', () => {
+    const report = run('vcf-viewer', vcf);
+    expect(report).toContain('4 variants in the file, 4 match the filters.');
+    expect(report).toContain('Ts/Tv of the matching SNVs: 2.00 (2 transitions, 1 transversions)');
+    expect(report).toContain('CHROM\tPOS\tREF\tALT\tQUAL\tFILTER\tDEPTH\tAF\tTYPE');
+    expect(report).toContain('chrM\t100\tA\tG\t50\tPASS\t200\t0.900\tSNV');
+    expect(report).toContain('chrM\t300\tAT\tA\t60\tPASS\t150\t0.400\tdeletion');
+  });
+
+  it('applies the filters', () => {
+    expect(run('vcf-viewer', vcf, { passOnly: true, minAf: 0.1 })).toContain('2 match the filters');
+    expect(run('vcf-viewer', vcf, { chrom: 'chr1' })).toContain('1 match the filters');
+    expect(run('vcf-viewer', vcf, { type: 'indel' })).toContain('1 match the filters');
+    expect(run('vcf-viewer', vcf, { minDepth: 100 })).toContain('2 match the filters');
+    expect(run('vcf-viewer', vcf, { minQual: 55 })).toContain('2 match the filters');
+  });
+
+  it('limits the rows shown and says so', () => {
+    const report = run('vcf-viewer', vcf, { maxRows: 2 });
+    expect(report).toContain('4 match the filters, showing the first 2.');
+    expect(report.split('\n').filter((line) => line.startsWith('chr'))).toHaveLength(2);
+  });
+
+  it('says when nothing matches', () => {
+    expect(run('vcf-viewer', vcf, { minDepth: 100000 })).toBe('4 variants in the file, none match the filters.');
+  });
+
+  it('explains empty or non-VCF input and impossible ranges', () => {
+    expect(() => run('vcf-viewer', 'hello')).toThrow(/^Line 1: a VCF record needs at least 8 tab-separated columns/);
+    expect(() => run('vcf-viewer', '##fileformat=VCFv4.2\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\n')).toThrow(/No variants found/);
+    expect(() => run('vcf-viewer', vcf, { minAf: 0.8, maxAf: 0.2 })).toThrow(/Minimum allele fraction cannot be larger/);
+  });
+
+  it('reports the line of a damaged record', () => {
+    expect(() => run('vcf-viewer', '#CHROM\tPOS\nchr1\t5\t.')).toThrow(/^Line 2:/);
+  });
+});
