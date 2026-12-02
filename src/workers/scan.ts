@@ -3,6 +3,9 @@ import { createFastqReader } from '../core/parse/fastq';
 import { iterateStream, streamLines } from '../core/parse/lines';
 import { createFastaStats, type FastaStats } from '../core/stats/fastaStats';
 import { createFastqStats, type FastqStats } from '../core/stats/fastqStats';
+import { createVcfReader, type VcfRecord } from '../core/parse/vcf';
+import { recordType } from '../core/variants/classify';
+import { createVcfSummary, type VcfSummary } from '../core/variants/summary';
 
 export interface ScanProblem {
   message: string;
@@ -15,9 +18,14 @@ interface Common {
   error?: ScanProblem;
 }
 
+export interface VcfStats extends VcfSummary {
+  samples: string[];
+}
+
 export type StatsOutcome =
   | ({ kind: 'fastq'; stats: FastqStats } & Common)
   | ({ kind: 'fasta'; stats: FastaStats } & Common)
+  | ({ kind: 'vcf'; stats: VcfStats } & Common)
   | ({ kind: 'unknown' } & Common);
 
 export interface PreviewRecord {
@@ -27,10 +35,24 @@ export interface PreviewRecord {
   quality?: string;
 }
 
+export interface VariantRow {
+  chrom: string;
+  pos: number;
+  ref: string;
+  alt: string;
+  qual: number | null;
+  filter: string;
+  type: string;
+}
+
+type Kind = 'fastq' | 'fasta' | 'vcf' | 'unknown';
+
 export interface PreviewOutcome extends Common {
-  kind: 'fastq' | 'fasta' | 'unknown';
-  records: PreviewRecord[];
+  kind: Kind;
   truncated: boolean;
+  records: PreviewRecord[];
+  variants: VariantRow[];
+  samples: string[];
 }
 
 export type Progress = (bytesRead: number, totalBytes: number) => void;
@@ -38,6 +60,21 @@ export type Progress = (bytesRead: number, totalBytes: number) => void;
 const PROGRESS_INTERVAL_MS = 100;
 const PREVIEW_SEQUENCE_CHARS = 120;
 const PREVIEW_MAX_CHARS = 10_000_000;
+const MAX_ALLELE_CHARS = 60;
+
+const clip = (text: string) => (text.length > MAX_ALLELE_CHARS ? `${text.slice(0, MAX_ALLELE_CHARS - 1)}…` : text);
+
+function toRow(record: VcfRecord): VariantRow {
+  return {
+    chrom: record.chrom,
+    pos: record.pos,
+    ref: clip(record.ref),
+    alt: clip(record.alt.join(',') || '.'),
+    qual: record.qual,
+    filter: record.filter?.join(';') ?? '.',
+    type: recordType(record),
+  };
+}
 
 async function openLines(file: Blob, onProgress?: Progress) {
   const magic = new Uint8Array(await file.slice(0, 2).arrayBuffer());
@@ -80,10 +117,11 @@ async function detect(lines: AsyncGenerator<string>) {
   const iterator = lines[Symbol.asyncIterator]();
   for (;;) {
     const next = await iterator.next();
-    if (next.done) return { kind: 'unknown' as 'fastq' | 'fasta' | 'unknown', lines: (async function* (): AsyncGenerator<string> {})() };
+    if (next.done) return { kind: 'unknown' as Kind, lines: (async function* (): AsyncGenerator<string> {})() };
     const first = next.value;
     if (!first.trim()) continue;
-    const kind: 'fastq' | 'fasta' | 'unknown' = first.startsWith('@') ? 'fastq' : first.startsWith('>') ? 'fasta' : 'unknown';
+    const isVcf = first.startsWith('##fileformat=VCF') || first.startsWith('#CHROM');
+    const kind: Kind = first.startsWith('@') ? 'fastq' : first.startsWith('>') ? 'fasta' : isVcf ? 'vcf' : 'unknown';
     return { kind, lines: chain(first, iterator) };
   }
 }
@@ -98,7 +136,9 @@ function describeProblem(error: unknown, gzip: boolean): ScanProblem {
   };
 }
 
-const NOT_SEQUENCE = { message: 'This does not look like FASTA (starting with ">") or FASTQ (starting with "@").' };
+const NOT_SEQUENCE = {
+  message: 'This does not look like FASTA (starting with ">"), FASTQ (starting with "@") or VCF (starting with "##fileformat=VCF").',
+};
 
 export async function scanStats(file: Blob, onProgress?: Progress): Promise<StatsOutcome> {
   const { gzip, lines: raw, finish } = await openLines(file, onProgress);
@@ -112,6 +152,22 @@ export async function scanStats(file: Blob, onProgress?: Progress): Promise<Stat
     }
     const { kind, lines } = detected;
     if (kind === 'unknown') return { kind, ...common, error: NOT_SEQUENCE };
+
+    if (kind === 'vcf') {
+      const reader = createVcfReader();
+      const summary = createVcfSummary();
+      let problem: ScanProblem | undefined;
+      try {
+        for await (const line of lines) {
+          const record = reader.push(line);
+          if (record) summary.add(record);
+        }
+      } catch (error) {
+        problem = describeProblem(error, gzip);
+      }
+      finish();
+      return { kind, stats: { ...summary.result(), samples: reader.header.samples }, ...common, error: problem };
+    }
 
     if (kind === 'fasta') {
       const stats = createFastaStats();
@@ -156,10 +212,29 @@ export async function previewFile(file: Blob, count: number): Promise<PreviewOut
     try {
       detected = await detect(raw);
     } catch (error) {
-      return { kind: 'unknown', records, truncated, ...common, error: describeProblem(error, gzip) };
+      return { kind: 'unknown', records, variants: [], samples: [], truncated, ...common, error: describeProblem(error, gzip) };
     }
     const { kind, lines } = detected;
-    if (kind === 'unknown') return { kind, records, truncated, ...common, error: NOT_SEQUENCE };
+    if (kind === 'unknown') return { kind, records, variants: [], samples: [], truncated, ...common, error: NOT_SEQUENCE };
+
+    if (kind === 'vcf') {
+      const reader = createVcfReader();
+      const variants: VariantRow[] = [];
+      try {
+        for await (const line of lines) {
+          const record = reader.push(line);
+          if (!record) continue;
+          variants.push(toRow(record));
+          if (variants.length >= count) {
+            truncated = true;
+            break;
+          }
+        }
+      } catch (error) {
+        problem = describeProblem(error, gzip);
+      }
+      return { kind, records, variants, samples: reader.header.samples, truncated, ...common, error: problem };
+    }
 
     try {
       if (kind === 'fastq') {
@@ -202,7 +277,7 @@ export async function previewFile(file: Blob, count: number): Promise<PreviewOut
     } catch (error) {
       problem = describeProblem(error, gzip);
     }
-    return { kind, records, truncated, ...common, error: problem };
+    return { kind, records, variants: [], samples: [], truncated, ...common, error: problem };
   } finally {
     await raw.return(undefined);
   }

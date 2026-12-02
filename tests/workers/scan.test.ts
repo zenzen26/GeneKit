@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import scanFastq from '../fixtures/scan_fastq.json';
 import scanFasta from '../fixtures/scan_fasta.json';
+import vcfFixtures from '../fixtures/vcf.json';
 import { parseFastq } from '../../src/core/parse/fastq';
 import { createFastqStats } from '../../src/core/stats/fastqStats';
 import { previewFile, scanStats } from '../../src/workers/scan';
@@ -189,5 +190,64 @@ describe('previewFile', () => {
     expect(outcome.records).toHaveLength(5);
     expect(pulls).toBeLessThan(20);
     expect(cancelled).toBe(true);
+  });
+});
+
+describe('VCF files', () => {
+  const { text, summary, samples, records } = vcfFixtures[0];
+
+  it('computes the same summary as the in-memory code', async () => {
+    const outcome = await scanStats(blobOf(text));
+    expect(outcome.kind).toBe('vcf');
+    if (outcome.kind !== 'vcf') return;
+    expect(outcome.error).toBeUndefined();
+    expect(outcome.stats.variants).toBe(summary.variants);
+    expect(outcome.stats.pass).toBe(summary.pass);
+    expect(outcome.stats.transitions).toBe(summary.transitions);
+    expect(outcome.stats.transversions).toBe(summary.transversions);
+    expect(Object.fromEntries(outcome.stats.chromosomes)).toEqual(summary.chromosomes);
+    expect(outcome.stats.samples).toEqual(samples);
+  });
+
+  it('reads a gzipped VCF', async () => {
+    const outcome = await scanStats(await gzipBlob(blobOf(text)));
+    expect(outcome.gzip).toBe(true);
+    expect(outcome.kind === 'vcf' && outcome.stats.variants).toBe(summary.variants);
+  });
+
+  it('recognises a VCF that starts at the column header line', async () => {
+    const outcome = await scanStats(blobOf('#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\nchr1\t5\t.\tA\tG\t.\t.\t.\n'));
+    expect(outcome.kind === 'vcf' && outcome.stats.variants).toBe(1);
+  });
+
+  it('reports a damaged record with its line number and keeps the earlier variants', async () => {
+    const lines = text.split('\n');
+    const firstRecord = lines.findIndex((line) => line && !line.startsWith('#'));
+    lines.splice(firstRecord + 3, 0, 'chr1\t7\t.');
+    const outcome = await scanStats(blobOf(lines.join('\n')));
+    expect(outcome.error?.line).toBe(firstRecord + 4);
+    expect(outcome.kind === 'vcf' && outcome.stats.variants).toBe(3);
+  });
+
+  it('previews the first variants without reading the whole file', async () => {
+    const outcome = await previewFile(blobOf(text), 5);
+    expect(outcome.kind).toBe('vcf');
+    expect(outcome.truncated).toBe(true);
+    expect(outcome.samples).toEqual(samples);
+    expect(outcome.variants).toHaveLength(5);
+    expect(outcome.variants.map((v) => [v.chrom, v.pos, v.ref])).toEqual(records.slice(0, 5).map((r) => [r.chrom, r.pos, r.ref]));
+    expect(outcome.variants[0].type).toBe(records[0].type);
+    expect(outcome.records).toEqual([]);
+  });
+
+  it('shortens very long alleles in the preview', async () => {
+    const long = 'A'.repeat(200);
+    const outcome = await previewFile(blobOf(`#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\nchr1\t5\t.\tA\t${long}\t.\t.\t.\n`), 3);
+    expect(outcome.variants[0].alt).toHaveLength(60);
+    expect(outcome.variants[0].alt.endsWith('…')).toBe(true);
+  });
+
+  it('now mentions VCF when a file is not recognised', async () => {
+    expect((await scanStats(blobOf('hello\n'))).error?.message).toMatch(/FASTA.*FASTQ.*VCF/);
   });
 });
