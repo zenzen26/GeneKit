@@ -385,6 +385,52 @@ for _ in range(150):
         "wallace": MeltingTemp.Tm_Wallace(primer),
     })
 
+splice_intron_cases = []
+while len(splice_intron_cases) < 40:
+    exons = [random_seq("ACGT", rng.randint(20, 60)) for _ in range(rng.randint(2, 5))]
+    introns = [random_seq("ACGT", rng.randint(8, 25)) for _ in range(len(exons) - 1)]
+    gene = exons[0] + "".join(i + e for i, e in zip(introns, exons[1:]))
+    joined = "".join(exons)
+    unique = all(gene.count(i) == 1 for i in introns)
+    spliced_clean = gene
+    for i in introns:
+        spliced_clean = spliced_clean.replace(i, "")
+    if not unique or spliced_clean != joined:
+        continue
+    usable = joined[: 3 * (len(joined) // 3)]
+    splice_intron_cases.append({
+        "gene": gene, "introns": introns, "exons": joined,
+        "protein": str(Seq(usable).translate()),
+    })
+
+splice_range_cases = []
+for _ in range(60):
+    gene = random_seq("ACGT", rng.randint(60, 300))
+    cuts = sorted(rng.sample(range(1, len(gene)), rng.randint(2, 6) * 2))
+    ranges = [(cuts[i], cuts[i + 1] - 1) for i in range(0, len(cuts), 2) if cuts[i + 1] - 1 >= cuts[i]]
+    keep = []
+    last = 0
+    for start, end in ranges:
+        keep.append(gene[last:start - 1])
+        last = end
+    keep.append(gene[last:])
+    separator = rng.choice(["-", "..", ":"])
+    splice_range_cases.append({
+        "gene": gene,
+        "ranges": ", ".join(f"{s}{separator}{e}" for s, e in ranges),
+        "expected": "".join(keep),
+    })
+
+rosalind_gene = "ATGGTCTACATAGCTGACAAACAGCACGTAGCAATCGGTCGAATCTCGAGAGGCATATGGTCACATGATCGGTCGAGCGTGTTTCAAAGTTTGCGCCTAG"
+rosalind_introns = ["ATCGGTCGAA", "ATCGGTCGAGCGTGT"]
+rosalind_exons = rosalind_gene
+for i in rosalind_introns:
+    rosalind_exons = rosalind_exons.replace(i, "")
+splice_sample = {
+    "gene": rosalind_gene, "introns": rosalind_introns, "exons": rosalind_exons,
+    "protein": str(Seq(rosalind_exons).translate(to_stop=True)),
+}
+
 dump("dna", dna)
 dump("gc", gc)
 dump("rna", rna)
@@ -408,5 +454,8 @@ dump("hamming", hamming_cases)
 dump("tstv", tstv_cases)
 dump("profile", profile_cases)
 dump("tm", tm_cases)
+dump("splice_introns", splice_intron_cases)
+dump("splice_ranges", splice_range_cases)
+dump("splice_sample", splice_sample)
 dump("meta", {"biopython": Bio.__version__})
 print(f"Biopython {Bio.__version__}: wrote fixtures to {OUT}")
