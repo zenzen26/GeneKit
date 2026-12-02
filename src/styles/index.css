@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", monospace;
+
+  --color-paper: #fbfaf7;
+  --color-card: #ffffff;
+  --color-ink: #1c2420;
+  --color-ink-soft: #55615a;
+  --color-rule: #e3dfd5;
+  --color-accent: #0f766e;
+  --color-accent-strong: #115e59;
+  --color-accent-soft: #e6f4f1;
+  --color-danger: #b42318;
+}
+
+html {
+  color-scheme: light;
+  scroll-padding-top: 1rem;
+}
+
+body {
+  @apply bg-paper font-sans text-ink antialiased;
+}
+
+/* Ligatures would turn quality characters like => and <= into arrows. */
+.font-mono {
+  font-variant-ligatures: none;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-accent;
+}

@@ -1,0 +1,36 @@
+import { cleanSequenceTool } from './clean-sequence';
+import { findMotifTool } from './find-motif';
+import { kmerCountsTool } from './kmer-counts';
+import { orfFinderTool } from './orf-finder';
+import { pairwiseAlignmentTool } from './pairwise-alignment';
+import { proteinMassTool } from './protein-mass';
+import { restrictionSitesTool } from './restriction-sites';
+import { reverseComplementTool } from './reverse-complement';
+import { reversePalindromesTool } from './reverse-palindromes';
+import { sequenceInfoTool } from './sequence-info';
+import { sixFrameTool } from './six-frame';
+import { transcribeTool } from './transcribe';
+import { translateTool } from './translate';
+import type { Category, Tool } from './types';
+
+export const TOOLS: readonly Tool[] = [
+  cleanSequenceTool,
+  sequenceInfoTool,
+  reverseComplementTool,
+  transcribeTool,
+  translateTool,
+  sixFrameTool,
+  orfFinderTool,
+  proteinMassTool,
+  findMotifTool,
+  reversePalindromesTool,
+  restrictionSitesTool,
+  kmerCountsTool,
+  pairwiseAlignmentTool,
+];
+
+export const CATEGORIES: readonly Category[] = ['Sequence', 'Central Dogma', 'Motifs', 'Alignment'];
+
+const byId = new Map(TOOLS.map((tool) => [tool.id, tool]));
+
+export const getTool = (id: string): Tool | undefined => byId.get(id);

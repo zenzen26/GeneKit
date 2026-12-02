@@ -1,0 +1,35 @@
+{
+ "text": "@read1\nAACTCTGTAAAAAGTTCAAAGGGTCCACGAAGTTTTGGTAGAAAGGCTATCAGCAACTGACAATATCGGT\n+\n(??=+(<93$&9,5E6-182>H?)C\"AG-@*5E7<':CGD-@5\"'4D(#+@\"0:2:7?:%I#8)@,-@74\n@read2 lane:1\nGGTTAAGCTATGTCGCTGTATTGAGG\n+\n17\"/,-(*1IAE(1+@1)6AE'8G95\n@read3\nGCTCTCAGATCGCGAGAGAATATTATTCGACCCAACTCC\n+\nB5*DG,5@\"*:@+%C+7@%8=@/(?60:/G=C9G#/:(B\n@read4 lane:3\nCTCCCCTAGTATCAACAGTGGAGTTGCTGCCACACA\n+\n5@0I*!C.;'9,*A?F3?/&%!FA)$3B(;'%-0<,\n@read5\nGTAAGTTATGCTCACTTACCTCTTTCAACTGACCATGTTCGACCAGTCAACGATGCGACCGTTCATAAAGTC\n+\n2)>,,$BE8C!H\"'8%>3CFA;))\";C;?0;20ICG2%8+07FB,$)EI#%::8'8%>1@=+03.<:I;3=H\n",
+ "records": [
+  {
+   "id": "read1",
+   "description": "read1",
+   "seq": "AACTCTGTAAAAAGTTCAAAGGGTCCACGAAGTTTTGGTAGAAAGGCTATCAGCAACTGACAATATCGGT",
+   "qual": "(??=+(<93$&9,5E6-182>H?)C\"AG-@*5E7<':CGD-@5\"'4D(#+@\"0:2:7?:%I#8)@,-@74"
+  },
+  {
+   "id": "read2",
+   "description": "read2 lane:1",
+   "seq": "GGTTAAGCTATGTCGCTGTATTGAGG",
+   "qual": "17\"/,-(*1IAE(1+@1)6AE'8G95"
+  },
+  {
+   "id": "read3",
+   "description": "read3",
+   "seq": "GCTCTCAGATCGCGAGAGAATATTATTCGACCCAACTCC",
+   "qual": "B5*DG,5@\"*:@+%C+7@%8=@/(?60:/G=C9G#/:(B"
+  },
+  {
+   "id": "read4",
+   "description": "read4 lane:3",
+   "seq": "CTCCCCTAGTATCAACAGTGGAGTTGCTGCCACACA",
+   "qual": "5@0I*!C.;'9,*A?F3?/&%!FA)$3B(;'%-0<,"
+  },
+  {
+   "id": "read5",
+   "description": "read5",
+   "seq": "GTAAGTTATGCTCACTTACCTCTTTCAACTGACCATGTTCGACCAGTCAACGATGCGACCGTTCATAAAGTC",
+   "qual": "2)>,,$BE8C!H\"'8%>3CFA;))\";C;?0;20ICG2%8+07FB,$)EI#%::8'8%>1@=+03.<:I;3=H"
+  }
+ ]
+}

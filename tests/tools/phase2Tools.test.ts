@@ -1,0 +1,148 @@
+import { describe, expect, it } from 'vitest';
+import { getTool } from '../../src/tools/registry';
+import { runTool } from '../../src/tools/types';
+
+const run = (id: string, input: string, options = {}) => runTool(getTool(id)!, input, options);
+
+describe('six-frame', () => {
+  it('lists all six frames', () => {
+    const lines = run('six-frame', 'ATGGCCTAA').split('\n');
+    expect(lines).toEqual(['Frame +1: MA*', 'Frame +2: WP', 'Frame +3: GL', 'Frame -1: LGH', 'Frame -2: *A', 'Frame -3: RP']);
+  });
+
+  it('marks frames that are too short', () => {
+    expect(run('six-frame', 'AT')).toContain('Frame +1: (too short)');
+  });
+
+  it('labels FASTA records', () => {
+    expect(run('six-frame', '>a\nATG\n>b\nTTT')).toContain('# b\nFrame +1: F');
+  });
+});
+
+describe('orf-finder', () => {
+  const orf = `CC${'ATG' + 'AAA'.repeat(34) + 'TAG'}CC`;
+
+  it('outputs proteins as FASTA with coordinates', () => {
+    const [header, protein] = run('orf-finder', orf).split('\n');
+    expect(header).toBe('>sequence_orf1 +3 3-110 35aa');
+    expect(protein).toBe(`M${'K'.repeat(34)}`);
+  });
+
+  it('flags ORFs without a stop', () => {
+    expect(run('orf-finder', `CC${'ATG' + 'AAA'.repeat(34)}`, { minLength: 10 })).toContain('no stop');
+  });
+
+  it('reports when nothing qualifies', () => {
+    expect(() => run('orf-finder', orf, { minLength: 500 })).toThrow(/No ORFs found/);
+  });
+
+  it('numbers ORFs per FASTA record using the record id', () => {
+    expect(run('orf-finder', `>gene1\n${orf}`)).toContain('>gene1_orf1');
+  });
+
+  it.each([0, -3, Number.NaN, 1e9])('rejects minimum length %s', (minLength) => {
+    expect(() => run('orf-finder', orf, { minLength })).toThrow(/Minimum Length \(aa\) must be a number between/);
+  });
+});
+
+describe('find-motif', () => {
+  it('lists hits with 1-based coordinates', () => {
+    expect(run('find-motif', 'TTGAATTCAA', { pattern: 'RAATTY' })).toBe('1 match\nStart\tEnd\tStrand\tMatch\n3\t8\t+\tGAATTC');
+  });
+
+  it('says so when there are no matches', () => {
+    expect(run('find-motif', 'AAAA', { pattern: 'GC' })).toBe('No matches.');
+  });
+
+  it('needs a motif and rejects invalid codes', () => {
+    expect(() => run('find-motif', 'ACGT')).toThrow(/Enter a motif/);
+    expect(() => run('find-motif', 'ACGT', { pattern: 'AXG' })).toThrow(/"X" is not a nucleotide/);
+  });
+
+  it('searches the reverse strand on request', () => {
+    expect(run('find-motif', 'AAAGGGTTT', { pattern: 'CCC', bothStrands: true })).toContain('4\t6\t-\tCCC');
+  });
+});
+
+describe('reverse-palindromes', () => {
+  it('lists palindromes', () => {
+    expect(run('reverse-palindromes', 'TTGAATTCAA')).toContain('3\t6\tGAATTC');
+  });
+
+  it('rejects min greater than max', () => {
+    expect(() => run('reverse-palindromes', 'GAATTC', { minLength: 10, maxLength: 5 })).toThrow(/cannot be larger/);
+  });
+});
+
+describe('restriction-sites', () => {
+  const seq = 'AAGAATTCAAGGATCCAA';
+
+  it('reports cuts for all enzymes with the cut mark in the site', () => {
+    const report = run('restriction-sites', seq);
+    expect(report).toContain('EcoRI (G^AATTC)\tcuts after 3');
+    expect(report).toContain('BamHI (G^GATCC)\tcuts after 11');
+  });
+
+  it('can be limited to one enzyme', () => {
+    expect(run('restriction-sites', seq, { enzyme: 'BamHI' })).toBe('BamHI (G^GATCC)\tcuts after 11');
+  });
+
+  it('says so when nothing cuts', () => {
+    expect(run('restriction-sites', 'AAAAAAAA')).toBe('No cut sites found.');
+  });
+});
+
+describe('kmer-counts', () => {
+  it('lists the most frequent k-mers with their share', () => {
+    expect(run('kmer-counts', 'AAAAT', { k: 2, top: 2 })).toBe('2 distinct, 4 total\nK-mer\tCount\tShare\nAA\t3\t75.00%\nAT\t1\t25.00%');
+  });
+
+  it('handles a sequence shorter than k', () => {
+    expect(run('kmer-counts', 'AC', { k: 5 })).toBe('The sequence is shorter than 5 bases.');
+  });
+});
+
+describe('pairwise-alignment', () => {
+  const fasta = '>one\nACGT\n>two\nAGT';
+
+  it('reports score, identity and the aligned rows', () => {
+    const report = run('pairwise-alignment', fasta);
+    expect(report).toContain('Global alignment, score 4');
+    expect(report).toContain('Identity: 3/4 (75.00%)');
+    expect(report).toMatch(/one +1 ACGT 4\n +\| \|\|\ntwo +1 A-GT 3/);
+  });
+
+  it('supports local mode', () => {
+    expect(run('pairwise-alignment', '>a\nCCCGTTTCCC\n>b\nAAAGTTTAAA', { mode: 'local' })).toContain('Local alignment, score 8');
+  });
+
+  it('numbers aligned rows continuing across blocks', () => {
+    const long = 'ACGT'.repeat(25);
+    const report = run('pairwise-alignment', `>a\n${long}\n>b\n${long}`);
+    expect(report).toContain(`a     1 ${long.slice(0, 60)} 60`);
+    expect(report).toContain(`a    61 ${long.slice(60)} 100`);
+  });
+
+  it('needs two FASTA records', () => {
+    expect(() => run('pairwise-alignment', 'ACGT')).toThrow(/two sequences as FASTA/);
+    expect(() => run('pairwise-alignment', '>only\nACGT')).toThrow(/two sequences as FASTA/);
+  });
+
+  it('notes when extra records are ignored', () => {
+    expect(run('pairwise-alignment', '>a\nAC\n>b\nAC\n>c\nAC')).toContain('Aligned the first two of 3 records.');
+  });
+});
+
+describe('protein-mass', () => {
+  it('reports length and average mass', () => {
+    expect(run('protein-mass', 'MKTAYIAK')).toBe('Length: 8 aa\nAverage mass: 925.15 Da');
+  });
+
+  it('ignores a trailing stop and labels FASTA records', () => {
+    expect(run('protein-mass', '>p\nMA*')).toBe('# p\nLength: 2 aa\nAverage mass: 220.29 Da');
+  });
+
+  it('explains unsupported residues', () => {
+    expect(() => run('protein-mass', 'MAXK')).toThrow(/"X" is not a standard amino acid/);
+  });
+});

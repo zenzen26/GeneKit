@@ -1,0 +1,193 @@
+import { describe, expect, it } from 'vitest';
+import scanFastq from '../fixtures/scan_fastq.json';
+import scanFasta from '../fixtures/scan_fasta.json';
+import { parseFastq } from '../../src/core/parse/fastq';
+import { createFastqStats } from '../../src/core/stats/fastqStats';
+import { previewFile, scanStats } from '../../src/workers/scan';
+
+const blobOf = (text: string) => new Blob([text]);
+
+async function gzipBlob(source: Blob): Promise<Blob> {
+  return new Response(source.stream().pipeThrough(new CompressionStream('gzip'))).blob();
+}
+
+function directStats(text: string) {
+  const stats = createFastqStats();
+  for (const record of parseFastq(text)) stats.add(record);
+  return stats.result();
+}
+
+const variable = scanFastq[1];
+
+describe('scanStats on FASTQ', () => {
+  it('matches the in-memory statistics for a plain file', async () => {
+    const outcome = await scanStats(blobOf(variable.text));
+    expect(outcome).toMatchObject({ kind: 'fastq', gzip: false, error: undefined });
+    expect(outcome.kind === 'fastq' && outcome.stats).toEqual(directStats(variable.text));
+  });
+
+  it('gives identical statistics for a gzipped file', async () => {
+    const outcome = await scanStats(await gzipBlob(blobOf(variable.text)));
+    expect(outcome.gzip).toBe(true);
+    expect(outcome.kind === 'fastq' && outcome.stats).toEqual(directStats(variable.text));
+  });
+
+  it('reads concatenated gzip members (as BGZF files are)', async () => {
+    const lines = variable.text.split('\n');
+    const half = Math.floor(lines.length / 8) * 4;
+    const first = lines.slice(0, half).join('\n') + '\n';
+    const second = lines.slice(half).join('\n');
+    const joined = new Blob([await gzipBlob(blobOf(first)), await gzipBlob(blobOf(second))]);
+    const outcome = await scanStats(joined);
+    expect(outcome.error).toBeUndefined();
+    expect(outcome.kind === 'fastq' && outcome.stats).toEqual(directStats(variable.text));
+  });
+
+  it('handles every fixture file', async () => {
+    for (const { text, expected } of scanFastq) {
+      const outcome = await scanStats(blobOf(text));
+      expect(outcome.kind === 'fastq' && outcome.stats.reads).toBe(expected.reads);
+    }
+  });
+
+  it('reports progress that never goes backwards and ends at the file size', async () => {
+    const blob = await gzipBlob(blobOf(scanFastq[0].text.repeat(200)));
+    const seen: [number, number][] = [];
+    await scanStats(blob, (bytes, total) => seen.push([bytes, total]));
+    expect(seen.length).toBeGreaterThan(0);
+    expect(seen.at(-1)).toEqual([blob.size, blob.size]);
+    seen.forEach(([bytes, total], i) => {
+      expect(total).toBe(blob.size);
+      expect(bytes).toBeLessThanOrEqual(total);
+      if (i > 0) expect(bytes).toBeGreaterThanOrEqual(seen[i - 1][0]);
+    });
+  });
+});
+
+describe('scanStats reports damage with the line number and keeps partial results', () => {
+  it('flags a quality line of the wrong length', async () => {
+    const outcome = await scanStats(blobOf('@a\nACGT\n+\nIIII\n@b\nACGT\n+\nIII\n@c\nAC\n+\nII\n'));
+    expect(outcome.error).toMatchObject({ line: 8 });
+    expect(outcome.error?.message).toMatch(/^Line 8: .*different sequence and quality lengths \(4 and 3\)/);
+    expect(outcome.kind === 'fastq' && outcome.stats.reads).toBe(1);
+  });
+
+  it('flags a missing "+" line', async () => {
+    const outcome = await scanStats(blobOf('@a\nACGT\nIIII\nIIII\n'));
+    expect(outcome.error).toMatchObject({ line: 3 });
+    expect(outcome.error?.message).toMatch(/missing the "\+" line/);
+  });
+
+  it('flags a record that does not start with "@"', async () => {
+    const outcome = await scanStats(blobOf('@a\nACGT\n+\nIIII\nb\nACGT\n+\nIIII\n'));
+    expect(outcome.error).toMatchObject({ line: 5 });
+  });
+
+  it('flags a file cut off mid-record', async () => {
+    const outcome = await scanStats(blobOf('@a\nACGT\n+\nIIII\n@b\nACGT\n'));
+    expect(outcome.error).toMatchObject({ line: 5 });
+    expect(outcome.error?.message).toMatch(/ended in the middle of a record/);
+    expect(outcome.kind === 'fastq' && outcome.stats.reads).toBe(1);
+  });
+
+  it('flags a truncated gzip file without throwing', async () => {
+    const gz = await gzipBlob(blobOf(scanFastq[0].text.repeat(50)));
+    const cut = gz.slice(0, gz.size - 40);
+    const outcome = await scanStats(cut);
+    expect(outcome.gzip).toBe(true);
+    expect(outcome.error?.message).toMatch(/gzip/);
+  });
+
+  it('flags gzip data that is garbage after the magic bytes', async () => {
+    const outcome = await scanStats(new Blob([new Uint8Array([0x1f, 0x8b, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])]));
+    expect(outcome.error?.message).toMatch(/gzip/);
+  });
+
+  it('rejects files that are neither FASTA nor FASTQ', async () => {
+    expect((await scanStats(blobOf('hello world\n'))).error?.message).toMatch(/does not look like FASTA/);
+    expect((await scanStats(blobOf(''))).error?.message).toMatch(/does not look like FASTA/);
+  });
+});
+
+describe('scanStats on FASTA', () => {
+  it.each(scanFasta)('$name', async ({ text, expected }) => {
+    const outcome = await scanStats(blobOf(text));
+    expect(outcome.kind).toBe('fasta');
+    if (outcome.kind === 'fasta') {
+      expect(outcome.stats.sequences).toBe(expected.sequences);
+      expect(outcome.stats.totalLength).toBe(expected.totalLength);
+      expect(outcome.stats.n50).toBe(expected.n50);
+    }
+  });
+
+  it('reads a gzipped FASTA', async () => {
+    const outcome = await scanStats(await gzipBlob(blobOf(scanFasta[1].text)));
+    expect(outcome.kind === 'fasta' && outcome.stats.sequences).toBe(scanFasta[1].expected.sequences);
+  });
+});
+
+describe('previewFile', () => {
+  it('returns the first reads with lengths and truncated sequence and quality', async () => {
+    const outcome = await previewFile(blobOf(variable.text), 3);
+    const expected = parseFastq(variable.text).slice(0, 3);
+    expect(outcome.truncated).toBe(true);
+    expect(outcome.records.map((r) => r.id)).toEqual(expected.map((r) => r.id));
+    expect(outcome.records.map((r) => r.length)).toEqual(expected.map((r) => r.sequence.length));
+    expect(outcome.records[0].sequence).toBe(expected[0].sequence.slice(0, 120));
+    expect(outcome.records[0].quality).toBe(expected[0].quality.slice(0, 120));
+  });
+
+  it('is not truncated when the file has fewer reads than requested', async () => {
+    const outcome = await previewFile(blobOf('@a\nAC\n+\nII\n'), 10);
+    expect(outcome).toMatchObject({ truncated: false, error: undefined });
+    expect(outcome.records).toHaveLength(1);
+  });
+
+  it('works through gzip', async () => {
+    const outcome = await previewFile(await gzipBlob(blobOf(variable.text)), 2);
+    expect(outcome.gzip).toBe(true);
+    expect(outcome.records).toHaveLength(2);
+  });
+
+  it('previews FASTA with full lengths but short sequence snippets', async () => {
+    const text = `>long first\n${'ACGT'.repeat(100)}\n${'ACGT'.repeat(100)}\n>second\nAC\n>third\nGG\n`;
+    const outcome = await previewFile(blobOf(text), 2);
+    expect(outcome.kind).toBe('fasta');
+    expect(outcome.truncated).toBe(true);
+    expect(outcome.records).toEqual([
+      { id: 'long', length: 800, sequence: 'ACGT'.repeat(30) },
+      { id: 'second', length: 2, sequence: 'AC' },
+    ]);
+  });
+
+  it('keeps the reads it found when a later record is damaged', async () => {
+    const outcome = await previewFile(blobOf('@a\nACGT\n+\nIIII\n@b\nACGT\n+\nIII\n'), 10);
+    expect(outcome.records).toHaveLength(1);
+    expect(outcome.error).toMatchObject({ line: 8 });
+  });
+
+  it('stops reading the file once it has enough reads', async () => {
+    const chunk = new TextEncoder().encode('@r\nACGT\n+\nIIII\n'.repeat(2000));
+    let pulls = 0;
+    let cancelled = false;
+    const huge = {
+      size: 50_000_000_000,
+      slice: () => ({ arrayBuffer: async () => new Uint8Array([64, 10]).buffer }),
+      stream: () =>
+        new ReadableStream<Uint8Array>({
+          pull(controller) {
+            pulls++;
+            controller.enqueue(chunk);
+          },
+          cancel() {
+            cancelled = true;
+          },
+        }),
+    } as unknown as Blob;
+
+    const outcome = await previewFile(huge, 5);
+    expect(outcome.records).toHaveLength(5);
+    expect(pulls).toBeLessThan(20);
+    expect(cancelled).toBe(true);
+  });
+});

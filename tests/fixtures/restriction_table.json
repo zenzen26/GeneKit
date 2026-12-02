@@ -1,0 +1,106 @@
+{
+ "AluI": {
+  "site": "AGCT",
+  "cut": 2
+ },
+ "ApaI": {
+  "site": "GGGCCC",
+  "cut": 5
+ },
+ "AvaI": {
+  "site": "CYCGRG",
+  "cut": 1
+ },
+ "BamHI": {
+  "site": "GGATCC",
+  "cut": 1
+ },
+ "BglII": {
+  "site": "AGATCT",
+  "cut": 1
+ },
+ "ClaI": {
+  "site": "ATCGAT",
+  "cut": 2
+ },
+ "EcoRI": {
+  "site": "GAATTC",
+  "cut": 1
+ },
+ "EcoRV": {
+  "site": "GATATC",
+  "cut": 3
+ },
+ "HaeIII": {
+  "site": "GGCC",
+  "cut": 2
+ },
+ "HincII": {
+  "site": "GTYRAC",
+  "cut": 3
+ },
+ "HindIII": {
+  "site": "AAGCTT",
+  "cut": 1
+ },
+ "KpnI": {
+  "site": "GGTACC",
+  "cut": 5
+ },
+ "MluI": {
+  "site": "ACGCGT",
+  "cut": 1
+ },
+ "MspI": {
+  "site": "CCGG",
+  "cut": 1
+ },
+ "NcoI": {
+  "site": "CCATGG",
+  "cut": 1
+ },
+ "NdeI": {
+  "site": "CATATG",
+  "cut": 2
+ },
+ "NheI": {
+  "site": "GCTAGC",
+  "cut": 1
+ },
+ "NotI": {
+  "site": "GCGGCCGC",
+  "cut": 2
+ },
+ "PstI": {
+  "site": "CTGCAG",
+  "cut": 5
+ },
+ "SacI": {
+  "site": "GAGCTC",
+  "cut": 5
+ },
+ "SalI": {
+  "site": "GTCGAC",
+  "cut": 1
+ },
+ "SmaI": {
+  "site": "CCCGGG",
+  "cut": 3
+ },
+ "SpeI": {
+  "site": "ACTAGT",
+  "cut": 1
+ },
+ "TaqI": {
+  "site": "TCGA",
+  "cut": 1
+ },
+ "XbaI": {
+  "site": "TCTAGA",
+  "cut": 1
+ },
+ "XhoI": {
+  "site": "CTCGAG",
+  "cut": 1
+ }
+}

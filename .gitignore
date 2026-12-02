@@ -1,0 +1,10 @@
+# Local-only planning and AI rules — do not commit
+PLAN.md
+CLAUDE.md
+.claude/
+.playwright-mcp/
+
+node_modules/
+dist/
+
+.venv/

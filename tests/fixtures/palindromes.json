@@ -1,0 +1,1370 @@
+[
+ {
+  "seq": "CAGTCGAATCCTCATTAACCATAGCACGTATGGTATTCTGTTACAGTG",
+  "found": [
+   [
+    4,
+    4
+   ],
+   [
+    15,
+    4
+   ],
+   [
+    26,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "CACAAGCGCGGTACATATCATTTTCTCAAATACAGCCTATCAGCGACTAAGAACTGGTCAATTGTCCCCG",
+  "found": [
+   [
+    6,
+    4
+   ],
+   [
+    7,
+    4
+   ],
+   [
+    11,
+    4
+   ],
+   [
+    15,
+    4
+   ],
+   [
+    59,
+    6
+   ],
+   [
+    60,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "TATCT",
+  "found": []
+ },
+ {
+  "seq": "CCATAGTGGTCCAACCGGGTACGAAATACCTGGCCAACGGAAACAAGCACCGCTC",
+  "found": [
+   [
+    15,
+    4
+   ],
+   [
+    19,
+    4
+   ],
+   [
+    31,
+    6
+   ],
+   [
+    32,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "TGCCTACATCCAAATCCACGTAACTATCGTACGCCTTTAGGTCCTGAGGCAATTGGGGGCGACGACCCTAGA",
+  "found": [
+   [
+    18,
+    4
+   ],
+   [
+    28,
+    6
+   ],
+   [
+    29,
+    4
+   ],
+   [
+    50,
+    6
+   ],
+   [
+    51,
+    4
+   ],
+   [
+    68,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "TCTCTCATCGATAGACGGTCACCC",
+  "found": [
+   [
+    7,
+    6
+   ],
+   [
+    8,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "TAGACAA",
+  "found": []
+ },
+ {
+  "seq": "ATCAGGCCGACGTAACCAACCGGTACTTCTCCTCTGACCACGAACCCTTCAAT",
+  "found": [
+   [
+    5,
+    4
+   ],
+   [
+    10,
+    4
+   ],
+   [
+    19,
+    6
+   ],
+   [
+    20,
+    4
+   ],
+   [
+    23,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "AGGGACCAGTG",
+  "found": []
+ },
+ {
+  "seq": "GTATTTTCCAGCTCAAGATAGCGTATTCCATGATCTCT",
+  "found": [
+   [
+    10,
+    4
+   ],
+   [
+    29,
+    4
+   ],
+   [
+    32,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "GAACTTACTG",
+  "found": []
+ },
+ {
+  "seq": "AACAGGTGAATCGAACGGACGCAA",
+  "found": [
+   [
+    11,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "GCCATAGAATTTAAGCG",
+  "found": [
+   [
+    8,
+    4
+   ],
+   [
+    11,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "CTGAC",
+  "found": []
+ },
+ {
+  "seq": "TGAAATGAGCATAACGGTTCACTGGTGATAACGATTCCCCCAC",
+  "found": []
+ },
+ {
+  "seq": "AAAGGAACCGACTAGCCTGCCAAGT",
+  "found": [
+   [
+    12,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "CAACCATGTTGGTTGCGCCGT",
+  "found": [
+   [
+    5,
+    4
+   ],
+   [
+    15,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "GGCCTGTTACCCTATGACGTGAGATGCCATACTGTGTTTGAGATATCCGTAAACTGCGGACAGAAGGCCCAGGGTGTC",
+  "found": [
+   [
+    1,
+    4
+   ],
+   [
+    17,
+    4
+   ],
+   [
+    42,
+    6
+   ],
+   [
+    43,
+    4
+   ],
+   [
+    66,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "TAAAAGCACCAGTGTACCACCTA",
+  "found": [
+   [
+    14,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "CTTTGCCGTCCAGTTGGTACGTTCCCGCACCTCCGACCCCTTGGTTATAGGAT",
+  "found": [
+   [
+    17,
+    4
+   ],
+   [
+    19,
+    4
+   ],
+   [
+    46,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "TGTACAGGACCC",
+  "found": [
+   [
+    1,
+    6
+   ],
+   [
+    2,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "GGTCCCTTCGTAGCACCGTCTGTAGA",
+  "found": []
+ },
+ {
+  "seq": "TCATAGTGGTGACAATTGGCGTCTATGACCAGGGTAGGACTAGGGAGCTGAAACTACCTTTCAGG",
+  "found": [
+   [
+    13,
+    6
+   ],
+   [
+    14,
+    4
+   ],
+   [
+    40,
+    4
+   ],
+   [
+    46,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "AATGGGGCGATTTCGAAGCAGGTCGGTAGCGACGATACAGGTGTGCGTGATGCGGACGCTGGCTCTGATG",
+  "found": [
+   [
+    12,
+    6
+   ],
+   [
+    13,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "TTATACTATTATAGCTTTTAGAGGTGTATCA",
+  "found": [
+   [
+    2,
+    4
+   ],
+   [
+    10,
+    4
+   ],
+   [
+    13,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "CGGTGGGTGAAGACGGTGTGAACGCGGAAAGGGGTAACTTTAAAAGCCGAGGC",
+  "found": [
+   [
+    23,
+    4
+   ],
+   [
+    39,
+    6
+   ],
+   [
+    40,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "CTGGGCTCTATTGATAAAACAGGCCATGTTGTAC",
+  "found": [
+   [
+    22,
+    4
+   ],
+   [
+    25,
+    4
+   ],
+   [
+    31,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "AGACACTGCGAGAAAACAGCTATACTTGGTATGGGACAAACGCACGTTTCGATGACCTACCGTCGGATTAGA",
+  "found": [
+   [
+    18,
+    4
+   ],
+   [
+    21,
+    4
+   ],
+   [
+    44,
+    4
+   ],
+   [
+    49,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "ATTTTGGGTATGGTTCCCCCTGCCACATAA",
+  "found": []
+ },
+ {
+  "seq": "GGACATCATCGGAGCGGCAAAGGAGAGCATAAATCAGTGTCGCAATATAGTCAGGGTGTTGAGACG",
+  "found": [
+   [
+    45,
+    4
+   ],
+   [
+    46,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "CTCGGGACCATATTGCGGTACTCCCGGTACCTACACAGGTGAGGAAAGCCGGTGATTAATAGCGCGTACTTTTTT",
+  "found": [
+   [
+    10,
+    4
+   ],
+   [
+    18,
+    4
+   ],
+   [
+    24,
+    4
+   ],
+   [
+    26,
+    6
+   ],
+   [
+    27,
+    4
+   ],
+   [
+    49,
+    4
+   ],
+   [
+    55,
+    6
+   ],
+   [
+    56,
+    4
+   ],
+   [
+    62,
+    4
+   ],
+   [
+    63,
+    4
+   ],
+   [
+    66,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "GTCATGGCCTGCCCCGGGCACTGTGGAGACTTTC",
+  "found": [
+   [
+    3,
+    4
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    13,
+    6
+   ],
+   [
+    14,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "CCAACGATCTCGGCCGCTACGGCCCTCTGCGCTCACATTGAATTGGTTTAT",
+  "found": [
+   [
+    6,
+    4
+   ],
+   [
+    11,
+    6
+   ],
+   [
+    12,
+    4
+   ],
+   [
+    21,
+    4
+   ],
+   [
+    29,
+    4
+   ],
+   [
+    41,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "TATAGTGAGGAATAACTCTGTAGACCCTTACCCCTCGC",
+  "found": [
+   [
+    1,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "CCGACCCCGAATGTGAACCAACAAATGGAGCGTATAGAG",
+  "found": [
+   [
+    33,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "AGAAGGCGCAACACAGTTGCAGGTCCCCAAGGATTAGCTGGTAAAGCACTTAGTT",
+  "found": [
+   [
+    6,
+    4
+   ],
+   [
+    18,
+    4
+   ],
+   [
+    36,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "A",
+  "found": []
+ },
+ {
+  "seq": "TCTCGATCGCCGACGTAGTCAGCCTTGAACTCCCGTCCTGGGGCCATCACAGAGTCTGACA",
+  "found": [
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    13,
+    4
+   ],
+   [
+    42,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "AGGCGTTTGTAGGT",
+  "found": []
+ },
+ {
+  "seq": "GGGGAGAATTAGGGCTTAGAATTATAACGTTGGACTAATAGGGAATCTCTTATAGAAAAAAC",
+  "found": [
+   [
+    7,
+    4
+   ],
+   [
+    20,
+    4
+   ],
+   [
+    22,
+    6
+   ],
+   [
+    23,
+    4
+   ],
+   [
+    26,
+    6
+   ],
+   [
+    27,
+    4
+   ],
+   [
+    51,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "TGTGACCGGCAACCGGACCCATTAACACACGGCCATAGGGCGTCTCTTTGAACAGAAACTAGTTGTCTACTCACC",
+  "found": [
+   [
+    6,
+    4
+   ],
+   [
+    13,
+    4
+   ],
+   [
+    22,
+    4
+   ],
+   [
+    31,
+    4
+   ],
+   [
+    57,
+    8
+   ],
+   [
+    58,
+    6
+   ],
+   [
+    59,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "TCACATGGATTGGCTGGA",
+  "found": [
+   [
+    4,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "GGCTGGCGAGTGAAGCTAACATGGAGTTACAAAGATACTTCTGGGTACGGACATCTGGCTAT",
+  "found": [
+   [
+    14,
+    4
+   ],
+   [
+    20,
+    4
+   ],
+   [
+    45,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "CGCCTCTAAAGTGTCTGACATCCACAAATACTTGTTTCTGCTCG",
+  "found": []
+ },
+ {
+  "seq": "GCTTCGATGCACGGTGAACTGTATCGAGATGCACGTCGAATATTCAATGATTGAGGTCCCGTGTAACTATGATGAAG",
+  "found": [
+   [
+    4,
+    4
+   ],
+   [
+    8,
+    4
+   ],
+   [
+    24,
+    4
+   ],
+   [
+    30,
+    4
+   ],
+   [
+    33,
+    4
+   ],
+   [
+    36,
+    4
+   ],
+   [
+    38,
+    8
+   ],
+   [
+    39,
+    6
+   ],
+   [
+    40,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "CCTCGAGGAGCGTGGCCATATCGGTTTGGCTCTGGTAGGCTACGTCCCGAAGATAACGAACTAGAGTTCACGCCCCCTA",
+  "found": [
+   [
+    1,
+    8
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    13,
+    6
+   ],
+   [
+    14,
+    4
+   ],
+   [
+    18,
+    4
+   ],
+   [
+    42,
+    4
+   ],
+   [
+    61,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "GTATATTAA",
+  "found": [
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    6,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "GGTTTTGCAACCACGTCATTTAGACTTTTGGTCCGCGGCT",
+  "found": [
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    13,
+    4
+   ],
+   [
+    33,
+    6
+   ],
+   [
+    34,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "TCCCGTCCGCTACTGCTACCCGTTACGTGTCACATAGCTAACTGACCTCGCGGG",
+  "found": [
+   [
+    25,
+    4
+   ],
+   [
+    35,
+    6
+   ],
+   [
+    36,
+    4
+   ],
+   [
+    49,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "AATAATCGACAATGAATGCGG",
+  "found": [
+   [
+    6,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "TAACAAGCCAATTGGGTACCTAGGCACCCCTTTATTGCCCTCCCGACTCTAGCTGTTTTGCGTCACT",
+  "found": [
+   [
+    8,
+    8
+   ],
+   [
+    9,
+    6
+   ],
+   [
+    10,
+    4
+   ],
+   [
+    15,
+    6
+   ],
+   [
+    16,
+    4
+   ],
+   [
+    19,
+    6
+   ],
+   [
+    20,
+    4
+   ],
+   [
+    49,
+    4
+   ],
+   [
+    51,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "CACACTGCAACATCTCGCGAATGGTAACAAATCATGCGGAACGTAAATCGCCTCTACTCAC",
+  "found": [
+   [
+    6,
+    4
+   ],
+   [
+    15,
+    6
+   ],
+   [
+    16,
+    4
+   ],
+   [
+    33,
+    4
+   ],
+   [
+    41,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "TCGTC",
+  "found": []
+ },
+ {
+  "seq": "G",
+  "found": []
+ },
+ {
+  "seq": "GAGACTTAAATTGAGGCCCCAATGTTTACTCTACGTGGGCATTCAAATTAT",
+  "found": [
+   [
+    6,
+    4
+   ],
+   [
+    9,
+    4
+   ],
+   [
+    15,
+    4
+   ],
+   [
+    33,
+    4
+   ],
+   [
+    46,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "AAAATCAAGGGGAGCTAAAGAGAAAA",
+  "found": [
+   [
+    13,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "GGAGAGGGTCTCGACTTTACCAGCGTGCTTTGAGTACGTCCCTTAGGCACTTGGGTTCTTATACTACA",
+  "found": [
+   [
+    11,
+    4
+   ],
+   [
+    34,
+    4
+   ],
+   [
+    36,
+    4
+   ],
+   [
+    60,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "CTGCGTCGGAGGGAATAGATGCAATGCTTCTGTTGTACCCGATAA",
+  "found": [
+   [
+    20,
+    4
+   ],
+   [
+    35,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "TGCCTGGTATATCCACATAGGGGCCTTCTTACAGCTAAGAAAGGAGATACAACGCCTAATCAA",
+  "found": [
+   [
+    8,
+    4
+   ],
+   [
+    9,
+    4
+   ],
+   [
+    22,
+    4
+   ],
+   [
+    33,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "TATAACCTCATCTAGGGGACGTACAGACAAACCGTCT",
+  "found": [
+   [
+    1,
+    4
+   ],
+   [
+    12,
+    4
+   ],
+   [
+    19,
+    4
+   ],
+   [
+    21,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "AGTCACGCCAGTGCGGGATCGCATCCATCCTTCGGCAACTCCACGGTACTTGGTCGTAAAAGTGAT",
+  "found": [
+   [
+    17,
+    4
+   ],
+   [
+    46,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "TTGTGCGCAGCGGCTCCCTCGTAAGCTACAAATATTGCACAGACAAGGCTC",
+  "found": [
+   [
+    4,
+    6
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    24,
+    4
+   ],
+   [
+    31,
+    6
+   ],
+   [
+    32,
+    4
+   ],
+   [
+    36,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "TGCTATGTGCAGGTACTCGAGAGGTATGAGTGTTGATGCGAAAGAACGATTTCTGAT",
+  "found": [
+   [
+    8,
+    4
+   ],
+   [
+    13,
+    4
+   ],
+   [
+    16,
+    6
+   ],
+   [
+    17,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "CCTGTTTCTTGCCCTTAGAAGTTATTTTCTCGCCTAGC",
+  "found": [
+   [
+    34,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "GTTCTATATAAACGCATGCCTAGGCGCCCATTC",
+  "found": [
+   [
+    5,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    7,
+    4
+   ],
+   [
+    14,
+    6
+   ],
+   [
+    15,
+    4
+   ],
+   [
+    18,
+    8
+   ],
+   [
+    19,
+    6
+   ],
+   [
+    20,
+    4
+   ],
+   [
+    23,
+    6
+   ],
+   [
+    24,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "AATTGCTATCCATAATCTGCGCT",
+  "found": [
+   [
+    1,
+    4
+   ],
+   [
+    19,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "GACCTCGTACTTGATTGACCCTGCTCCCCTGGGCGGCATAGTATAGGTAGTGTGCTCCATGCCCTTTGTGA",
+  "found": [
+   [
+    7,
+    4
+   ],
+   [
+    42,
+    4
+   ],
+   [
+    58,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "GGTGAACGAGAGA",
+  "found": []
+ },
+ {
+  "seq": "GCGAGCTTGTGATATTCATCTTGTGAATCATAGCTGCATTCGCATCCTATCCTACTAAAACGCAGAACGTGGA",
+  "found": [
+   [
+    4,
+    4
+   ],
+   [
+    12,
+    4
+   ],
+   [
+    32,
+    4
+   ],
+   [
+    35,
+    4
+   ],
+   [
+    67,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "TAGCTTCGAGGATTTGTTTGGTAATTTTGGCAGAGGGATTTATCAATTTCC",
+  "found": [
+   [
+    2,
+    4
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    23,
+    4
+   ],
+   [
+    45,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "A",
+  "found": []
+ },
+ {
+  "seq": "TATAAGAGACCGAGCCTTGGAATTTCGCAGGAAAGCGCTCCTCGTTCTAGACACCCCGCTATTAGCGG",
+  "found": [
+   [
+    1,
+    4
+   ],
+   [
+    21,
+    4
+   ],
+   [
+    34,
+    6
+   ],
+   [
+    35,
+    4
+   ],
+   [
+    46,
+    6
+   ],
+   [
+    47,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "ATGGAACTATGTTCGTATAGGACAGAGCCGCTTTTTGCTCAATAGTAGGACTTC",
+  "found": [
+   [
+    16,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "CCAACTCGTCTATACTTCCTCCAATAAAAGGGACGTCAAGTATATGCG",
+  "found": [
+   [
+    11,
+    4
+   ],
+   [
+    32,
+    6
+   ],
+   [
+    33,
+    4
+   ],
+   [
+    41,
+    4
+   ],
+   [
+    42,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "CTTCCCCCTTGCGAGGATGGACGAACATATTCAAGTACGCGGAAAATGGATGCATAGGACACA",
+  "found": [
+   [
+    27,
+    4
+   ],
+   [
+    35,
+    4
+   ],
+   [
+    38,
+    4
+   ],
+   [
+    50,
+    6
+   ],
+   [
+    51,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "GAATTTTAATAGTCGCTGACGAAATACCGGAATCCTTAATTCCAACCGGGTAT",
+  "found": [
+   [
+    2,
+    4
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    27,
+    4
+   ],
+   [
+    36,
+    4
+   ],
+   [
+    38,
+    4
+   ],
+   [
+    46,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "AGCATCCCATGGGCGT",
+  "found": [
+   [
+    6,
+    8
+   ],
+   [
+    7,
+    6
+   ],
+   [
+    8,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "AG",
+  "found": []
+ },
+ {
+  "seq": "ACTGTTAAG",
+  "found": [
+   [
+    5,
+    4
+   ]
+  ]
+ },
+ {
+  "seq": "AGGGACGCACCAAGCGCATACCAACACGC",
+  "found": [
+   [
+    14,
+    4
+   ]
+  ]
+ }
+]

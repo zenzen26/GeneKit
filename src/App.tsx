@@ -1,0 +1,60 @@
+import { Disclaimer } from './components/layout/Disclaimer';
+import { Sidebar } from './components/layout/Sidebar';
+import { useHashRoute } from './lib/useHashRoute';
+import FileCheckPage from './pages/FileCheckPage';
+import Home from './pages/Home';
+import ReferencePage from './pages/ReferencePage';
+import ToolPage from './pages/ToolPage';
+import WorkflowsPage from './pages/WorkflowsPage';
+import { getTool } from './tools/registry';
+
+function NotFound() {
+  return (
+    <>
+      <h1 className="text-2xl font-semibold tracking-tight">Page Not Found</h1>
+      <p className="mt-2">
+        That page doesn’t exist. <a href="#/" className="text-accent-strong underline">Go to the home page</a>.
+      </p>
+    </>
+  );
+}
+
+function Page({ route }: { route: string[] }) {
+  const [section, id] = route;
+  if (!section) return <Home />;
+  if (section === 'tools') {
+    const tool = id ? getTool(id) : undefined;
+    return tool ? <ToolPage key={tool.id} tool={tool} /> : <NotFound />;
+  }
+  if (section === 'file-check') return <FileCheckPage />;
+  if (section === 'workflows') return <WorkflowsPage recipeId={id} />;
+  if (section === 'reference') return <ReferencePage />;
+  return <NotFound />;
+}
+
+export default function App() {
+  const route = useHashRoute();
+  return (
+    <>
+      <a
+        href="#main-content"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById('main-content')?.focus();
+        }}
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:rounded-md focus:bg-card focus:p-2"
+      >
+        Skip to Main Content
+      </a>
+      <div className="min-h-dvh md:flex">
+        <Sidebar route={route} />
+        <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 p-4 outline-none sm:p-6 lg:p-10">
+          <div className="mx-auto w-full max-w-screen-2xl">
+            <Page route={route} />
+            <Disclaimer />
+          </div>
+        </main>
+      </div>
+    </>
+  );
+}
