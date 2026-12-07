@@ -7,7 +7,7 @@ type Status = 'Next' | 'Later' | 'Exploring';
 
 const ROADMAP: readonly { status: Status; title: string; detail: string }[] = [
   { status: 'Next', title: 'Streaming for the biggest files', detail: 'Tools now take files up to 100 MB of text in a background worker. Processing record by record without holding the whole file would lift that.' },
-  { status: 'Next', title: 'More from the mtDNA map', detail: 'Compare two samples, such as a parent and child, and call haplogroups.' },
+  { status: 'Next', title: 'Haplogroups on the mtDNA map', detail: 'Call the haplogroup of each sample from its homoplasmic variants.' },
   { status: 'Later', title: 'Custom workflow builder', detail: 'Build your own tool chains step by step, instead of only the presets.' },
   { status: 'Later', title: 'Reverse translation', detail: 'Turn a protein back into the codons that could encode it.' },
   { status: 'Later', title: 'More file formats', detail: 'GFF and BED for annotations, and a GenBank view in File Check.' },

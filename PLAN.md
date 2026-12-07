@@ -216,5 +216,11 @@ engineering, not science.
 - ~~Add a licence~~ — done (MIT).
 - Optional: split each tool's metadata from its code so tool code loads on demand (about 25 kB gzipped is still in the main bundle).
 - Optional: measure peak memory for the remaining tools and set `maxTextChars` where needed.
-- Optional: record-by-record streaming for the biggest files; mtDNA map: compare two samples, call haplogroups.
+- Optional: record-by-record streaming for the biggest files; mtDNA map: call haplogroups.
 - Gap: no automated UI component tests.
+
+## Update 2026-12-07
+
+- Done: MIT licence (`LICENSE`, copyright Zen).
+- Done: Heteroplasmy Map compares two samples from one file (`src/core/mtdna/compare.ts`): variants are matched by position + REF + ALT and marked in both / level changed (10 percentage points by default, adjustable) / only in one sample. Both levels share one stem (filled head = first sample, hollow = second). Comparison TSV export. The example is now a made-up mother and child. A variant one sample does not list counts as 0% there; the page warns this may be a caller cut-off or low depth.
+- Not done: comparing samples from two separate files (only samples within one file for now).
