@@ -1,7 +1,7 @@
 import { MT_FEATURES, RCRS_LENGTH } from '../../core/mtdna/annotate';
-import type { MtVariant } from '../../core/mtdna/calls';
 import { angleOf, polar, ringSegment } from '../../core/mtdna/geometry';
-import { fractionBand, type FractionBand } from '../../core/mtdna/summary';
+import type { ComparisonStatus } from '../../core/mtdna/compare';
+import type { FractionBand } from '../../core/mtdna/summary';
 import type { MtFeatureKind } from '../../core/mtdna/types';
 
 const SIZE = 860;
@@ -32,7 +32,14 @@ export const BAND_LABEL: Record<FractionBand, string> = {
   unknown: 'Fraction not given',
 };
 
-const labelled = MT_FEATURES.filter((feature) => feature.kind === 'protein' || feature.kind === 'rRNA');
+export const STATUS_COLOUR: Record<ComparisonStatus, string> = {
+  shared: '#a3a3a3',
+  changed: '#1d4ed8',
+  'only-first': '#171717',
+  'only-second': '#b42318',
+};
+
+const labelled =MT_FEATURES.filter((feature) => feature.kind === 'protein' || feature.kind === 'rRNA');
 const middle = (feature: (typeof MT_FEATURES)[number]) => {
   const [start, end] = feature.ranges[0];
   return (start + end) / 2;
@@ -56,14 +63,30 @@ function GeneLabel({ name, position }: { name: string; position: number }) {
   );
 }
 
+/** One head on a stem: where one sample's allele fraction sits. Hollow heads mark the second sample, or a missing fraction. */
+export interface MapHead {
+  fraction: number | null;
+  hollow: boolean;
+}
+
+export interface MapMark {
+  key: string;
+  position: number;
+  colour: string;
+  title: string;
+  heads: MapHead[];
+}
+
 interface MtDnaMapProps {
-  variants: readonly MtVariant[];
-  selected: MtVariant | null;
-  onSelect(variant: MtVariant | null): void;
+  marks: readonly MapMark[];
+  selectedKey: string | null;
+  onSelect(key: string | null): void;
   title: string;
 }
 
-export function MtDnaMap({ variants, selected, onSelect, title }: MtDnaMapProps) {
+const radiusFor = (fraction: number | null) => STEM_START + 8 + (fraction === null ? 0 : Math.min(Math.max(fraction, 0), 1) * STEM_MAX);
+
+export function MtDnaMap({ marks, selectedKey, onSelect, title }: MtDnaMapProps) {
   const ticks = Array.from({ length: Math.floor(RCRS_LENGTH / TICK_STEP) }, (_, i) => (i + 1) * TICK_STEP);
 
   return (
@@ -98,20 +121,20 @@ export function MtDnaMap({ variants, selected, onSelect, title }: MtDnaMapProps)
         <GeneLabel key={feature.name} name={feature.name} position={middle(feature)} />
       ))}
 
-      {variants.map((variant, index) => {
-        const fraction = variant.alleleFraction;
-        const length = fraction === null ? 8 : 8 + Math.min(Math.max(fraction, 0), 1) * STEM_MAX;
-        const angle = angleOf(variant.position);
+      {marks.map((mark) => {
+        const angle = angleOf(mark.position);
+        const isSelected = selectedKey === mark.key;
+        const stroke = isSelected ? '#171717' : mark.colour;
         const base = polar(CENTRE, STEM_START, angle);
-        const head = polar(CENTRE, STEM_START + length, angle);
-        const isSelected = selected === variant;
-        const colour = BAND_COLOUR[fractionBand(fraction)];
+        const head = polar(CENTRE, Math.max(...mark.heads.map((h) => radiusFor(h.fraction))), angle);
         return (
-          <g key={`${variant.sample}-${variant.position}-${variant.alt}-${index}`} onClick={() => onSelect(isSelected ? null : variant)} className="cursor-pointer">
-            <line x1={base.x} y1={base.y} x2={head.x} y2={head.y} stroke={isSelected ? '#171717' : colour} strokeWidth={isSelected ? 2 : 1} />
-            <circle cx={head.x} cy={head.y} r={isSelected ? 6 : 4} fill={fraction === null ? '#ffffff' : colour} stroke={isSelected ? '#171717' : colour} strokeWidth="1.5">
-              <title>{`${variant.label}${fraction === null ? '' : `, ${(fraction * 100).toFixed(1)}%`}`}</title>
-            </circle>
+          <g key={mark.key} onClick={() => onSelect(isSelected ? null : mark.key)} className="cursor-pointer">
+            <title>{mark.title}</title>
+            <line x1={base.x} y1={base.y} x2={head.x} y2={head.y} stroke={stroke} strokeWidth={isSelected ? 2 : 1} />
+            {mark.heads.map((h, i) => {
+              const at = polar(CENTRE, radiusFor(h.fraction), angle);
+              return <circle key={i} cx={at.x} cy={at.y} r={isSelected ? 6 : 4} fill={h.hollow ? '#ffffff' : mark.colour} stroke={stroke} strokeWidth="1.5" />;
+            })}
           </g>
         );
       })}
