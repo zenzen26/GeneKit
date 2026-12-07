@@ -3,7 +3,7 @@ import { BAND_COLOUR, BAND_LABEL, MtDnaMap, STATUS_COLOUR, type MapMark } from '
 import { Button } from '../components/ui/Button';
 import { Stat } from '../components/ui/Stat';
 import { HaplogroupCard, useClassification, usePhylotree } from '../components/mtdna/HaplogroupCard';
-import { annotateCall, readMtCalls, type MtCallSet, type MtVariant } from '../core/mtdna/calls';
+import { annotateCall, mergeCallSets, readMtCalls, type MtCallSet, type MtVariant } from '../core/mtdna/calls';
 import { compareSamples, comparisonToTsv, countStatuses, STATUS_TEXT, type ComparisonStatus, type MtComparison } from '../core/mtdna/compare';
 import { EXAMPLE_VCF } from '../core/mtdna/example';
 import { openLines } from '../core/parse/openLines';
@@ -14,11 +14,13 @@ const BANDS: FractionBand[] = ['homoplasmic', 'heteroplasmic', 'low-level', 'unk
 const STATUSES: ComparisonStatus[] = ['changed', 'only-first', 'only-second', 'shared'];
 const SELECT = 'rounded-md border border-rule bg-card px-2 py-1.5 text-ink';
 
-interface Loaded {
+interface LoadedFile {
   name: string;
   size: number | null;
   set: MtCallSet;
 }
+
+const merge = (files: readonly LoadedFile[]) => mergeCallSets(files.map((file) => ({ source: file.name, set: file.set })));
 
 interface Keyed {
   key: string;
@@ -108,7 +110,9 @@ export default function MtDnaPage() {
   const changeId = useId();
   const fractionId = useId();
   const sortId = useId();
-  const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const [files, setFiles] = useState<LoadedFile[]>([]);
+  const addMode = useRef(false);
+  const merged = useMemo(() => (files.length > 0 ? merge(files) : null), [files]);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [sample, setSample] = useState('');
@@ -120,14 +124,20 @@ export default function MtDnaPage() {
   const [sortBy, setSortBy] = useState<SortBy>('position');
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
 
-  async function accept(name: string, size: number | null, lines: AsyncIterable<string> | Iterable<string>) {
+  /** Replaces the loaded files, or adds to them. Adding keeps the chosen samples (names can gain a file suffix). */
+  async function accept(name: string, size: number | null, lines: AsyncIterable<string> | Iterable<string>, add = false) {
     setBusy(true);
     setError('');
     try {
       const set = await readMtCalls(lines);
-      setLoaded({ name, size, set });
-      setSample(set.samples[0] ?? '');
-      setCompareWith('');
+      const next = add ? [...files, { name, size, set }] : [{ name, size, set }];
+      const before = merged?.samples ?? [];
+      const after = merge(next).samples;
+      const carry = (old: string) => (add && before.includes(old) ? after[before.indexOf(old)] : '');
+      setFiles(next);
+      setSample(carry(sample) || after[0] || '');
+      // After adding a file, start comparing against its first sample.
+      setCompareWith(add ? (after[before.length] ?? carry(compareWith)) : '');
       setSelectedKey(null);
     } catch (problem) {
       setError(problem instanceof Error ? problem.message : String(problem));
@@ -136,11 +146,11 @@ export default function MtDnaPage() {
     }
   }
 
-  async function loadFile(file: File | undefined) {
+  async function loadFile(file: File | undefined, add = false) {
     if (!file) return;
     try {
       const { lines } = await openLines(file);
-      await accept(file.name, file.size, lines);
+      await accept(file.name, file.size, lines, add);
     } catch (problem) {
       setError(problem instanceof Error ? problem.message : String(problem));
     }
@@ -151,13 +161,21 @@ export default function MtDnaPage() {
     void loadFile(event.dataTransfer.files[0]);
   };
 
+  function removeFile(index: number) {
+    const remaining = files.filter((_, i) => i !== index);
+    setFiles(remaining);
+    setSample(remaining.length > 0 ? (merge(remaining).samples[0] ?? '') : '');
+    setCompareWith('');
+    setSelectedKey(null);
+  }
+
   const variantsOf = useMemo(() => {
     const cache = new Map<string, MtVariant[]>();
     return (name: string) => {
-      if (!cache.has(name)) cache.set(name, loaded ? loaded.set.calls.filter((call) => call.sample === name).map(annotateCall) : []);
+      if (!cache.has(name)) cache.set(name, merged ? merged.calls.filter((call) => call.sample === name).map(annotateCall) : []);
       return cache.get(name)!;
     };
-  }, [loaded]);
+  }, [merged]);
 
   const comparing = compareWith !== '' && compareWith !== sample;
   const isHomoplasmic = (fraction: number | null | undefined) => fraction !== undefined && fractionBand(fraction) === 'homoplasmic';
@@ -206,7 +224,7 @@ export default function MtDnaPage() {
     }));
   }, [comparing, compared, single, sample, compareWith]);
 
-  const { tree, error: treeError } = usePhylotree(loaded !== null);
+  const { tree, error: treeError } = usePhylotree(merged !== null);
   const firstHaplogroup = useClassification(tree, useMemo(() => variantsOf(sample), [variantsOf, sample]));
   const secondHaplogroup = useClassification(tree, useMemo(() => (comparing ? variantsOf(compareWith) : []), [variantsOf, comparing, compareWith]));
 
@@ -241,7 +259,10 @@ export default function MtDnaPage() {
         onDragOver={(event) => event.preventDefault()}
         className="mt-6 flex flex-wrap items-center gap-3 rounded-md border border-rule bg-card p-4"
       >
-        <Button variant="primary" onClick={() => fileInput.current?.click()} disabled={busy}>Choose a VCF or Mutserve File…</Button>
+        <Button variant="primary" onClick={() => { addMode.current = false; fileInput.current?.click(); }} disabled={busy}>Choose a VCF or Mutserve File…</Button>
+        {merged && (
+          <Button onClick={() => { addMode.current = true; fileInput.current?.click(); }} disabled={busy}>Add Another File…</Button>
+        )}
         <Button onClick={() => void accept('Example (made up)', null, EXAMPLE_VCF.split('\n'))} disabled={busy}>Try the Example</Button>
         <input
           ref={fileInput}
@@ -250,47 +271,61 @@ export default function MtDnaPage() {
           className="hidden"
           aria-label="Choose a VCF or mutserve file"
           onChange={(event) => {
-            void loadFile(event.target.files?.[0]);
+            void loadFile(event.target.files?.[0], addMode.current);
+            addMode.current = false;
             event.target.value = '';
           }}
         />
         <p className="min-w-0 flex-1 text-sm text-ink-soft text-pretty">
           Drop a file here, or choose one. VCF files (plain or .gz, one or many samples) and mutserve tables work. Whole-genome
-          VCFs are fine: only the chrM rows are kept, and nothing is uploaded.
+          VCFs are fine: only the chrM rows are kept, and nothing is uploaded. To compare samples kept in separate files, add
+          another file.
         </p>
       </div>
 
       <div role="status" className="mt-2 min-h-5 text-sm text-ink-soft">{busy ? 'Reading the file…' : ''}</div>
       {error && (
         <div role="alert" className="rounded-md border border-danger/40 bg-danger/5 p-3 text-sm text-danger">
-          <p className="font-medium">This file could not be read</p>
+          <p className="font-medium">This file could not be read{merged ? '. The files already loaded are still shown below.' : ''}</p>
           <p className="mt-1 text-pretty">{error}</p>
         </div>
       )}
 
-      {loaded && !error && (
+      {merged && (
         <div className="mt-4 space-y-6">
-          <p className="text-sm text-ink-soft">
-            <span className="font-medium text-ink">{loaded.name}</span>
-            {loaded.size !== null && ` · ${formatSize(loaded.size)}`} · {loaded.set.format === 'vcf' ? 'VCF' : 'mutserve table'}
-            {loaded.set.skippedRecords > 0 && ` · ${formatInteger(loaded.set.skippedRecords)} rows on other chromosomes were skipped`}
-          </p>
+          <ul className="space-y-1 text-sm text-ink-soft">
+            {files.map((file, index) => (
+              <li key={`${index}-${file.name}`} className="flex flex-wrap items-center gap-x-2">
+                <span className="font-medium text-ink">{file.name}</span>
+                <span>
+                  {file.size !== null && `${formatSize(file.size)} · `}
+                  {file.set.format === 'vcf' ? 'VCF' : 'mutserve table'} · {formatInteger(file.set.samples.length)} {file.set.samples.length === 1 ? 'sample' : 'samples'}
+                  {file.set.skippedRecords > 0 && ` · ${formatInteger(file.set.skippedRecords)} rows on other chromosomes were skipped`}
+                </span>
+                {files.length > 1 && (
+                  <button type="button" onClick={() => removeFile(index)} className="text-accent-strong underline" aria-label={`Remove ${file.name}`}>
+                    Remove
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-            {loaded.set.samples.length > 1 && (
+            {merged.samples.length > 1 && (
               <>
                 <div className="flex items-center gap-2">
                   <label htmlFor={sampleId}>Sample</label>
                   <select id={sampleId} name="sample" value={sample} onChange={(event) => { setSample(event.target.value); setSelectedKey(null); }} className={`${SELECT} max-w-64`}>
-                    {loaded.set.samples.map((name) => <option key={name} value={name}>{name}</option>)}
+                    {merged.samples.map((name) => <option key={name} value={name}>{name}</option>)}
                   </select>
-                  <span className="text-ink-soft">{formatInteger(loaded.set.samples.length)} samples</span>
+                  <span className="text-ink-soft">{formatInteger(merged.samples.length)} samples</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <label htmlFor={compareId}>Compare with</label>
                   <select id={compareId} name="compareWith" value={comparing ? compareWith : ''} onChange={(event) => { setCompareWith(event.target.value); setSelectedKey(null); }} className={`${SELECT} max-w-64`}>
                     <option value="">No comparison</option>
-                    {loaded.set.samples.filter((name) => name !== sample).map((name) => <option key={name} value={name}>{name}</option>)}
+                    {merged.samples.filter((name) => name !== sample).map((name) => <option key={name} value={name}>{name}</option>)}
                   </select>
                 </div>
               </>
