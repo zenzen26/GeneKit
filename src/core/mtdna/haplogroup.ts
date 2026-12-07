@@ -69,7 +69,8 @@ export interface Phylotree {
 export function buildPhylotree(name: string, treeText: string, weightsText: string): Phylotree {
   const nodes: PhyloNode[] = [];
   const stack: number[] = [];
-  for (const line of treeText.split('\n')) {
+  // \r?\n: a Windows checkout with core.autocrlf turns the generated file's line ends into CRLF.
+  for (const line of treeText.split(/\r?\n/)) {
     if (!line) continue;
     const [depthText, nodeName, polyText = ''] = line.split('\t');
     const depth = Number(depthText);
@@ -78,7 +79,7 @@ export function buildPhylotree(name: string, treeText: string, weightsText: stri
     stack.push(nodes.length - 1);
   }
   const weights = new Map<string, number>();
-  for (const line of weightsText.split('\n')) {
+  for (const line of weightsText.split(/\r?\n/)) {
     const [poly, weight] = line.split(' ');
     if (poly) weights.set(poly, Number(weight));
   }

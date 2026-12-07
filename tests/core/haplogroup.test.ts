@@ -13,6 +13,12 @@ describe('the bundled PhyloTree', () => {
     expect(tree.weights.size).toBe(5270);
   });
 
+  it('reads the same tree with Windows line endings', () => {
+    const crlf = buildPhylotree('', PHYLOTREE_TREE.replace(/\n/g, '\r\n'), PHYLOTREE_WEIGHTS.replace(/\n/g, '\r\n'));
+    expect(crlf.nodes.map((node) => node.polys.map((poly) => poly.text))).toEqual(tree.nodes.map((node) => node.polys.map((poly) => poly.text)));
+    expect([...crlf.weights]).toEqual([...tree.weights]);
+  });
+
   it('reads every variant notation the tree uses', () => {
     expect(parsePoly('263G')).toMatchObject({ position: 263, kind: 'snv', text: '263G', back: false });
     expect(parsePoly('152C!')).toMatchObject({ position: 152, kind: 'snv', text: '152C', back: true });
