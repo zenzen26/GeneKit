@@ -109,3 +109,7 @@ The About page in the app lists what is planned next.
 ## Author
 
 Zen, a web developer in Sydney with a growing interest in bioinformatics. [GitHub](https://github.com/zenzen26) · [Portfolio](https://zenzen26.github.io/)
+
+## Licence
+
+[MIT](LICENSE) © 2026 Zen

@@ -157,7 +157,7 @@ engineering, not science.
 - [x] **GitHub Pages + Actions deploy** — enabled and running (confirmed by the user)
 - [x] **Logo** — 🧬 emoji for now
 - [ ] Packaging — PyPI / npm; CLI yes/no (deferred)
-- [ ] Licence (the owner adds this themselves)
+- [x] Licence — MIT (`LICENSE`)
 
 ## Phase 1 notes (done)
 
@@ -213,7 +213,7 @@ engineering, not science.
 - Done (later the same day): tab-separated tool output is lined up into aligned columns for reading (`src/lib/alignColumns.ts`), with a View switch back to tab-separated for spreadsheets. Tables over 5 million characters copy and download as tab-separated.
 
 ### Pending
-- Add a licence (the owner does this).
+- ~~Add a licence~~ — done (MIT).
 - Optional: split each tool's metadata from its code so tool code loads on demand (about 25 kB gzipped is still in the main bundle).
 - Optional: measure peak memory for the remaining tools and set `maxTextChars` where needed.
 - Optional: record-by-record streaming for the biggest files; mtDNA map: compare two samples, call haplogroups.
