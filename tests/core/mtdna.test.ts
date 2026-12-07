@@ -216,7 +216,9 @@ describe('the example file', () => {
   it('is read cleanly and every REF base matches the rCRS', async () => {
     const { EXAMPLE_VCF } = await import('../../src/core/mtdna/example');
     const set = await readMtCalls(EXAMPLE_VCF.split('\n'));
-    expect(set.calls).toHaveLength(13);
+    expect(set.samples).toEqual(['example-mother', 'example-child']);
+    expect(set.calls.filter((call) => call.sample === 'example-mother')).toHaveLength(13);
+    expect(set.calls.filter((call) => call.sample === 'example-child')).toHaveLength(13);
     for (const call of set.calls) expect(annotateCall(call).refMatchesRcrs, `${call.position}`).toBe(true);
   });
 });
@@ -232,7 +234,7 @@ describe('summary and geometry', () => {
   it('summarises and exports variants', async () => {
     const { summarise, variantsToTsv } = await import('../../src/core/mtdna/summary');
     const { EXAMPLE_VCF } = await import('../../src/core/mtdna/example');
-    const variants = (await readMtCalls(EXAMPLE_VCF.split('\n'))).calls.map(annotateCall);
+    const variants = (await readMtCalls(EXAMPLE_VCF.split('\n'))).calls.filter((call) => call.sample === 'example-mother').map(annotateCall);
     const summary = summarise(variants);
     expect(summary.total).toBe(13);
     expect(summary.byBand).toEqual({ homoplasmic: 7, heteroplasmic: 4, 'low-level': 2, unknown: 0 });
@@ -251,5 +253,55 @@ describe('summary and geometry', () => {
     expect(bottom.y).toBeCloseTo(10);
     const quarter = polar({ x: 0, y: 0 }, 10, angleOf(1 + RCRS_LENGTH / 4));
     expect(quarter.x).toBeCloseTo(10);
+  });
+});
+
+describe('comparing two samples', () => {
+  const variant = (position: number, alleleFraction: number | null, alt = 'G', sample = 's') =>
+    annotateCall({ sample, position, ref: RCRS_SEQUENCE[position - 1], alt, alleleFraction, depth: 100, filter: 'PASS' });
+
+  it('sorts variants into in both, changed level, and only in one sample', async () => {
+    const { compareSamples } = await import('../../src/core/mtdna/compare');
+    const first = [variant(3243, 0.18), variant(10398, 0.62), variant(11778, 0.08, 'A')];
+    const second = [variant(3243, 0.46), variant(10398, 0.6), variant(16519, 0.21, 'C')];
+    const rows = compareSamples(first, second);
+    expect(rows.map((row) => [row.position, row.status])).toEqual([
+      [3243, 'changed'],
+      [10398, 'shared'],
+      [11778, 'only-first'],
+      [16519, 'only-second'],
+    ]);
+    expect(rows[0].change).toBeCloseTo(0.28);
+    expect(rows[2].change).toBeCloseTo(-0.08);
+    expect(rows[3].change).toBeCloseTo(0.21);
+    expect(rows[0].loci).toEqual(['MT-TL1']);
+  });
+
+  it('counts a change of exactly the threshold as changed, and respects a custom threshold', async () => {
+    const { compareSamples } = await import('../../src/core/mtdna/compare');
+    expect(compareSamples([variant(3243, 0.2)], [variant(3243, 0.3)])[0].status).toBe('changed');
+    expect(compareSamples([variant(3243, 0.2)], [variant(3243, 0.29)])[0].status).toBe('shared');
+    expect(compareSamples([variant(3243, 0.2)], [variant(3243, 0.25)], 0.05)[0].status).toBe('changed');
+  });
+
+  it('keeps different alleles at one position apart and leaves the change unknown without fractions', async () => {
+    const { compareSamples } = await import('../../src/core/mtdna/compare');
+    const rows = compareSamples([variant(3107, 0.5, 'T'), variant(73, null)], [variant(3107, 0.5, 'C'), variant(73, 0.99)]);
+    expect(rows.map((row) => `${row.position}${row.alt}:${row.status}`)).toEqual(['73G:shared', '3107C:only-second', '3107T:only-first']);
+    expect(rows[0].change).toBeNull();
+  });
+
+  it('compares the example mother and child and exports the comparison', async () => {
+    const { compareSamples, countStatuses, comparisonToTsv } = await import('../../src/core/mtdna/compare');
+    const { EXAMPLE_VCF } = await import('../../src/core/mtdna/example');
+    const { calls } = await readMtCalls(EXAMPLE_VCF.split('\n'));
+    const of = (name: string) => calls.filter((call) => call.sample === name).map(annotateCall);
+    const rows = compareSamples(of('example-mother'), of('example-child'));
+    expect(countStatuses(rows)).toEqual({ shared: 10, changed: 2, 'only-first': 1, 'only-second': 1 });
+    const tsv = comparisonToTsv(rows, 'mother', 'child').split('\n');
+    expect(tsv).toHaveLength(15);
+    expect(tsv[0]).toContain('AlleleFraction_mother\tAlleleFraction_child');
+    expect(tsv.find((row) => row.startsWith('3243'))!.split('\t').slice(4, 8)).toEqual(['0.18', '0.46', '0.28', 'Level changed']);
+    expect(tsv.find((row) => row.startsWith('11778'))!.split('\t').slice(4, 8)).toEqual(['0.08', '', '-0.08', 'Only in first']);
   });
 });
