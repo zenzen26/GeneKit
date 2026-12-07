@@ -305,3 +305,36 @@ describe('comparing two samples', () => {
     expect(tsv.find((row) => row.startsWith('11778'))!.split('\t').slice(4, 8)).toEqual(['0.08', '', '-0.08', 'Only in first']);
   });
 });
+
+describe('merging files', () => {
+  const set = (samples: string[], calls: [string, number][]) =>
+    ({ format: 'vcf' as const, samples, skippedRecords: 0, contigsSeen: ['chrM'], calls: calls.map(([sample, position]) => ({ sample, position, ref: 'A', alt: 'G', alleleFraction: 1, depth: 10, filter: null })) });
+
+  it('keeps one file unchanged', async () => {
+    const { mergeCallSets } = await import('../../src/core/mtdna/calls');
+    const merged = mergeCallSets([{ source: 'a.vcf', set: set([''], [['', 73]]) }]);
+    expect(merged.samples).toEqual(['']);
+    expect(merged.calls[0].sample).toBe('');
+  });
+
+  it('adds the file name only to sample names that clash, and names unnamed samples after their file', async () => {
+    const { mergeCallSets } = await import('../../src/core/mtdna/calls');
+    const merged = mergeCallSets([
+      { source: 'mother.vcf', set: set(['S1', 'M'], [['S1', 73], ['M', 263]]) },
+      { source: 'child.vcf', set: set(['S1'], [['S1', 750]]) },
+      { source: 'plain.vcf', set: set([''], [['', 1438]]) },
+    ]);
+    expect(merged.samples).toEqual(['S1 (mother.vcf)', 'M', 'S1 (child.vcf)', 'plain.vcf']);
+    expect(merged.calls.map((call) => `${call.sample}@${call.position}`)).toEqual(['S1 (mother.vcf)@73', 'M@263', 'S1 (child.vcf)@750', 'plain.vcf@1438']);
+  });
+
+  it('still keeps names apart when the same file is added twice', async () => {
+    const { mergeCallSets } = await import('../../src/core/mtdna/calls');
+    const merged = mergeCallSets([
+      { source: 'a.vcf', set: set(['S1'], [['S1', 73]]) },
+      { source: 'a.vcf', set: set(['S1'], [['S1', 73]]) },
+    ]);
+    expect(merged.samples).toEqual(['S1 (a.vcf)', 'S1 (a.vcf) 2']);
+    expect(new Set(merged.calls.map((call) => call.sample)).size).toBe(2);
+  });
+});

@@ -199,3 +199,33 @@ export function annotateCall(call: MtCall): MtVariant {
   const effects = known ? proteinEffects(call.position, ref, alt).map(describeEffect) : [];
   return { ...call, label, loci: known ? locusNames(call.position) : [], effects, refMatchesRcrs, notes };
 }
+
+export interface LoadedCalls {
+  /** The file name, shown to tell samples apart when two files use the same sample name. */
+  source: string;
+  set: MtCallSet;
+}
+
+/**
+ * Puts the samples of several files into one list so any two can be compared. A sample name used by more than one
+ * file gets the file name added, for example "sample1 (mother.vcf)". An unnamed sample (a VCF without sample columns)
+ * is named after its file.
+ */
+export function mergeCallSets(files: readonly LoadedCalls[]): { samples: string[]; calls: MtCall[] } {
+  const count = new Map<string, number>();
+  for (const { set } of files) for (const name of set.samples) count.set(name, (count.get(name) ?? 0) + 1);
+  const samples: string[] = [];
+  const calls: MtCall[] = [];
+  for (const { source, set } of files) {
+    const rename = new Map<string, string>();
+    for (const name of set.samples) {
+      const label = files.length === 1 ? name : name === '' ? source : count.get(name)! > 1 ? `${name} (${source})` : name;
+      let unique = label;
+      for (let n = 2; samples.includes(unique); n++) unique = `${label} ${n}`;
+      rename.set(name, unique);
+      samples.push(unique);
+    }
+    for (const call of set.calls) calls.push(rename.has(call.sample) ? { ...call, sample: rename.get(call.sample)! } : call);
+  }
+  return { samples, calls };
+}
