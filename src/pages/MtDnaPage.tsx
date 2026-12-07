@@ -2,6 +2,7 @@ import { useId, useMemo, useRef, useState, type DragEvent, type ReactNode } from
 import { BAND_COLOUR, BAND_LABEL, MtDnaMap, STATUS_COLOUR, type MapMark } from '../components/charts/MtDnaMap';
 import { Button } from '../components/ui/Button';
 import { Stat } from '../components/ui/Stat';
+import { HaplogroupCard, useClassification, usePhylotree } from '../components/mtdna/HaplogroupCard';
 import { annotateCall, readMtCalls, type MtCallSet, type MtVariant } from '../core/mtdna/calls';
 import { compareSamples, comparisonToTsv, countStatuses, STATUS_TEXT, type ComparisonStatus, type MtComparison } from '../core/mtdna/compare';
 import { EXAMPLE_VCF } from '../core/mtdna/example';
@@ -205,6 +206,10 @@ export default function MtDnaPage() {
     }));
   }, [comparing, compared, single, sample, compareWith]);
 
+  const { tree, error: treeError } = usePhylotree(loaded !== null);
+  const firstHaplogroup = useClassification(tree, useMemo(() => variantsOf(sample), [variantsOf, sample]));
+  const secondHaplogroup = useClassification(tree, useMemo(() => (comparing ? variantsOf(compareWith) : []), [variantsOf, comparing, compareWith]));
+
   const summary = summarise(single.map(({ variant }) => variant));
   const counts = countStatuses(compared);
   const largestChange = compared.reduce<number | null>((largest, row) => (row.change === null ? largest : Math.max(largest ?? 0, Math.abs(row.change))), null);
@@ -360,6 +365,25 @@ export default function MtDnaPage() {
               position. The file may use a different reference, so positions and amino acid changes could be off.
             </p>
           )}
+
+          <section aria-labelledby="haplogroup-title">
+            <h2 id="haplogroup-title" className="mb-2 text-lg font-semibold tracking-tight">Haplogroup</h2>
+            {treeError ? (
+              <p role="alert" className="text-sm text-danger">The haplogroup tree could not be loaded: {treeError}</p>
+            ) : (
+              <div className={`grid gap-4 ${comparing ? 'lg:grid-cols-2' : ''}`}>
+                <HaplogroupCard sample={sample} result={firstHaplogroup} treeName={tree?.name ?? ''} />
+                {comparing && <HaplogroupCard sample={compareWith} result={secondHaplogroup} treeName={tree?.name ?? ''} />}
+              </div>
+            )}
+            {comparing && firstHaplogroup && secondHaplogroup && (
+              <p className="mt-2 text-sm text-ink-soft text-pretty">
+                {firstHaplogroup.hits[0].haplogroup === secondHaplogroup.hits[0].haplogroup
+                  ? 'Both samples have the same haplogroup, as maternal relatives (such as a mother and child) should.'
+                  : 'The two samples have different haplogroups. Maternal relatives share one, so for a mother and child this points to a sample swap, contamination, or a different mother. Unrelated people usually differ.'}
+              </p>
+            )}
+          </section>
 
           <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             <div>
