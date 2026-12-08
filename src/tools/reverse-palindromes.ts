@@ -13,5 +13,6 @@ export const reversePalindromesTool: ToolInfo = {
     { id: 'maxLength', label: 'Maximum Length', type: 'number', default: 12, min: 2, max: 100 },
   ],
   stream: { separator: '\n\n' },
+  maxTextChars: 25 * 1024 * 1024,
   load: () => import('./reverse-palindromes.run'),
 };

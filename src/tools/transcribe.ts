@@ -20,5 +20,6 @@ export const transcribeTool: ToolInfo = {
     },
   ],
   stream: { separator: '\n' },
+  maxTextChars: 50 * 1024 * 1024,
   load: () => import('./transcribe.run'),
 };

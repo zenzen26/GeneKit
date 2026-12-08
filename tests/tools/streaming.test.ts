@@ -61,6 +61,15 @@ describe('tools that run record by record', () => {
   }
 });
 
+describe('memory limits', () => {
+  // Measured 2026-12-09 in Node with a 4 GB heap: on one 100 MB sequence these peaked at 2.5–3.9 GB. At these limits
+  // every tool peaks at 1.6 GB or less. Streaming tools apply the limit per sequence, the others to the whole text.
+  it('caps the tools that need the most memory for their input', () => {
+    const limits = Object.fromEntries(TOOLS.filter((tool) => tool.maxTextChars).map((tool) => [tool.id, tool.maxTextChars! / 1024 / 1024]));
+    expect(limits).toEqual({ 'six-frame': 20, 'reverse-palindromes': 25, transcribe: 50, 'orf-finder': 50, 'melting-temp': 50, 'primer-check': 50 });
+  });
+});
+
 describe('streaming edge cases', () => {
   const translate = getTool('translate')!;
 

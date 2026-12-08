@@ -22,5 +22,6 @@ export const meltingTempTool: ToolInfo = {
     { id: 'sodiumMm', label: 'Sodium (mM)', type: 'number', default: 50, min: 1, max: 2000 },
     { id: 'oligoNm', label: 'Oligo (nM)', type: 'number', default: 25, min: 1, max: 1000000 },
   ],
+  maxTextChars: 50 * 1024 * 1024,
   load: () => import('./melting-temp.run'),
 };
