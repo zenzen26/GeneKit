@@ -214,8 +214,6 @@ engineering, not science.
 
 ### Pending
 - ~~Add a licence~~ — done (MIT).
-- Optional: measure peak memory for the remaining tools and set `maxTextChars` where needed.
-- Optional: record-by-record streaming for the biggest files.
 - Gap: no automated UI component tests.
 
 ## Update 2026-12-07
@@ -227,3 +225,9 @@ engineering, not science.
 - Validation: H100 matches Haplogrep 3's expected output to four decimals for the top nine; all 6,380 haplogroups classify to themselves; opt-in `tests/perf/haplocheck.test.ts` on the 149 uncontaminated pilot samples: 125 identical, 24 one level deeper (Forensic Update paragroups such as B5a1c1a1*, and U2e1b2), 0 disagreements. Haplocheck 1.3.3 appears to use the original PhyloTree 17.
 - Not done: Haplogrep could not be run locally (no Java; running a downloaded JRE was not permitted), so validation uses its published test outputs plus haplocheck's report instead.
 - Done: the Heteroplasmy Map takes more than one file ("Add Another File…"); samples from all files go into one list (`mergeCallSets`), so any two can be compared. A sample name used by two files gets the file name added; an unnamed sample is named after its file. Adding a file keeps the chosen sample and starts comparing against the new file's first sample. A file that fails to read leaves the loaded ones in place.
+
+## Update 2026-12-09
+
+- Done: tool code loads on demand. Each tool is `src/tools/<id>.ts` (metadata, options, `load()`) plus `<id>.run.ts` (`run`); `catalog.ts` lists the metadata for pages, `registry.ts` has full tools for the worker and tests. Main bundle 92.1 → 79.1 kB gzipped.
+- Done: streaming. Tools that treat each FASTA record separately declare `stream: { separator }`; the worker (`src/workers/streamTool.ts`) runs them on 8 MB batches of whole records and collects output as Blob pieces, so a large multi-record file has no total text limit (only 500 MB on disk, and a per-sequence limit). `tests/tools/streaming.test.ts` checks batched output equals whole-file output for all 12, with tiny batches, random chunk boundaries and CRLF. ORF Finder has a no-throw `runBatch` and an `emptyMessage`. Checked in the browser: a 150 MB FASTA through Reverse Complement in about 11 s.
+- Done: memory limits from measurement (Node, 4 GB heap, 100 MB input as one sequence and as 1 kb records). Over 2 GB at 100 MB: Reverse Palindromes 3.9 GB, Transcribe 2.7, ORF Finder, Melting Temperature, Primer Check 2.5. Limits now: Six-Frame 20 MB, Reverse Palindromes 25 MB, the other four 50 MB; at those limits every tool peaks at 1.6 GB or less. JavaScript out-of-memory errors ("Invalid string length") are shown as a plain explanation (`src/lib/errorMessage.ts`).
