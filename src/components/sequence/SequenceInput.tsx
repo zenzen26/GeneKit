@@ -58,9 +58,8 @@ export function SequenceInput({ sources, onRun }: SequenceInputProps) {
   const id = useId();
   const fileInput = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState('');
-  const [url, setUrl] = useState('');
   const [fetching, setFetching] = useState(false);
-  const { mode, setMode, text, setText, file, setFile, url: fetched, setUrl: setFetched } = sources;
+  const { mode, setMode, text, setText, file, setFile, url: fetched, setUrl: setFetched, urlText: url, setUrlText: setUrl } = sources;
 
   async function load(chosen: File | undefined) {
     if (!chosen) return;
