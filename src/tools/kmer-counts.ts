@@ -11,5 +11,6 @@ export const kmerCountsTool: ToolInfo = {
     { id: 'k', label: 'k', type: 'number', default: 3, min: 1, max: 12 },
     { id: 'top', label: 'Show Top', type: 'number', default: 20, min: 1, max: 1000 },
   ],
+  stream: { separator: '\n\n' },
   load: () => import('./kmer-counts.run'),
 };

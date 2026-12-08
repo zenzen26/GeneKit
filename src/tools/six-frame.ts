@@ -18,5 +18,6 @@ export const sixFrameTool: ToolInfo = {
       default: 'standard',
     },
   ],
+  stream: { separator: '\n\n' },
   load: () => import('./six-frame.run'),
 };

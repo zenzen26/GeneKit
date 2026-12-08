@@ -19,5 +19,6 @@ export const transcribeTool: ToolInfo = {
       default: 'dna-to-rna',
     },
   ],
+  stream: { separator: '\n' },
   load: () => import('./transcribe.run'),
 };

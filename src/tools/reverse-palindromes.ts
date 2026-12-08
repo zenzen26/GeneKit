@@ -12,5 +12,6 @@ export const reversePalindromesTool: ToolInfo = {
     { id: 'minLength', label: 'Minimum Length', type: 'number', default: 4, min: 2, max: 100 },
     { id: 'maxLength', label: 'Maximum Length', type: 'number', default: 12, min: 2, max: 100 },
   ],
+  stream: { separator: '\n\n' },
   load: () => import('./reverse-palindromes.run'),
 };

@@ -18,5 +18,6 @@ export const translateTool: ToolInfo = {
     },
     { id: 'toStop', label: 'Stop at first stop codon', type: 'checkbox', default: false },
   ],
+  stream: { separator: '\n' },
   load: () => import('./translate.run'),
 };

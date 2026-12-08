@@ -4,6 +4,7 @@ import { PREVIEW_CHARS, type ToolResult } from '../lib/toolResult';
 import { getTool } from '../tools/registry';
 import { runTool, type Options } from '../tools/types';
 import { RecipeError, runRecipe, type Step } from '../workflows/runner';
+import { streamTool } from './streamTool';
 
 export type Job = { kind: 'tool'; toolId: string; options: Options } | { kind: 'recipe'; steps: readonly Step[] };
 
@@ -36,8 +37,46 @@ const asOutput = (toolId: string, output: string): JobOutput => {
   return { toolId, preview: truncated ? output.slice(0, PREVIEW_CHARS) : output, characters: output.length, truncated, source: new Blob([output]) };
 };
 
+/** Collects streamed output as Blob pieces (so it never forms one huge string), keeping the start as a preview. */
+function outputCollector(toolId: string) {
+  const pieces: Blob[] = [];
+  let pending: string[] = [];
+  let pendingChars = 0;
+  let preview = '';
+  let characters = 0;
+  const flush = () => {
+    if (pending.length > 0) pieces.push(new Blob(pending));
+    pending = [];
+    pendingChars = 0;
+  };
+  return {
+    add(text: string) {
+      if (preview.length < PREVIEW_CHARS) preview += text.slice(0, PREVIEW_CHARS - preview.length);
+      characters += text.length;
+      pending.push(text);
+      pendingChars += text.length;
+      if (pendingChars >= 16 * 1024 * 1024) flush();
+    },
+    finish(): JobOutput {
+      flush();
+      return { toolId, preview, characters, truncated: characters > PREVIEW_CHARS, source: new Blob(pieces) };
+    },
+  };
+}
+
 export async function runJob(job: Job, file: Blob, onProgress?: Progress, onRunning?: () => void): Promise<JobOutcome> {
   try {
+    const streaming = job.kind === 'tool' ? getTool(job.toolId) : undefined;
+    if (streaming?.stream) {
+      const { chunks, finish } = await openText(file, onProgress);
+      onRunning?.();
+      const output = outputCollector(streaming.id);
+      const { inputChars } = await streamTool(streaming, chunks, job.kind === 'tool' ? job.options : {}, (text) => output.add(text), {
+        maxRecordChars: Math.min(MAX_LARGE_TEXT_CHARS, streaming.maxTextChars ?? MAX_LARGE_TEXT_CHARS),
+      });
+      finish();
+      return { ok: true, inputChars, outputs: [output.finish()] };
+    }
     const toolLimit = job.kind === 'tool' ? getTool(job.toolId)?.maxTextChars : undefined;
     const maxChars = job.kind === 'recipe' ? MAX_WORKFLOW_TEXT_CHARS : Math.min(MAX_LARGE_TEXT_CHARS, toolLimit ?? MAX_LARGE_TEXT_CHARS);
     const text = await readAllText(file, maxChars, onProgress);

@@ -20,5 +20,6 @@ export const orfFinderTool: ToolInfo = {
     },
     { id: 'alternativeStarts', label: 'Allow alternative start codons', type: 'checkbox', default: false },
   ],
+  stream: { separator: '\n', emptyMessage: 'No ORFs found. Try a lower minimum length.' },
   load: () => import('./orf-finder.run'),
 };

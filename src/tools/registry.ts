@@ -4,33 +4,33 @@
  */
 import { TOOL_INFOS } from './catalog';
 import type { Tool, ToolRun } from './types';
-import { run as cleanSequence } from './clean-sequence.run';
-import { run as sequenceInfo } from './sequence-info.run';
-import { run as reverseComplement } from './reverse-complement.run';
-import { run as transcribe } from './transcribe.run';
-import { run as translate } from './translate.run';
-import { run as sixFrame } from './six-frame.run';
-import { run as orfFinder } from './orf-finder.run';
-import { run as spliceIntrons } from './splice-introns.run';
-import { run as proteinMass } from './protein-mass.run';
-import { run as findMotif } from './find-motif.run';
-import { run as reversePalindromes } from './reverse-palindromes.run';
-import { run as restrictionSites } from './restriction-sites.run';
-import { run as kmerCounts } from './kmer-counts.run';
-import { run as pairwiseAlignment } from './pairwise-alignment.run';
-import { run as hammingDistance } from './hamming-distance.run';
-import { run as tsTv } from './ts-tv.run';
-import { run as consensusProfile } from './consensus-profile.run';
-import { run as meltingTemp } from './melting-temp.run';
-import { run as primerCheck } from './primer-check.run';
-import { run as distanceMatrix } from './distance-matrix.run';
-import { run as buildTree } from './build-tree.run';
-import { run as newickInfo } from './newick-info.run';
-import { run as hardyWeinberg } from './hardy-weinberg.run';
-import { run as vcfViewer } from './vcf-viewer.run';
-import { run as genbankConvert } from './genbank-convert.run';
+import * as cleanSequence from './clean-sequence.run';
+import * as sequenceInfo from './sequence-info.run';
+import * as reverseComplement from './reverse-complement.run';
+import * as transcribe from './transcribe.run';
+import * as translate from './translate.run';
+import * as sixFrame from './six-frame.run';
+import * as orfFinder from './orf-finder.run';
+import * as spliceIntrons from './splice-introns.run';
+import * as proteinMass from './protein-mass.run';
+import * as findMotif from './find-motif.run';
+import * as reversePalindromes from './reverse-palindromes.run';
+import * as restrictionSites from './restriction-sites.run';
+import * as kmerCounts from './kmer-counts.run';
+import * as pairwiseAlignment from './pairwise-alignment.run';
+import * as hammingDistance from './hamming-distance.run';
+import * as tsTv from './ts-tv.run';
+import * as consensusProfile from './consensus-profile.run';
+import * as meltingTemp from './melting-temp.run';
+import * as primerCheck from './primer-check.run';
+import * as distanceMatrix from './distance-matrix.run';
+import * as buildTree from './build-tree.run';
+import * as newickInfo from './newick-info.run';
+import * as hardyWeinberg from './hardy-weinberg.run';
+import * as vcfViewer from './vcf-viewer.run';
+import * as genbankConvert from './genbank-convert.run';
 
-const RUNS: Record<string, ToolRun> = {
+const CODE: Record<string, { run: ToolRun; runBatch?: ToolRun }> = {
   'clean-sequence': cleanSequence,
   'sequence-info': sequenceInfo,
   'reverse-complement': reverseComplement,
@@ -58,7 +58,7 @@ const RUNS: Record<string, ToolRun> = {
   'genbank-convert': genbankConvert,
 };
 
-export const TOOLS: readonly Tool[] = TOOL_INFOS.map((tool) => ({ ...tool, run: RUNS[tool.id] }));
+export const TOOLS: readonly Tool[] = TOOL_INFOS.map((tool) => ({ ...tool, run: CODE[tool.id].run, runBatch: CODE[tool.id].runBatch }));
 
 export { CATEGORIES } from './catalog';
 

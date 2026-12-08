@@ -18,5 +18,6 @@ export const restrictionSitesTool: ToolInfo = {
       default: 'all',
     },
   ],
+  stream: { separator: '\n\n' },
   load: () => import('./restriction-sites.run'),
 };

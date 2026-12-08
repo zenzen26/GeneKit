@@ -26,12 +26,20 @@ export interface ToolInfo {
   fixedWidth?: boolean;
   /** Longest input, in characters, this tool can handle. Set it for tools that use a lot of memory for their size. */
   maxTextChars?: number;
+  /**
+   * Set when the tool treats each FASTA record on its own, so a big file can run a batch of records at a time:
+   * the output for the whole file equals the batch outputs joined by `separator` (tests/tools/streaming.test.ts
+   * checks this for every tool that sets it). `emptyMessage` is the error for a file with no output at all.
+   */
+  stream?: { separator: string; emptyMessage?: string };
   /** Loads the tool's code (its own chunk, so pages that only list tools never download it). */
-  load(): Promise<{ run: ToolRun }>;
+  load(): Promise<{ run: ToolRun; runBatch?: ToolRun }>;
 }
 
 export interface Tool extends ToolInfo {
   run: ToolRun;
+  /** For streaming: like `run`, but may return '' for a batch with nothing to report instead of throwing. */
+  runBatch?: ToolRun;
 }
 
 export function defaultOptions(tool: ToolInfo): Options {
@@ -48,13 +56,14 @@ function checkNumbers(tool: ToolInfo, options: Options): void {
   }
 }
 
-export function runTool(tool: Tool, input: string, options: Options = {}): string {
+export function runTool(tool: Tool, input: string, options: Options = {}, batch = false): string {
   const merged = { ...defaultOptions(tool), ...options };
   checkNumbers(tool, merged);
   if (tool.maxTextChars !== undefined && input.length > tool.maxTextChars) {
-    throw new Error(`${tool.name} takes up to ${Math.round(tool.maxTextChars / 1024 / 1024)} MB of text at a time, because its output is much larger than its input. Split the file first.`);
+    const what = batch ? 'one sequence' : 'text at a time';
+    throw new Error(`${tool.name} takes up to ${Math.round(tool.maxTextChars / 1024 / 1024)} MB of ${what}, because it needs a lot of memory for its input. Split the file first.`);
   }
-  return tool.run(input, merged);
+  return (batch && tool.runBatch ? tool.runBatch : tool.run)(input, merged);
 }
 
 export function kindsConnect(output: Kind, input: Kind): boolean {

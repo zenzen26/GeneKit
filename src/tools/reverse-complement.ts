@@ -22,5 +22,6 @@ export const reverseComplementTool: ToolInfo = {
       default: 'auto',
     },
   ],
+  stream: { separator: '\n' },
   load: () => import('./reverse-complement.run'),
 };

@@ -52,6 +52,21 @@ describe('running a tool on a file in the background', () => {
     await expect(readAllText(new Blob([gzipSync('A'.repeat(100_000))]), 50_000)).rejects.toThrow(/once decompressed/);
   });
 
+  it('streams record-by-record tools through gzip and matches the whole-file output, preview included', async () => {
+    const records = Array.from({ length: 3000 }, (_, i) => `>r${i}\n${'ACGTTGCA'.repeat(10 + (i % 17))}\n`).join('');
+    const file = new Blob([gzipSync(records.slice(0, 70_000)), gzipSync(records.slice(70_000))]);
+    const outcome = await runJob({ kind: 'tool', toolId: 'six-frame', options: {} }, file);
+    expect(outcome.ok).toBe(true);
+    if (!outcome.ok) return;
+    const whole = runTool(getTool('six-frame')!, records, {});
+    const [output] = outcome.outputs;
+    expect(outcome.inputChars).toBe(records.length);
+    expect(await textOf(output.source)).toBe(whole);
+    expect(output.characters).toBe(whole.length);
+    expect(output.truncated).toBe(whole.length > PREVIEW_CHARS);
+    expect(output.preview).toBe(whole.slice(0, PREVIEW_CHARS));
+  });
+
   it('keeps the whole output as a file and only a preview as text when it is long', async () => {
     const long = '>x\n' + 'ACGT'.repeat(PREVIEW_CHARS);
     const outcome = await runJob({ kind: 'tool', toolId: 'clean-sequence', options: {} }, blobOf(long));

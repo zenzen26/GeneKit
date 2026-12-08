@@ -13,5 +13,6 @@ export const findMotifTool: ToolInfo = {
     { id: 'mismatches', label: 'Allowed mismatches', type: 'number', default: 0, min: 0, max: 10 },
     { id: 'bothStrands', label: 'Search both strands', type: 'checkbox', default: false },
   ],
+  stream: { separator: '\n\n' },
   load: () => import('./find-motif.run'),
 };

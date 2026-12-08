@@ -62,6 +62,6 @@ export const getToolInfo = (id: string): ToolInfo | undefined => byId.get(id);
 
 /** Downloads a tool's code the first time it is needed. */
 export async function loadTool(tool: ToolInfo): Promise<Tool> {
-  const { run } = await tool.load();
-  return { ...tool, run };
+  const { run, runBatch } = await tool.load();
+  return { ...tool, run, runBatch };
 }

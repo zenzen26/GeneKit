@@ -7,5 +7,6 @@ export const sequenceInfoTool: ToolInfo = {
   description: 'Detects DNA, RNA or protein, then reports length, GC content, invalid characters and composition.',
   input: 'any',
   output: 'report',
+  stream: { separator: '\n\n' },
   load: () => import('./sequence-info.run'),
 };

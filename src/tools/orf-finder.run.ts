@@ -1,10 +1,12 @@
 import { type GeneticCodeKey } from '../core/tables/codons';
 import { findOrfs } from '../core/translate/orfs';
 import { flatMapRecords } from './applyToRecords';
+import { orfFinderTool } from './orf-finder';
 import type { ToolRun } from './types';
 
-export const run: ToolRun = (input, options) => {
-  const output = flatMapRecords(input, ({ id, sequence }) =>
+/** Every ORF as FASTA, or '' when there are none (a batch of a large file may have none). */
+export const runBatch: ToolRun = (input, options) =>
+  flatMapRecords(input, ({ id, sequence }) =>
     findOrfs(sequence, {
       code: options.code as GeneticCodeKey,
       minLength: Number(options.minLength),
@@ -20,6 +22,9 @@ export const run: ToolRun = (input, options) => {
       };
     }),
   );
-  if (!output) throw new Error('No ORFs found. Try a lower minimum length.');
+
+export const run: ToolRun = (input, options) => {
+  const output = runBatch(input, options);
+  if (!output) throw new Error(orfFinderTool.stream!.emptyMessage);
   return output;
 };
