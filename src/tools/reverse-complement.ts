@@ -1,8 +1,6 @@
-import { complement, reverse, type Alphabet } from '../core/sequence/strand';
-import { applyToRecords } from './applyToRecords';
-import type { Tool } from './types';
+import type { ToolInfo } from './types';
 
-export const reverseComplementTool: Tool = {
+export const reverseComplementTool: ToolInfo = {
   id: 'reverse-complement',
   name: 'Reverse Complement',
   category: 'Sequence',
@@ -24,13 +22,5 @@ export const reverseComplementTool: Tool = {
       default: 'auto',
     },
   ],
-  run: (input, options) =>
-    applyToRecords(
-      input,
-      (sequence) => {
-        const result = options.complement ? complement(sequence, options.alphabet as Alphabet) : sequence;
-        return options.reverse ? reverse(result) : result;
-      },
-      'fasta',
-    ),
+  load: () => import('./reverse-complement.run'),
 };

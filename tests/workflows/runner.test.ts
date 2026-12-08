@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { PRESETS } from '../../src/workflows/presets';
-import { RecipeError, checkSteps, runRecipe } from '../../src/workflows/runner';
+import { getTool } from '../../src/tools/registry';
+import { RecipeError, checkSteps, runRecipe as runWith } from '../../src/workflows/runner';
+
+const runRecipe = (steps: Parameters<typeof runWith>[0], input: string) => runWith(steps, input, getTool);
 
 const preset = (id: string) => PRESETS.find((p) => p.id === id)!.steps;
 

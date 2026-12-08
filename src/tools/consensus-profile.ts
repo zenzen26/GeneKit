@@ -1,8 +1,6 @@
-import { profileMatrix } from '../core/stats/profile';
-import { readFastaRecords } from './applyToRecords';
-import type { Tool } from './types';
+import type { ToolInfo } from './types';
 
-export const consensusProfileTool: Tool = {
+export const consensusProfileTool: ToolInfo = {
   id: 'consensus-profile',
   name: 'Consensus and Profile',
   category: 'Alignment',
@@ -11,9 +9,5 @@ export const consensusProfileTool: Tool = {
   input: 'any',
   output: 'report',
   fixedWidth: true,
-  run: (input) => {
-    const { counts, consensus } = profileMatrix(readFastaRecords(input, 2).map((record) => record.sequence));
-    const rows = (['A', 'C', 'G', 'T'] as const).map((base) => `${base}: ${counts[base].join(' ')}`);
-    return [`Consensus: ${consensus}`, ...rows].join('\n');
-  },
+  load: () => import('./consensus-profile.run'),
 };

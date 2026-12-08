@@ -6,7 +6,8 @@ import { Button } from '../components/ui/Button';
 import { formatSize } from '../lib/format';
 import { toResult, type ToolResult } from '../lib/toolResult';
 import { useToolJob } from '../lib/useToolJob';
-import { getTool } from '../tools/registry';
+import { getToolInfo, loadTool } from '../tools/catalog';
+import type { Tool } from '../tools/types';
 import { PRESETS } from '../workflows/presets';
 import { RecipeError, runRecipe, type Recipe } from '../workflows/runner';
 
@@ -24,7 +25,7 @@ function RecipeRunner({ recipe }: { recipe: Recipe }) {
   const job = useToolJob();
   const { active } = sources;
 
-  function run() {
+  async function run() {
     if (!active || !hasInput(active)) return;
     if (active.kind === 'blob') {
       setResults([]);
@@ -34,7 +35,9 @@ function RecipeRunner({ recipe }: { recipe: Recipe }) {
     }
     job.reset();
     try {
-      setResults(runRecipe(recipe.steps, active.text).map((step) => ({ toolId: step.toolId, ...toResult(step.output) })));
+      const infos = recipe.steps.map((step) => getToolInfo(step.toolId)).filter((info) => info !== undefined);
+      const loaded = new Map<string, Tool>((await Promise.all(infos.map(loadTool))).map((tool) => [tool.id, tool]));
+      setResults(runRecipe(recipe.steps, active.text, (id) => loaded.get(id)).map((step) => ({ toolId: step.toolId, ...toResult(step.output) })));
       setError('');
     } catch (e) {
       setResults([]);
@@ -66,9 +69,9 @@ function RecipeRunner({ recipe }: { recipe: Recipe }) {
           {shown.map((result, i) => (
             <SequenceOutput
               key={`${result.toolId}-${i}`}
-              label={`${i + 1}. ${getTool(result.toolId)?.name ?? result.toolId}`}
+              label={`${i + 1}. ${getToolInfo(result.toolId)?.name ?? result.toolId}`}
               result={result}
-              fixedWidth={getTool(result.toolId)?.fixedWidth}
+              fixedWidth={getToolInfo(result.toolId)?.fixedWidth}
             />
           ))}
         </div>
@@ -97,7 +100,7 @@ export default function WorkflowsPage({ recipeId }: { recipeId?: string }) {
             <ol className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-soft">
               {recipe.steps.map((step, i) => (
                 <li key={`${step.toolId}-${i}`}>
-                  {stepWord(i, recipe.steps.length)} <span className="font-medium text-ink">{getTool(step.toolId)?.name}</span>
+                  {stepWord(i, recipe.steps.length)} <span className="font-medium text-ink">{getToolInfo(step.toolId)?.name}</span>
                 </li>
               ))}
             </ol>

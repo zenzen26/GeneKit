@@ -29,7 +29,7 @@ npm run dev
 ## How the code is organised
 
 - `src/core/` is plain TypeScript with no React or DOM code. Put biology and file-format logic here.
-- `src/tools/` has one file per tool: its metadata, its options and a `run` function. Register it in `src/tools/registry.ts`; one generic page renders every tool.
+- `src/tools/` has two files per tool: `<id>.ts` with its metadata and options, and `<id>.run.ts` with its `run` function, which is downloaded only when the tool runs. Register it in `src/tools/catalog.ts` and `src/tools/registry.ts`; one generic page renders every tool.
 - `src/workflows/` chains tools together.
 - `src/workers/` holds the large-file scanner that runs in a Web Worker.
 - `src/pages/` and `src/components/` are the React interface.

@@ -1,9 +1,7 @@
-import { GENETIC_CODES, type GeneticCodeKey } from '../core/tables/codons';
-import { translate } from '../core/translate/translate';
-import { applyToRecords } from './applyToRecords';
-import type { Tool } from './types';
+import type { ToolInfo } from './types';
+import { GENETIC_CODES } from '../core/tables/codons';
 
-export const translateTool: Tool = {
+export const translateTool: ToolInfo = {
   id: 'translate',
   name: 'Translate',
   category: 'Central Dogma',
@@ -20,10 +18,5 @@ export const translateTool: Tool = {
     },
     { id: 'toStop', label: 'Stop at first stop codon', type: 'checkbox', default: false },
   ],
-  run: (input, options) =>
-    applyToRecords(
-      input,
-      (sequence) => translate(sequence, { code: options.code as GeneticCodeKey, toStop: options.toStop === true }),
-      'fasta',
-    ),
+  load: () => import('./translate.run'),
 };

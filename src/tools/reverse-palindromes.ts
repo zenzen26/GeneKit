@@ -1,8 +1,6 @@
-import { reversePalindromes } from '../core/motifs/palindromes';
-import { applyToRecords } from './applyToRecords';
-import type { Tool } from './types';
+import type { ToolInfo } from './types';
 
-export const reversePalindromesTool: Tool = {
+export const reversePalindromesTool: ToolInfo = {
   id: 'reverse-palindromes',
   name: 'Reverse Palindromes',
   category: 'Motifs',
@@ -14,18 +12,5 @@ export const reversePalindromesTool: Tool = {
     { id: 'minLength', label: 'Minimum Length', type: 'number', default: 4, min: 2, max: 100 },
     { id: 'maxLength', label: 'Maximum Length', type: 'number', default: 12, min: 2, max: 100 },
   ],
-  run: (input, options) => {
-    const min = Number(options.minLength);
-    const max = Number(options.maxLength);
-    if (min > max) throw new Error('Minimum Length cannot be larger than Maximum Length.');
-    return applyToRecords(
-      input,
-      (sequence) => {
-        const found = reversePalindromes(sequence, min, max);
-        if (found.length === 0) return 'No reverse palindromes.';
-        return ['Start\tLength\tSequence', ...found.map((p) => `${p.start}\t${p.length}\t${p.sequence}`)].join('\n');
-      },
-      'report',
-    );
-  },
+  load: () => import('./reverse-palindromes.run'),
 };

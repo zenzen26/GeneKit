@@ -1,8 +1,6 @@
-import { backTranscribe, transcribe } from '../core/sequence/strand';
-import { applyToRecords } from './applyToRecords';
-import type { Tool } from './types';
+import type { ToolInfo } from './types';
 
-export const transcribeTool: Tool = {
+export const transcribeTool: ToolInfo = {
   id: 'transcribe',
   name: 'Transcribe',
   category: 'Central Dogma',
@@ -21,6 +19,5 @@ export const transcribeTool: Tool = {
       default: 'dna-to-rna',
     },
   ],
-  run: (input, options) =>
-    applyToRecords(input, options.direction === 'rna-to-dna' ? backTranscribe : transcribe, 'fasta'),
+  load: () => import('./transcribe.run'),
 };

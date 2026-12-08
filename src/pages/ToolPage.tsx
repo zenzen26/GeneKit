@@ -6,7 +6,8 @@ import { Button } from '../components/ui/Button';
 import { formatInteger, formatSize } from '../lib/format';
 import { toResult, type ToolResult } from '../lib/toolResult';
 import { useToolJob } from '../lib/useToolJob';
-import { defaultOptions, runTool, type OptionDef, type OptionValue, type Tool } from '../tools/types';
+import { loadTool } from '../tools/catalog';
+import { defaultOptions, runTool, type OptionDef, type OptionValue, type ToolInfo } from '../tools/types';
 
 function OptionField({ option, value, onChange }: { option: OptionDef; value: OptionValue; onChange(value: OptionValue): void }) {
   const id = useId();
@@ -80,14 +81,14 @@ function OptionField({ option, value, onChange }: { option: OptionDef; value: Op
   );
 }
 
-export default function ToolPage({ tool }: { tool: Tool }) {
+export default function ToolPage({ tool }: { tool: ToolInfo }) {
   const sources = useInputSources();
   const [options, setOptions] = useState(() => defaultOptions(tool));
   const [result, setResult] = useState<{ result: ToolResult } | { error: string } | null>(null);
   const job = useToolJob();
   const { active } = sources;
 
-  function run() {
+  async function run() {
     if (!active || !hasInput(active)) return;
     if (active.kind === 'blob') {
       setResult(null);
@@ -96,7 +97,7 @@ export default function ToolPage({ tool }: { tool: Tool }) {
     }
     job.reset();
     try {
-      setResult({ result: toResult(runTool(tool, active.text, options)) });
+      setResult({ result: toResult(runTool(await loadTool(tool), active.text, options)) });
     } catch (error) {
       setResult({ error: error instanceof Error ? error.message : String(error) });
     }

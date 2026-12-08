@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { CATEGORIES, TOOLS } from '../tools/registry';
+import { CATEGORIES, TOOL_INFOS } from '../tools/catalog';
 import { ENTRIES, searchEntries } from '../tools/search';
 
 const CARD = 'block h-full rounded-md border border-rule bg-card p-4 transition-colors hover:border-ink';
@@ -65,7 +65,7 @@ export default function Home({ query, onQueryChange }: HomeProps) {
             <section key={category} className="mt-8" aria-labelledby={`cat-${category}`}>
               <h2 id={`cat-${category}`} className="text-sm font-semibold tracking-wider text-ink-soft uppercase">{category}</h2>
               <ul className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                {TOOLS.filter((tool) => tool.category === category).map((tool) => (
+                {TOOL_INFOS.filter((tool) => tool.category === category).map((tool) => (
                   <li key={tool.id}>
                     <a href={`#/tools/${tool.id}`} className={CARD}>
                       <span className="font-medium">{tool.name}</span>

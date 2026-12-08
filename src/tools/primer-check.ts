@@ -1,8 +1,6 @@
-import { checkPrimer } from '../core/stats/primerCheck';
-import { applyToRecords } from './applyToRecords';
-import type { Tool } from './types';
+import type { ToolInfo } from './types';
 
-export const primerCheckTool: Tool = {
+export const primerCheckTool: ToolInfo = {
   id: 'primer-check',
   name: 'Primer Check',
   category: 'Primers',
@@ -14,15 +12,5 @@ export const primerCheckTool: Tool = {
     { id: 'sodiumMm', label: 'Sodium (mM)', type: 'number', default: 50, min: 1, max: 2000 },
     { id: 'oligoNm', label: 'Oligo (nM)', type: 'number', default: 25, min: 1, max: 1000000 },
   ],
-  run: (input, options) =>
-    applyToRecords(
-      input,
-      (sequence) => {
-        const { checks } = checkPrimer(sequence, { sodiumMm: Number(options.sodiumMm), oligoNm: Number(options.oligoNm) });
-        const failed = checks.filter((check) => !check.ok).length;
-        const lines = checks.map(({ name, ok, detail }) => `${ok ? 'OK   ' : 'Check'}  ${name}: ${detail}`);
-        return [failed === 0 ? 'All checks passed.' : `${failed} of ${checks.length} checks need attention.`, ...lines].join('\n');
-      },
-      'report',
-    ),
+  load: () => import('./primer-check.run'),
 };

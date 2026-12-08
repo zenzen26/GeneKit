@@ -1,8 +1,6 @@
-import { findMotifApprox } from '../core/motifs/approxMotif';
-import { applyToRecords } from './applyToRecords';
-import type { Tool } from './types';
+import type { ToolInfo } from './types';
 
-export const findMotifTool: Tool = {
+export const findMotifTool: ToolInfo = {
   id: 'find-motif',
   name: 'Find Motif',
   category: 'Motifs',
@@ -15,17 +13,5 @@ export const findMotifTool: Tool = {
     { id: 'mismatches', label: 'Allowed mismatches', type: 'number', default: 0, min: 0, max: 10 },
     { id: 'bothStrands', label: 'Search both strands', type: 'checkbox', default: false },
   ],
-  run: (input, options) =>
-    applyToRecords(
-      input,
-      (sequence) => {
-        const hits = findMotifApprox(sequence, String(options.pattern), Number(options.mismatches), {
-          bothStrands: options.bothStrands === true,
-        });
-        if (hits.length === 0) return 'No matches.';
-        const rows = hits.map((h) => `${h.start}\t${h.end}\t${h.strand}\t${h.match}\t${h.mismatches}`);
-        return [`${hits.length} ${hits.length === 1 ? 'match' : 'matches'}`, 'Start\tEnd\tStrand\tMatch\tMismatches', ...rows].join('\n');
-      },
-      'report',
-    ),
+  load: () => import('./find-motif.run'),
 };

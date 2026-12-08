@@ -10,7 +10,7 @@ const AminoAcidLookupPage = lazy(() => import('./pages/LookupPage').then((m) => 
 const MtDnaPage = lazy(() => import('./pages/MtDnaPage'));
 const ToolPage = lazy(() => import('./pages/ToolPage'));
 const WorkflowsPage = lazy(() => import('./pages/WorkflowsPage'));
-import { getTool } from './tools/registry';
+import { getToolInfo } from './tools/catalog';
 
 function NotFound() {
   return (
@@ -27,7 +27,7 @@ function Page({ route, query, onQueryChange }: { route: string[]; query: string;
   const [section, id] = route;
   if (!section) return <Home query={query} onQueryChange={onQueryChange} />;
   if (section === 'tools') {
-    const tool = id ? getTool(id) : undefined;
+    const tool = id ? getToolInfo(id) : undefined;
     return tool ? <ToolPage key={tool.id} tool={tool} /> : <NotFound />;
   }
   if (section === 'file-check') return <FileCheckPage />;

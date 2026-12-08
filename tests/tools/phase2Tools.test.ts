@@ -453,7 +453,7 @@ describe('build-tree', () => {
   });
 
   it('feeds the Newick Info tool in a workflow', () => {
-    const results = runRecipe(PRESETS.find((p) => p.id === 'build-tree-describe')!.steps, fasta);
+    const results = runRecipe(PRESETS.find((p) => p.id === 'build-tree-describe')!.steps, fasta, getTool);
     expect(results[0].output).toMatch(/;$/);
     expect(results[1].output).toContain('Leaves: 4');
   });

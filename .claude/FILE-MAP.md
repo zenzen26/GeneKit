@@ -40,7 +40,8 @@ GeneKit/
 │   │
 │   ├── tools/                       One FILE per tool = metadata + run fn. Rendered by the generic ToolPage.
 │   │   ├── types.ts                 Tool/Option/Kind/Category types, defaultOptions, runTool (validates number options), kindsConnect.
-│   │   ├── registry.ts              The single list of tools + CATEGORIES + getTool().
+│   │   ├── catalog.ts               The single list of tools (metadata only) + CATEGORIES + getToolInfo() + loadTool(). Pages use this.
+│   │   ├── registry.ts              Every tool with its code (TOOLS, getTool) for the worker and tests.
 │   │   ├── applyToRecords.ts        applyToRecords (per-sequence fn over text/FASTA), readRecords, readFastaRecords (require N FASTA records), flatMapRecords.
 │   │   ├── search.ts                ENTRIES (tools + pages) and searchEntries (ranked, every word must match); used by the sidebar and Home.
 │   │   └── <tool-id>.ts             clean-sequence, sequence-info, reverse-complement, transcribe, translate, six-frame, orf-finder, splice-introns,
@@ -81,7 +82,7 @@ GeneKit/
 
 | I want to… | Go to |
 |---|---|
-| Add a new tool | Logic in `src/core/<area>/` (if new) → `src/tools/<tool-id>.ts` → add to `TOOLS` in `src/tools/registry.ts` → fixtures in `scripts/generate-fixtures.py` + a test |
+| Add a new tool | Logic in `src/core/<area>/` (if new) → `src/tools/<tool-id>.ts` (metadata + `load`) and `src/tools/<tool-id>.run.ts` (`run`) → add to `TOOL_INFOS` in `src/tools/catalog.ts` and `RUNS` in `src/tools/registry.ts` → fixtures in `scripts/generate-fixtures.py` + a test |
 | Fix tool logic | `src/core/<area>/` (never in a component) |
 | Change a tool's options or description | `src/tools/<tool-id>.ts` |
 | Change how tool pages render options/results | `src/pages/ToolPage.tsx` |
@@ -112,7 +113,7 @@ GeneKit/
 ## Placement rules
 
 - **Logic in `core/`, never in components.** `core/` has no React or DOM imports, so it can run in tests, Workers and a future CLI.
-- **One tool = one file** under `tools/` plus one entry in `registry.ts`. The generic `ToolPage` renders it from metadata; add a custom page only if a tool truly needs one. Tools don't import each other; shared logic goes in `core/`.
+- **One tool = two files** under `tools/`: `<id>.ts` holds the metadata and `load()`, `<id>.run.ts` holds `run`, so pages download a tool's code only when it runs. Register it in `catalog.ts` and `registry.ts`. The generic `ToolPage` renders it from metadata; add a custom page only if a tool truly needs one. Tools don't import each other; shared logic goes in `core/`.
 - **Search before you create** (see `.claude/code-rules.md`): reuse an existing `core/` function or `components/` primitive first.
 - **Every `core/` function with a reference tool has a fixture-based test.** Where GeneKit deliberately differs from Biopython, the test says so (e.g. mixed T/U throws; RNA auto-detect needs a U).
 - **Data tables are data, not code**: plain typed objects in `core/tables/`.

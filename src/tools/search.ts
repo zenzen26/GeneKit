@@ -1,4 +1,4 @@
-import { TOOLS } from './registry';
+import { TOOL_INFOS } from './catalog';
 
 export interface Entry {
   id: string;
@@ -17,7 +17,7 @@ export const PAGE_ENTRIES: readonly Entry[] = [
 ];
 
 export const ENTRIES: readonly Entry[] = [
-  ...TOOLS.map((tool) => ({ id: tool.id, name: tool.name, description: tool.description, href: `#/tools/${tool.id}`, group: tool.category })),
+  ...TOOL_INFOS.map((tool) => ({ id: tool.id, name: tool.name, description: tool.description, href: `#/tools/${tool.id}`, group: tool.category })),
   ...PAGE_ENTRIES,
 ];
 

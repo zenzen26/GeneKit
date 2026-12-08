@@ -47,7 +47,7 @@ export async function runJob(job: Job, file: Blob, onProgress?: Progress, onRunn
       if (!tool) return { ok: false, message: `Unknown tool "${job.toolId}".` };
       return { ok: true, inputChars: text.length, outputs: [asOutput(job.toolId, runTool(tool, text, job.options))] };
     }
-    const results = runRecipe(job.steps, text);
+    const results = runRecipe(job.steps, text, getTool);
     return { ok: true, inputChars: text.length, outputs: results.map((result) => asOutput(result.toolId, result.output)) };
   } catch (error) {
     if (error instanceof RecipeError) return { ok: false, message: `Step ${error.stepIndex + 1}: ${error.message}` };

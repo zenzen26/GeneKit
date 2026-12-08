@@ -1,9 +1,7 @@
-import { GENETIC_CODES, type GeneticCodeKey } from '../core/tables/codons';
-import { sixFrame } from '../core/translate/sixFrame';
-import { applyToRecords } from './applyToRecords';
-import type { Tool } from './types';
+import type { ToolInfo } from './types';
+import { GENETIC_CODES } from '../core/tables/codons';
 
-export const sixFrameTool: Tool = {
+export const sixFrameTool: ToolInfo = {
   id: 'six-frame',
   maxTextChars: 20 * 1024 * 1024,
   name: 'Six-Frame Translation',
@@ -20,13 +18,5 @@ export const sixFrameTool: Tool = {
       default: 'standard',
     },
   ],
-  run: (input, options) =>
-    applyToRecords(
-      input,
-      (sequence) =>
-        sixFrame(sequence, options.code as GeneticCodeKey)
-          .map(({ frame, protein }) => `Frame ${frame > 0 ? '+' : ''}${frame}: ${protein || '(too short)'}`)
-          .join('\n'),
-      'report',
-    ),
+  load: () => import('./six-frame.run'),
 };

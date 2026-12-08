@@ -214,7 +214,6 @@ engineering, not science.
 
 ### Pending
 - ~~Add a licence~~ — done (MIT).
-- Optional: split each tool's metadata from its code so tool code loads on demand (about 25 kB gzipped is still in the main bundle).
 - Optional: measure peak memory for the remaining tools and set `maxTextChars` where needed.
 - Optional: record-by-record streaming for the biggest files.
 - Gap: no automated UI component tests.

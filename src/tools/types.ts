@@ -12,7 +12,10 @@ export type Options = Record<string, OptionValue>;
 
 export type Category = 'Sequence' | 'Central Dogma' | 'Motifs' | 'Alignment' | 'Primers' | 'Phylogeny' | 'Genetics' | 'Formats';
 
-export interface Tool {
+export type ToolRun = (input: string, options: Options) => string;
+
+/** What the menus, search and option forms need. The code that does the work loads separately, with `load`. */
+export interface ToolInfo {
   id: string;
   name: string;
   category: Category;
@@ -23,14 +26,19 @@ export interface Tool {
   fixedWidth?: boolean;
   /** Longest input, in characters, this tool can handle. Set it for tools that use a lot of memory for their size. */
   maxTextChars?: number;
-  run(input: string, options: Options): string;
+  /** Loads the tool's code (its own chunk, so pages that only list tools never download it). */
+  load(): Promise<{ run: ToolRun }>;
 }
 
-export function defaultOptions(tool: Tool): Options {
+export interface Tool extends ToolInfo {
+  run: ToolRun;
+}
+
+export function defaultOptions(tool: ToolInfo): Options {
   return Object.fromEntries((tool.options ?? []).map((o) => [o.id, o.default]));
 }
 
-function checkNumbers(tool: Tool, options: Options): void {
+function checkNumbers(tool: ToolInfo, options: Options): void {
   for (const option of tool.options ?? []) {
     if (option.type !== 'number') continue;
     const value = Number(options[option.id]);

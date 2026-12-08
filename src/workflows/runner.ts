@@ -1,5 +1,5 @@
-import { getTool } from '../tools/registry';
-import { kindsConnect, runTool, type Options } from '../tools/types';
+import { getToolInfo } from '../tools/catalog';
+import { kindsConnect, runTool, type Options, type Tool } from '../tools/types';
 
 export interface Step {
   toolId: string;
@@ -30,16 +30,17 @@ export class RecipeError extends Error {
 export function checkSteps(steps: readonly Step[]): void {
   if (steps.length === 0) throw new RecipeError(0, 'A recipe needs at least one step.');
   steps.forEach((step, i) => {
-    const tool = getTool(step.toolId);
+    const tool = getToolInfo(step.toolId);
     if (!tool) throw new RecipeError(i, `Unknown tool "${step.toolId}".`);
-    const previous = i > 0 ? getTool(steps[i - 1].toolId) : undefined;
+    const previous = i > 0 ? getToolInfo(steps[i - 1].toolId) : undefined;
     if (previous && !kindsConnect(previous.output, tool.input)) {
       throw new RecipeError(i, `${tool.name} needs ${tool.input} input, but ${previous.name} outputs ${previous.output}.`);
     }
   });
 }
 
-export function runRecipe(steps: readonly Step[], input: string): StepResult[] {
+/** Runs the steps in order. `getTool` gives each step's tool with its code: the registry in the worker, or tools loaded with loadTool. */
+export function runRecipe(steps: readonly Step[], input: string, getTool: (id: string) => Tool | undefined): StepResult[] {
   checkSteps(steps);
   const results: StepResult[] = [];
   let current = input;

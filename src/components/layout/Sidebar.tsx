@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { ABOUT_SECTIONS } from '../../pages/aboutSections';
-import { CATEGORIES, TOOLS } from '../../tools/registry';
+import { CATEGORIES, TOOL_INFOS } from '../../tools/catalog';
 import { ENTRIES, searchEntries, type Entry } from '../../tools/search';
 import { Version } from './Version';
 
@@ -131,7 +131,7 @@ export function Sidebar({ route, query, onQueryChange }: SidebarProps) {
             <NavLink href="#/" active={!section} onNavigate={close}>Home</NavLink>
             {CATEGORIES.map((category) => (
               <Group key={category} heading={category}>
-                {TOOLS.filter((tool) => tool.category === category).map((tool) => (
+                {TOOL_INFOS.filter((tool) => tool.category === category).map((tool) => (
                   <NavLink key={tool.id} href={`#/tools/${tool.id}`} active={section === 'tools' && id === tool.id} onNavigate={close}>
                     {tool.name}
                   </NavLink>
