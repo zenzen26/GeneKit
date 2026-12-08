@@ -6,6 +6,7 @@ import { createFastqStats, type FastqStats } from '../core/stats/fastqStats';
 import { createVcfReader, type VcfRecord } from '../core/parse/vcf';
 import { recordType } from '../core/variants/classify';
 import { createVcfSummary, type VcfSummary } from '../core/variants/summary';
+import { errorMessage } from '../lib/errorMessage';
 
 export interface ScanProblem {
   message: string;
@@ -102,7 +103,7 @@ async function detect(lines: AsyncGenerator<string>) {
 
 function describeProblem(error: unknown, gzip: boolean): ScanProblem {
   if (error instanceof FormatError) return { message: error.message, line: error.line };
-  const detail = error instanceof Error ? error.message : String(error);
+  const detail = errorMessage(error);
   return {
     message: gzip
       ? `The gzip data could not be read (${detail}). The file may be corrupted or cut short.`

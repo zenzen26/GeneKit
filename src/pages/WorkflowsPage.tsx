@@ -6,6 +6,7 @@ import { Button } from '../components/ui/Button';
 import { formatSize } from '../lib/format';
 import { toResult, type ToolResult } from '../lib/toolResult';
 import { useToolJob } from '../lib/useToolJob';
+import { errorMessage } from '../lib/errorMessage';
 import { getToolInfo, loadTool } from '../tools/catalog';
 import type { Tool } from '../tools/types';
 import { PRESETS } from '../workflows/presets';
@@ -41,7 +42,7 @@ function RecipeRunner({ recipe }: { recipe: Recipe }) {
       setError('');
     } catch (e) {
       setResults([]);
-      setError(e instanceof RecipeError ? `Step ${e.stepIndex + 1}: ${e.message}` : String(e));
+      setError(e instanceof RecipeError ? `Step ${e.stepIndex + 1}: ${e.message}` : errorMessage(e));
     }
   }
 

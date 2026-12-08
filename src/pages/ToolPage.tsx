@@ -8,6 +8,7 @@ import { toResult, type ToolResult } from '../lib/toolResult';
 import { useToolJob } from '../lib/useToolJob';
 import { loadTool } from '../tools/catalog';
 import { defaultOptions, runTool, type OptionDef, type OptionValue, type ToolInfo } from '../tools/types';
+import { errorMessage } from '../lib/errorMessage';
 
 function OptionField({ option, value, onChange }: { option: OptionDef; value: OptionValue; onChange(value: OptionValue): void }) {
   const id = useId();
@@ -99,7 +100,7 @@ export default function ToolPage({ tool }: { tool: ToolInfo }) {
     try {
       setResult({ result: toResult(runTool(await loadTool(tool), active.text, options)) });
     } catch (error) {
-      setResult({ error: error instanceof Error ? error.message : String(error) });
+      setResult({ error: errorMessage(error) });
     }
   }
 

@@ -1,4 +1,5 @@
 import { previewFile, scanStats, type PreviewOutcome, type StatsOutcome } from './scan';
+import { errorMessage } from '../lib/errorMessage';
 
 export type WorkerRequest = { file: File; mode: 'stats' } | { file: File; mode: 'preview'; count: number };
 
@@ -22,6 +23,6 @@ scope.onmessage = async ({ data }) => {
       scope.postMessage({ type: 'preview', outcome: await previewFile(data.file, data.count) });
     }
   } catch (error) {
-    scope.postMessage({ type: 'error', message: error instanceof Error ? error.message : String(error) });
+    scope.postMessage({ type: 'error', message: errorMessage(error) });
   }
 };

@@ -9,6 +9,7 @@ import { EXAMPLE_VCF } from '../core/mtdna/example';
 import { openLines } from '../core/parse/openLines';
 import { fractionBand, summarise, variantsToTsv, type FractionBand } from '../core/mtdna/summary';
 import { formatInteger, formatPercent, formatSize } from '../lib/format';
+import { errorMessage } from '../lib/errorMessage';
 
 const BANDS: FractionBand[] = ['homoplasmic', 'heteroplasmic', 'low-level', 'unknown'];
 const STATUSES: ComparisonStatus[] = ['changed', 'only-first', 'only-second', 'shared'];
@@ -140,7 +141,7 @@ export default function MtDnaPage() {
       setCompareWith(add ? (after[before.length] ?? carry(compareWith)) : '');
       setSelectedKey(null);
     } catch (problem) {
-      setError(problem instanceof Error ? problem.message : String(problem));
+      setError(errorMessage(problem));
     } finally {
       setBusy(false);
     }
@@ -152,7 +153,7 @@ export default function MtDnaPage() {
       const { lines } = await openLines(file);
       await accept(file.name, file.size, lines, add);
     } catch (problem) {
-      setError(problem instanceof Error ? problem.message : String(problem));
+      setError(errorMessage(problem));
     }
   }
 

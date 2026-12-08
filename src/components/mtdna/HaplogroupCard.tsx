@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { MtVariant } from '../../core/mtdna/calls';
 import { buildPhylotree, classify, profileFromVariants, PROFILE_FROM, type Classification, type Phylotree } from '../../core/mtdna/haplogroup';
+import { errorMessage } from '../../lib/errorMessage';
 
 /** Haplogrep warns at this quality or below. */
 export const QUALITY_WARNING = 0.9;
@@ -21,7 +22,7 @@ export function usePhylotree(enabled: boolean) {
     let live = true;
     loadTree().then(
       (loaded) => live && setTree(loaded),
-      (problem: unknown) => live && setError(problem instanceof Error ? problem.message : String(problem)),
+      (problem: unknown) => live && setError(errorMessage(problem)),
     );
     return () => {
       live = false;

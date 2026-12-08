@@ -1,5 +1,6 @@
 import { getToolInfo } from '../tools/catalog';
 import { kindsConnect, runTool, type Options, type Tool } from '../tools/types';
+import { errorMessage } from '../lib/errorMessage';
 
 export interface Step {
   toolId: string;
@@ -48,7 +49,7 @@ export function runRecipe(steps: readonly Step[], input: string, getTool: (id: s
     try {
       current = runTool(getTool(step.toolId)!, current, step.options);
     } catch (error) {
-      throw new RecipeError(i, error instanceof Error ? error.message : String(error));
+      throw new RecipeError(i, errorMessage(error));
     }
     results.push({ toolId: step.toolId, output: current });
   });

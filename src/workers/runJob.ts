@@ -5,6 +5,7 @@ import { getTool } from '../tools/registry';
 import { runTool, type Options } from '../tools/types';
 import { RecipeError, runRecipe, type Step } from '../workflows/runner';
 import { streamTool } from './streamTool';
+import { errorMessage } from '../lib/errorMessage';
 
 export type Job = { kind: 'tool'; toolId: string; options: Options } | { kind: 'recipe'; steps: readonly Step[] };
 
@@ -90,6 +91,6 @@ export async function runJob(job: Job, file: Blob, onProgress?: Progress, onRunn
     return { ok: true, inputChars: text.length, outputs: results.map((result) => asOutput(result.toolId, result.output)) };
   } catch (error) {
     if (error instanceof RecipeError) return { ok: false, message: `Step ${error.stepIndex + 1}: ${error.message}` };
-    return { ok: false, message: error instanceof Error ? error.message : String(error) };
+    return { ok: false, message: errorMessage(error) };
   }
 }

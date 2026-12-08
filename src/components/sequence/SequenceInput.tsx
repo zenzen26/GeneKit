@@ -5,6 +5,7 @@ import { formatSize } from '../../lib/format';
 import { MAX_LARGE_FILE_BYTES } from '../../lib/limits';
 import { Button } from '../ui/Button';
 import type { InputMode, InputSources, LoadedInput } from './useInputSources';
+import { errorMessage } from '../../lib/errorMessage';
 
 const MODES: readonly { mode: InputMode; label: string }[] = [
   { mode: 'paste', label: 'Paste' },
@@ -72,7 +73,7 @@ export function SequenceInput({ sources, onRun }: SequenceInputProps) {
       setFile(await toLoaded(chosen.name, chosen));
       setMode('file');
     } catch (error) {
-      setMessage(`${chosen.name} could not be read: ${error instanceof Error ? error.message : String(error)}`);
+      setMessage(`${chosen.name} could not be read: ${errorMessage(error)}`);
     }
   }
 
@@ -83,7 +84,7 @@ export function SequenceInput({ sources, onRun }: SequenceInputProps) {
     try {
       setFetched(await toLoaded(nameFromUrl(url), await fetchBlobWithLimit(url, MAX_LARGE_FILE_BYTES)));
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : String(error));
+      setMessage(errorMessage(error));
     } finally {
       setFetching(false);
     }
