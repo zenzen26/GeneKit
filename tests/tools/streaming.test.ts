@@ -36,13 +36,18 @@ async function streamed(tool: Tool, text: string, options: Options, batchChars: 
   return output;
 }
 
-const OPTIONS: Record<string, Options> = { 'find-motif': { pattern: 'ATG', mismatches: 1, bothStrands: true }, 'orf-finder': { minLength: 5 } };
+const OPTIONS: Record<string, Options> = {
+  'find-motif': { pattern: 'ATG', mismatches: 1, bothStrands: true },
+  'orf-finder': { minLength: 5 },
+  // Every step that depends on earlier records (duplicates, sampling, first N) is on; tests/tools/filterRecords.test.ts covers more.
+  'filter-records': { minLength: 20, pattern: 'sample', unique: true, fraction: 0.7, seed: 5, first: 25 },
+};
 const streaming = TOOLS.filter((tool) => tool.stream);
 
 describe('tools that run record by record', () => {
   it('include the per-sequence tools', () => {
     expect(streaming.map((tool) => tool.id).sort()).toEqual([
-      'clean-sequence', 'find-motif', 'kmer-counts', 'orf-finder', 'protein-mass', 'restriction-sites',
+      'clean-sequence', 'filter-records', 'find-motif', 'kmer-counts', 'orf-finder', 'protein-mass', 'restriction-sites',
       'reverse-complement', 'reverse-palindromes', 'reverse-translate', 'sequence-info', 'six-frame', 'transcribe', 'translate',
     ]);
   });

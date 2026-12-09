@@ -1,4 +1,4 @@
-import { runTool, type Options, type Tool } from '../tools/types';
+import { defaultOptions, runTool, type Options, type Tool } from '../tools/types';
 
 /** Text handed to a tool at a time. Small enough to keep memory flat, large enough that per-call overhead is negligible. */
 export const BATCH_CHARS = 8 * 1024 * 1024;
@@ -21,9 +21,11 @@ export async function streamTool(
   options: Options,
   emit: (text: string) => void,
   limits: StreamLimits,
-): Promise<{ inputChars: number }> {
+): Promise<{ inputChars: number; note?: string }> {
   const stream = tool.stream;
   if (!stream) throw new Error(`${tool.name} cannot run record by record.`);
+  const runner = tool.startStream?.({ ...defaultOptions(tool), ...options });
+  const batchTool: Tool = runner ? { ...tool, runBatch: (batch) => runner.run(batch) } : tool;
   const batchChars = Math.min(limits.batchChars ?? BATCH_CHARS, tool.maxTextChars ?? Infinity);
   const tooLong = () =>
     new Error(`One sequence in this file is longer than ${Math.round(limits.maxRecordChars / 1024 / 1024)} MB, which ${tool.name} cannot hold at once. Split it first.`);
@@ -36,7 +38,7 @@ export async function streamTool(
 
   const process = (batch: string) => {
     if (!batch.trim()) return;
-    const output = runTool(tool, batch, options, true);
+    const output = runTool(batchTool, batch, options, true);
     if (!output) return;
     emit(emitted ? stream.separator + output : output);
     emitted = true;
@@ -73,5 +75,5 @@ export async function streamTool(
   }
   process(buffer);
   if (!emitted && stream.emptyMessage) throw new Error(stream.emptyMessage);
-  return { inputChars };
+  return { inputChars, note: runner?.note() };
 }

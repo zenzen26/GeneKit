@@ -36,6 +36,15 @@ export type Category = 'Sequence' | 'Central Dogma' | 'Motifs' | 'Alignment' | '
 
 export type ToolRun = (input: string, options: Options) => string;
 
+/** Runs a file a batch of records at a time, remembering earlier batches (for tools such as Filter Sequences). */
+export interface BatchRunner {
+  run(batch: string): string;
+  /** One line about the whole run, shown beside the result, such as how many records were kept. */
+  note(): string;
+}
+
+export type StartStream = (options: Options) => BatchRunner;
+
 /** What the menus, search and option forms need. The code that does the work loads separately, with `load`. */
 export interface ToolInfo {
   id: string;
@@ -49,19 +58,22 @@ export interface ToolInfo {
   /** Longest input, in characters, this tool can handle. Set it for tools that use a lot of memory for their size. */
   maxTextChars?: number;
   /**
-   * Set when the tool treats each FASTA record on its own, so a big file can run a batch of records at a time:
-   * the output for the whole file equals the batch outputs joined by `separator` (tests/tools/streaming.test.ts
-   * checks this for every tool that sets it). `emptyMessage` is the error for a file with no output at all.
+   * Set when a big file can run a batch of FASTA records at a time: the output for the whole file equals the batch
+   * outputs joined by `separator` (tests/tools/streaming.test.ts checks this for every tool that sets it). Tools that
+   * treat each record on its own need nothing more; tools whose records depend on earlier ones export `startStream`.
+   * `emptyMessage` is the error for a file with no output at all.
    */
   stream?: { separator: string; emptyMessage?: string };
   /** Loads the tool's code (its own chunk, so pages that only list tools never download it). */
-  load(): Promise<{ run: ToolRun; runBatch?: ToolRun }>;
+  load(): Promise<{ run: ToolRun; runBatch?: ToolRun; startStream?: StartStream }>;
 }
 
 export interface Tool extends ToolInfo {
   run: ToolRun;
   /** For streaming: like `run`, but may return '' for a batch with nothing to report instead of throwing. */
   runBatch?: ToolRun;
+  /** For streaming with state carried from batch to batch; used instead of `runBatch`. */
+  startStream?: StartStream;
 }
 
 export function defaultOptions(tool: ToolInfo): Options {
