@@ -16,7 +16,7 @@ GeneKit/
 ├── .oxlintrc.json                   oxlint config (React hooks, jsx-a11y, Vitest rules). `npm run lint` must be clean.
 ├── .gitattributes                   LF line endings for all text files.
 ├── index.html                       Vite entry; 🧬 favicon.
-├── vite.config.ts                   `base: '/GeneKit/'`, dev server ignores .claude/, Vitest config.
+├── vite.config.ts                   `base: '/GeneKit/'`, Content-Security-Policy meta tag (build only), dev server ignores .claude/, Vitest config.
 │
 ├── src/
 │   ├── main.tsx                     React mount; imports fonts + styles/index.css.

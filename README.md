@@ -36,7 +36,7 @@ Input can be pasted, loaded from a file (plain or gzipped, including bgzip), dra
 
 ## Privacy
 
-Everything runs locally in your browser. Sequences and files are never uploaded. The exceptions are the optional From URL and NCBI fetches, which ask that site (or NCBI) for the file, so it sees the request. The last five files you load are kept in your browser's own storage (IndexedDB) so you can pick them again; they stay on your computer, and Settings → Local Files removes them.
+Everything runs locally in your browser. Sequences and files are never uploaded. The exceptions are the optional From URL and NCBI fetches, which ask that site (or NCBI) for the file, so it sees the request. The last five files you load are kept in your browser's own storage (IndexedDB) so you can pick them again; they stay on your computer, and Settings → Local Files removes them. A fetched file's address is kept without the part after "?" or "#", so access tokens in a link are not saved. The built site carries a Content-Security-Policy that lets only GeneKit's own scripts run, and lets fetches go only to https sites.
 
 ## How results are checked
 
