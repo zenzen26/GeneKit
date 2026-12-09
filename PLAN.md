@@ -156,7 +156,7 @@ engineering, not science.
 - [x] **Hosting** — GitHub Pages (`github.com/zenzen26/GeneKit`), `base: '/GeneKit/'`
 - [x] **GitHub Pages + Actions deploy** — enabled and running (confirmed by the user)
 - [x] **Logo** — 🧬 emoji for now
-- [ ] Packaging — PyPI / npm; CLI yes/no (deferred)
+- [x] No command-line version or installable package (owner decision 2026-12-09): GeneKit stays browser-only, because needing to install a program defeats its purpose
 - [x] Licence — MIT (`LICENSE`)
 
 ## Phase 1 notes (done)
