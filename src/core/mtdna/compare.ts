@@ -1,9 +1,17 @@
+import { fisherExact } from '../stats/fisher';
 import type { MtVariant } from './calls';
+import { normalizeAllele } from './normalize';
 
 export type ComparisonStatus = 'shared' | 'changed' | 'only-first' | 'only-second';
 
 /** A change in allele fraction of at least this much (10 percentage points) counts as a changed level by default. */
 export const DEFAULT_CHANGE_FROM = 0.1;
+
+/**
+ * When both samples give a read depth, a change also has to be unlikely to be sampling noise: Fisher's exact test on
+ * the alt and ref read counts must give p below this. At 30 reads a 15-point shift is noise; at 3,000 it is not.
+ */
+export const CHANGE_P_VALUE = 0.01;
 
 export interface MtComparison {
   key: string;
@@ -21,10 +29,24 @@ export interface MtComparison {
    * mean too few reads or a level below the caller's cut-off. Null when either fraction is not given.
    */
   change: number | null;
+  /** Fisher's exact test of the two samples' read counts; null when either depth or fraction is unknown. */
+  pValue: number | null;
   status: ComparisonStatus;
 }
 
-const keyOf = (variant: MtVariant) => `${variant.position}:${variant.ref.toUpperCase()}>${variant.alt.toUpperCase()}`;
+/** Matches on the left-aligned allele, so an indel written differently in the two files still pairs up. */
+const keyOf = (variant: MtVariant) => {
+  const { position, ref, alt } = normalizeAllele(variant);
+  return `${position}:${ref}>${alt}`;
+};
+
+/** Fisher's exact test on alt/ref read counts reconstructed from fraction × depth. */
+function changePValue(one: MtVariant, two: MtVariant): number | null {
+  if (one.alleleFraction === null || two.alleleFraction === null || !one.depth || !two.depth) return null;
+  const altOne = Math.round(one.alleleFraction * one.depth);
+  const altTwo = Math.round(two.alleleFraction * two.depth);
+  return fisherExact(altOne, one.depth - altOne, altTwo, two.depth - altTwo);
+}
 
 function byKey(variants: readonly MtVariant[]) {
   const map = new Map<string, MtVariant>();
@@ -45,7 +67,9 @@ export function compareSamples(first: readonly MtVariant[], second: readonly MtV
     const fractionOne = one ? one.alleleFraction : 0;
     const fractionTwo = two ? two.alleleFraction : 0;
     const change = fractionOne === null || fractionTwo === null ? null : fractionTwo - fractionOne;
-    const status: ComparisonStatus = !two ? 'only-first' : !one ? 'only-second' : change !== null && Math.abs(change) >= changeFrom - 1e-9 ? 'changed' : 'shared';
+    const pValue = one && two ? changePValue(one, two) : null;
+    const bigEnough = change !== null && Math.abs(change) >= changeFrom - 1e-9;
+    const status: ComparisonStatus = !two ? 'only-first' : !one ? 'only-second' : bigEnough && (pValue === null || pValue < CHANGE_P_VALUE) ? 'changed' : 'shared';
     rows.push({
       key,
       position: either.position,
@@ -58,6 +82,7 @@ export function compareSamples(first: readonly MtVariant[], second: readonly MtV
       first: one,
       second: two,
       change,
+      pValue,
       status,
     });
   }

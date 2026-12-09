@@ -279,9 +279,32 @@ describe('comparing two samples', () => {
 
   it('counts a change of exactly the threshold as changed, and respects a custom threshold', async () => {
     const { compareSamples } = await import('../../src/core/mtdna/compare');
-    expect(compareSamples([variant(3243, 0.2)], [variant(3243, 0.3)])[0].status).toBe('changed');
-    expect(compareSamples([variant(3243, 0.2)], [variant(3243, 0.29)])[0].status).toBe('shared');
-    expect(compareSamples([variant(3243, 0.2)], [variant(3243, 0.25)], 0.05)[0].status).toBe('changed');
+    // Deep coverage, so only the size of the change decides.
+    const deep = (position: number, fraction: number) => ({ ...variant(position, fraction), depth: 20_000 });
+    expect(compareSamples([deep(3243, 0.2)], [deep(3243, 0.3)])[0].status).toBe('changed');
+    expect(compareSamples([deep(3243, 0.2)], [deep(3243, 0.29)])[0].status).toBe('shared');
+    expect(compareSamples([deep(3243, 0.2)], [deep(3243, 0.25)], 0.05)[0].status).toBe('changed');
+  });
+
+  it('needs a change to be beyond sampling noise when read depths are known', async () => {
+    const { compareSamples } = await import('../../src/core/mtdna/compare');
+    const at = (fraction: number, depth: number | null) => ({ ...variant(3243, fraction), depth });
+    const shallow = compareSamples([at(0.2, 30)], [at(0.4, 30)])[0];
+    expect(shallow).toMatchObject({ status: 'shared' });
+    expect(shallow.pValue).toBeGreaterThan(0.01);
+    const deep = compareSamples([at(0.2, 3000)], [at(0.4, 3000)])[0];
+    expect(deep).toMatchObject({ status: 'changed' });
+    expect(deep.pValue).toBeLessThan(1e-50);
+    // Without depths only the size of the change can be judged.
+    expect(compareSamples([at(0.2, null)], [at(0.4, null)])[0]).toMatchObject({ status: 'changed', pValue: null });
+  });
+
+  it('pairs an indel written at different places in a repeat', async () => {
+    const { compareSamples } = await import('../../src/core/mtdna/compare');
+    const insertion = (position: number) => annotateCall({ sample: 's', position, ref: RCRS_SEQUENCE[position - 1], alt: `${RCRS_SEQUENCE[position - 1]}C`, alleleFraction: 0.9, depth: null, filter: 'PASS' });
+    const rows = compareSamples([insertion(309)], [insertion(303)]);
+    expect(rows).toHaveLength(1);
+    expect(rows[0].status).toBe('shared');
   });
 
   it('keeps different alleles at one position apart and leaves the change unknown without fractions', async () => {
@@ -336,5 +359,30 @@ describe('merging files', () => {
     ]);
     expect(merged.samples).toEqual(['S1 (a.vcf)', 'S1 (a.vcf) 2']);
     expect(new Set(merged.calls.map((call) => call.sample)).size).toBe(2);
+  });
+});
+
+describe('where the allele fraction comes from', () => {
+  const header = (samples: string) => [
+    '##fileformat=VCFv4.2',
+    '##INFO=<ID=AF,Number=A,Type=Float,Description="Allele frequency">',
+    '##INFO=<ID=DP,Number=1,Type=Integer,Description="Total depth">',
+    '##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">',
+    '##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allele depths">',
+    `#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\t${samples}`,
+  ];
+
+  it('never reads a multi-sample file’s INFO AF (a cohort frequency) as one sample’s heteroplasmy', async () => {
+    // 1000 Genomes style: haploid genotypes, INFO AF = how many people carry it.
+    const set = await readMtCalls([...header('A\tB'), 'chrM\t73\t.\tA\tG\t.\tPASS\tAF=0.5;DP=4000\tGT\t1\t0']);
+    expect(set.calls).toHaveLength(1);
+    expect(set.calls[0]).toMatchObject({ sample: 'A', alleleFraction: 1, depth: null });
+  });
+
+  it('prefers the sample’s own allele depths over INFO, and still reads INFO in a single-sample file', async () => {
+    const both = await readMtCalls([...header('A\tB'), 'chrM\t3243\t.\tA\tG\t.\tPASS\tAF=0.5\tGT:AD\t0/1:70,30\t0/1:40,60']);
+    expect(both.calls.map((call) => call.alleleFraction)).toEqual([0.3, 0.6]);
+    const single = await readMtCalls([...header('A'), 'chrM\t3243\t.\tA\tG\t.\tPASS\tAF=0.25;DP=900\tGT\t0/1']);
+    expect(single.calls[0]).toMatchObject({ alleleFraction: 0.25, depth: 900 });
   });
 });

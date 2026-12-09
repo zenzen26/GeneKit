@@ -48,19 +48,29 @@ function pick(value: VcfValue | undefined, altIndex: number, onlyAlt: boolean): 
   return altIndex === 0 || onlyAlt ? number(value) : null;
 }
 
-function alleleFractionFor(record: VcfRecord, call: Record<string, VcfValue> | undefined, altIndex: number, onlyAlt: boolean): number | null {
-  const sources = call ? [call, record.info] : [record.info];
-  for (const source of sources) {
+/**
+ * The sample's own allele fraction: FORMAT AF/VAF/HF, else its allele depths (FORMAT AD). INFO is read only when
+ * `infoIsSample` (a VCF with at most one sample): in a multi-sample VCF, INFO AF is the cohort's allele frequency and
+ * INFO DP the summed depth, not this sample's, and reading them would show a homoplasmic call as heteroplasmic.
+ */
+function alleleFractionFor(record: VcfRecord, call: Record<string, VcfValue> | undefined, altIndex: number, onlyAlt: boolean, infoIsSample: boolean): number | null {
+  if (call) {
     for (const key of FRACTION_KEYS) {
-      const fraction = pick(source[key], altIndex, onlyAlt);
+      const fraction = pick(call[key], altIndex, onlyAlt);
       if (fraction !== null) return fraction;
     }
+    const depths = call.AD;
+    if (Array.isArray(depths)) {
+      const counts = depths.map((count) => number(count ?? undefined) ?? 0);
+      const total = counts.reduce((sum, count) => sum + count, 0);
+      if (total > 0 && counts[altIndex + 1] !== undefined) return counts[altIndex + 1] / total;
+    }
   }
-  const depths = call?.AD;
-  if (Array.isArray(depths)) {
-    const counts = depths.map((count) => number(count ?? undefined) ?? 0);
-    const total = counts.reduce((sum, count) => sum + count, 0);
-    if (total > 0 && counts[altIndex + 1] !== undefined) return counts[altIndex + 1] / total;
+  if (infoIsSample) {
+    for (const key of FRACTION_KEYS) {
+      const fraction = pick(record.info[key], altIndex, onlyAlt);
+      if (fraction !== null) return fraction;
+    }
   }
   return null;
 }
@@ -76,13 +86,15 @@ function carriedAlts(genotype: VcfValue | undefined): Set<number> | null {
   return carried;
 }
 
-function depthFor(record: VcfRecord, call: Record<string, VcfValue> | undefined): number | null {
-  return number(call?.DP) ?? number(record.info.DP);
+/** The sample's read depth: FORMAT DP, else INFO DP when the file has at most one sample (see alleleFractionFor). */
+function depthFor(record: VcfRecord, call: Record<string, VcfValue> | undefined, infoIsSample: boolean): number | null {
+  return number(call?.DP) ?? (infoIsSample ? number(record.info.DP) : null);
 }
 
 function callsFromRecord(record: VcfRecord, header: VcfHeader): MtCall[] {
   const calls: MtCall[] = [];
   const names = header.samples.length > 0 ? header.samples : [''];
+  const infoIsSample = header.samples.length <= 1;
   record.alt.forEach((alt, altIndex) => {
     if (alt.startsWith('<') || alt === '*') return;
     for (const name of names) {
@@ -90,7 +102,7 @@ function callsFromRecord(record: VcfRecord, header: VcfHeader): MtCall[] {
       if (name && !call) continue;
       const carried = call ? carriedAlts(call.GT) : null;
       const onlyAlt = record.alt.length === 1 || (carried !== null && carried.size === 1);
-      const fraction = alleleFractionFor(record, call, altIndex, onlyAlt);
+      const fraction = alleleFractionFor(record, call, altIndex, onlyAlt, infoIsSample);
       if (carried ? !carried.has(altIndex) : fraction === 0) continue;
       const homozygous = carried !== null && fraction === null && typeof call?.GT === 'string' && !call.GT.includes('0') && !call.GT.includes('.');
       calls.push({
@@ -99,7 +111,7 @@ function callsFromRecord(record: VcfRecord, header: VcfHeader): MtCall[] {
         ref: record.ref,
         alt,
         alleleFraction: homozygous ? 1 : fraction,
-        depth: depthFor(record, call),
+        depth: depthFor(record, call, infoIsSample),
         filter: record.filter ? record.filter.join(';') : null,
       });
     }
