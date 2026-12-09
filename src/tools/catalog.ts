@@ -9,6 +9,7 @@ import { sixFrameTool } from './six-frame';
 import { orfFinderTool } from './orf-finder';
 import { spliceIntronsTool } from './splice-introns';
 import { proteinMassTool } from './protein-mass';
+import { proteinParamsTool } from './protein-params';
 import { findMotifTool } from './find-motif';
 import { reversePalindromesTool } from './reverse-palindromes';
 import { restrictionSitesTool } from './restriction-sites';
@@ -38,6 +39,7 @@ export const TOOL_INFOS: readonly ToolInfo[] = [
   orfFinderTool,
   spliceIntronsTool,
   proteinMassTool,
+  proteinParamsTool,
   findMotifTool,
   reversePalindromesTool,
   restrictionSitesTool,
