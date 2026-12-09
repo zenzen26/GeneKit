@@ -97,9 +97,9 @@ function slice(top: string, from: number, size: number): string {
 /**
  * Products from a forward and a reverse primer facing each other: one primer on '+' upstream of the other on '-',
  * sites not overlapping, product no longer than `maxProductLength` (and, on a circle, than the template).
- * Products primed by one primer alone are not included.
+ * Products primed by one primer alone are not included. Returns the binding sites too, so callers need not scan twice.
  */
-export function findProducts(template: string, forward: string, reverse: string, options: PcrOptions): PcrProduct[] {
+export function runPcr(template: string, forward: string, reverse: string, options: PcrOptions): { forwardSites: PrimerSite[]; reverseSites: PrimerSite[]; products: PcrProduct[] } {
   const top = toDna(template);
   const n = top.length;
   if (n === 0) throw new Error('The template is empty.');
@@ -134,5 +134,9 @@ export function findProducts(template: string, forward: string, reverse: string,
       if (r.strand === '+' && f.strand === '-') pair(r, rLength, f, fLength, false);
     }
   }
-  return products.sort((a, b) => a.start - b.start || a.size - b.size);
+  products.sort((a, b) => a.start - b.start || a.size - b.size);
+  return { forwardSites, reverseSites, products };
 }
+
+export const findProducts = (template: string, forward: string, reverse: string, options: PcrOptions): PcrProduct[] =>
+  runPcr(template, forward, reverse, options).products;

@@ -1,4 +1,4 @@
-import { findPrimerSites, findProducts, type PcrOptions, type PrimerSite } from '../core/pcr/insilicoPcr';
+import { runPcr, type PcrOptions, type PrimerSite } from '../core/pcr/insilicoPcr';
 import { complementarity, longestHairpin } from '../core/pcr/complementarity';
 import { tmNearestNeighbor } from '../core/stats/meltingTemp';
 import { gcContent } from '../core/sequence/composition';
@@ -94,7 +94,7 @@ export const run: ToolRun = (input, options) => {
     circular: options.circular === true,
   };
   const n = template.sequence.length;
-  const products = findProducts(template.sequence, forward.sequence, reverse.sequence, pcr);
+  const { forwardSites, reverseSites, products } = runPcr(template.sequence, forward.sequence, reverse.sequence, pcr);
 
   const lines = [
     `Template ${template.id}: ${formatInteger(n)} bp, ${pcr.circular ? 'circular' : 'linear'}`,
@@ -134,8 +134,8 @@ export const run: ToolRun = (input, options) => {
   lines.push(
     '',
     'Binding sites (strand, start–end on the template):',
-    sitesLine('Forward', findPrimerSites(template.sequence, forward.sequence, pcr), forward.sequence.length, n),
-    sitesLine('Reverse', findPrimerSites(template.sequence, reverse.sequence, pcr), reverse.sequence.length, n),
+    sitesLine('Forward', forwardSites, forward.sequence.length, n),
+    sitesLine('Reverse', reverseSites, reverse.sequence.length, n),
     '',
     'Primer pair checks (counts of consecutive base pairs, not thermodynamic ΔG):',
     ...pairChecks(forward.sequence, reverse.sequence, bufferFrom(options)),
