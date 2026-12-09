@@ -82,9 +82,11 @@ describe('primer binding rules', () => {
 describe('primer complementarity and hairpins, against brute force', () => {
   it.each(fixture.complementarity.map((c) => [c.a, c.b, c] as const))('%s / %s', (a, b, c) => {
     expect(complementarity(a, b).any.length).toBe(c.any);
-    expect(complementarity(a, b).threePrime.length).toBe(c.threePrime);
+    expect(complementarity(a, b).aThreePrime).toBe(c.aThreePrime);
+    expect(complementarity(a, b).bThreePrime).toBe(c.bThreePrime);
     expect(complementarity(a, a).any.length).toBe(c.selfAny);
-    expect(complementarity(a, a).threePrime.length).toBe(c.selfThreePrime);
+    expect(complementarity(a, a).aThreePrime).toBe(c.selfThreePrime);
+    expect(complementarity(a, a).bThreePrime).toBe(c.selfThreePrime);
     expect(longestHairpin(a).stem).toBe(c.hairpin);
   });
 });
@@ -92,15 +94,16 @@ describe('primer complementarity and hairpins, against brute force', () => {
 describe('constructed primer pairs', () => {
   it('flags a pair whose 3′ ends are complementary, and not one whose are not', () => {
     const dimer = complementarity('AGTCCTAGGCTTACAGAATTC', 'TCCAGTTGACGTAAGAATTC');
-    expect(dimer.threePrime.length).toBeGreaterThanOrEqual(6);
+    expect(dimer).toMatchObject({ aThreePrime: 6, bThreePrime: 6 });
+    // M13 forward and reverse sequencing primers.
     const clean = complementarity('AGCGGATAACAATTTCACACAGGA', 'TGTAAAACGACGGCCAGT');
-    expect(clean.threePrime.length).toBeLessThanOrEqual(3);
+    expect(Math.max(clean.aThreePrime, clean.bThreePrime)).toBeLessThan(4);
   });
 
   it('counts a run inside both primers for ANY but not for 3′', () => {
     const result = complementarity('AAGGATCCAAAAAAA', 'CCCCCCCGGATCCCC');
-    expect(result.any.length).toBeGreaterThanOrEqual(6);
-    expect(result.threePrime.length).toBeLessThan(result.any.length);
+    expect(result.any).toEqual({ length: 6, aStart: 2 });
+    expect(Math.max(result.aThreePrime, result.bThreePrime)).toBeLessThan(4);
   });
 
   it('finds a hairpin stem of 4 or more with a loop of at least 3', () => {

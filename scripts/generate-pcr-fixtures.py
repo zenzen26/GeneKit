@@ -76,17 +76,19 @@ def products(template, forward, reverse, max_mm, exact, max_len, circular):
 
 
 def longest_runs(a, b):
-    """Every antiparallel run a[i..i+len-1] paired with b[j], b[j-1], ...; also the longest touching a 3' end."""
-    best_any = best_end = 0
+    """Every antiparallel run a[i..i+len-1] paired with b[j], b[j-1], ...; also the longest that include a's and b's 3' bases."""
+    best_any = a_end = b_end = 0
     for i in range(len(a)):
         for j in range(len(b)):
             length = 0
             while i + length < len(a) and j - length >= 0 and can_pair(a[i + length], b[j - length]):
                 length += 1
             best_any = max(best_any, length)
-            if length and (i + length == len(a) or j == len(b) - 1):
-                best_end = max(best_end, length)
-    return best_any, best_end
+            if i + length == len(a):
+                a_end = max(a_end, length)
+            if j == len(b) - 1:
+                b_end = max(b_end, length)
+    return best_any, a_end, b_end
 
 
 def longest_hairpin(s, min_loop=3):
@@ -167,9 +169,9 @@ for _ in range(60):
         a, b = a + tail, b + reverse_complement(tail)
     if random.random() < 0.2:
         a = ambiguate(a)
-    any_run, end_run = longest_runs(a, b)
-    self_any, self_end = longest_runs(a, a)
-    pairs.append({"a": a, "b": b, "any": any_run, "threePrime": end_run, "selfAny": self_any, "selfThreePrime": self_end, "hairpin": longest_hairpin(a)})
+    any_run, a_end, b_end = longest_runs(a, b)
+    self_any, self_end, _ = longest_runs(a, a)
+    pairs.append({"a": a, "b": b, "any": any_run, "aThreePrime": a_end, "bThreePrime": b_end, "selfAny": self_any, "selfThreePrime": self_end, "hairpin": longest_hairpin(a)})
 
 tm = []
 for _ in range(40):

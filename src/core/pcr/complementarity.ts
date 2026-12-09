@@ -17,8 +17,12 @@ export interface ComplementRun {
 export interface Complementarity {
   /** Longest run anywhere, with the two strands antiparallel at any offset. */
   any: ComplementRun;
-  /** Longest run that includes the 3′-terminal base of `a` or of `b`: a duplex that polymerase can extend (primer dimer). */
-  threePrime: ComplementRun;
+  /**
+   * Longest runs that include the 3′-terminal base of `a` (the last `aThreePrime` bases of `a`) and of `b`: a duplex
+   * that polymerase can extend, the cause of primer dimers.
+   */
+  aThreePrime: number;
+  bThreePrime: number;
 }
 
 /**
@@ -30,7 +34,8 @@ export function complementarity(a: string, b: string): Complementarity {
   const y = b.toUpperCase().replaceAll('U', 'T');
   const none: ComplementRun = { length: 0, aStart: 0 };
   let any = none;
-  let threePrime = none;
+  let aThreePrime = 0;
+  let bThreePrime = 0;
   // a[i] pairs with b[j] where i + j is constant along an antiparallel diagonal.
   for (let sum = 0; sum <= x.length + y.length - 2; sum++) {
     let run = 0;
@@ -40,13 +45,12 @@ export function complementarity(a: string, b: string): Complementarity {
       // A run ends here only if the next pair along the diagonal does not continue it.
       const next = i + 1;
       if (next <= Math.min(x.length - 1, sum) && pairsWith(x[next], y[sum - next])) continue;
-      const found = { length: run, aStart: i - run + 1 };
-      if (run > any.length) any = found;
-      const touchesThreePrime = i === x.length - 1 || sum - (i - run + 1) === y.length - 1;
-      if (touchesThreePrime && run > threePrime.length) threePrime = found;
+      if (run > any.length) any = { length: run, aStart: i - run + 1 };
+      if (i === x.length - 1) aThreePrime = Math.max(aThreePrime, run);
+      if (sum - (i - run + 1) === y.length - 1) bThreePrime = Math.max(bThreePrime, run);
     }
   }
-  return { any, threePrime };
+  return { any, aThreePrime, bThreePrime };
 }
 
 export interface Hairpin {
