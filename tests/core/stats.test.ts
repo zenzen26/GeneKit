@@ -5,6 +5,7 @@ import { parseFastq } from '../../src/core/parse/fastq';
 import { MAX_QUALITY_POSITIONS, createFastqStats, detectEncoding } from '../../src/core/stats/fastqStats';
 import { createFastaStats } from '../../src/core/stats/fastaStats';
 import { n50 } from '../../src/core/stats/lengths';
+import { compensatedSum } from '../../src/core/stats/sum';
 
 function fastqStatsOf(text: string) {
   const stats = createFastqStats();
@@ -115,5 +116,13 @@ describe('n50', () => {
 
   it('is 0 when empty', () => {
     expect(n50(new Map())).toBe(0);
+  });
+});
+
+describe('compensatedSum', () => {
+  it('rounds like Python 3.12+ sum(), not like a plain loop', () => {
+    expect(compensatedSum(Array(10).fill(0.1))).toBe(1);
+    expect(compensatedSum([1e100, 1, -1e100])).toBe(1);
+    expect(compensatedSum([])).toBe(0);
   });
 });
