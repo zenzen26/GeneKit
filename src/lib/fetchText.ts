@@ -1,8 +1,17 @@
 const TIMEOUT_MS = 20_000;
 
-export class FetchTextError extends Error {}
+export class FetchTextError extends Error {
+  constructor(
+    message: string,
+    /** The HTTP status, when the server answered with an error. */
+    readonly status?: number,
+  ) {
+    super(message);
+  }
+}
 
-export async function fetchBlobWithLimit(rawUrl: string, maxBytes: number): Promise<Blob> {
+/** Downloads a URL as a Blob, refusing past maxBytes. `timeoutMs` covers the whole download (20 s by default). */
+export async function fetchBlobWithLimit(rawUrl: string, maxBytes: number, timeoutMs = TIMEOUT_MS): Promise<Blob> {
   let url: URL;
   try {
     url = new URL(rawUrl.trim());
@@ -15,13 +24,13 @@ export async function fetchBlobWithLimit(rawUrl: string, maxBytes: number): Prom
 
   let response: Response;
   try {
-    response = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+    response = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
   } catch {
     throw new FetchTextError(
       'Could not fetch that link. The site may not allow requests from other websites (CORS), the link may be http on an https page, or you may be offline. Download the file and use Load File instead.',
     );
   }
-  if (!response.ok) throw new FetchTextError(`The server responded with ${response.status}.`);
+  if (!response.ok) throw new FetchTextError(`The server responded with ${response.status}.`, response.status);
 
   const tooLarge = () => new FetchTextError(`That file is larger than ${Math.round(maxBytes / 1024 / 1024)} MB. Use SeqKit or Biopython for files this big.`);
   const declared = Number(response.headers.get('content-length'));

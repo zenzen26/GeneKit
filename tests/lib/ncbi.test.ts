@@ -39,3 +39,13 @@ describe('NCBI accessions', () => {
     expect(ncbiProblem('\n\n')).toMatch(/returned nothing/);
   });
 });
+
+describe('NCBI HTTP errors', () => {
+  it('explains a missing record, rate limiting and other failures', async () => {
+    const { ncbiHttpProblem } = await import('../../src/lib/ncbi');
+    expect(ncbiHttpProblem(400, ['NC_999999.1'])).toMatch(/NCBI has no record for NC_999999\.1/);
+    expect(ncbiHttpProblem(400, ['A', 'B'])).toMatch(/at least one of these accessions/);
+    expect(ncbiHttpProblem(429, ['A'])).toMatch(/limiting requests/);
+    expect(ncbiHttpProblem(502, ['A'])).toMatch(/\(502\)/);
+  });
+});

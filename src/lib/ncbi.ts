@@ -28,6 +28,15 @@ export function parseAccessions(text: string): string[] {
   return accessions;
 }
 
+/** The message for an HTTP error from efetch. NCBI answers 400 for an accession it has no record of. */
+export function ncbiHttpProblem(status: number, accessions: readonly string[]): string {
+  if (status === 400 || status === 404) {
+    return `NCBI has no record for ${accessions.length === 1 ? accessions[0] : 'at least one of these accessions'}. Check the spelling and the version number (the part after the dot).`;
+  }
+  if (status === 429) return 'NCBI is limiting requests right now. Wait a few seconds and try again.';
+  return `NCBI responded with an error (${status}). Try again later.`;
+}
+
 export const databaseOf = (accession: string): NcbiDatabase => (PROTEIN.test(accession) ? 'protein' : 'nuccore');
 
 /** The efetch URL for some accessions, all from one database. */

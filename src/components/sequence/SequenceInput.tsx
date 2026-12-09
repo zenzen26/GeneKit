@@ -1,17 +1,21 @@
 import { useId, useRef, useState, type DragEvent, type FormEvent, type KeyboardEvent } from 'react';
 import { readPreview } from '../../core/parse/preview';
-import { fetchBlobWithLimit } from '../../lib/fetchText';
+import { FetchTextError, fetchBlobWithLimit } from '../../lib/fetchText';
 import { formatSize } from '../../lib/format';
 import { MAX_LARGE_FILE_BYTES } from '../../lib/limits';
 import { Button } from '../ui/Button';
 import type { InputMode, InputSources, LoadedInput } from './useInputSources';
 import { errorMessage } from '../../lib/errorMessage';
+import { efetchUrl, fileNameFor, MAX_ACCESSIONS, ncbiHttpProblem, ncbiProblem, parseAccessions, type NcbiFormat } from '../../lib/ncbi';
 import { recentFiles, storageWarning, useRecentFiles, type RecentFile } from '../../lib/recentFiles';
+
+/** Whole records can be large (a chromosome is hundreds of MB), so NCBI gets longer than an ordinary link. */
+const NCBI_TIMEOUT_MS = 120_000;
 
 const MODES: readonly { mode: InputMode; label: string }[] = [
   { mode: 'paste', label: 'Paste' },
   { mode: 'file', label: 'Load File' },
-  { mode: 'url', label: 'From URL' },
+  { mode: 'url', label: 'From URL or NCBI' },
 ];
 
 async function toLoaded(name: string, blob: Blob): Promise<LoadedInput> {
@@ -103,6 +107,8 @@ export function SequenceInput({ sources, onRun }: SequenceInputProps) {
   const fileInput = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState('');
   const [fetching, setFetching] = useState(false);
+  const [accessions, setAccessions] = useState('');
+  const [ncbiFormat, setNcbiFormat] = useState<NcbiFormat>('fasta');
   const { mode, setMode, text, setText, file, setFile, url: fetched, setUrl: setFetched, urlText: url, setUrlText: setUrl } = sources;
 
   async function load(chosen: File | undefined) {
@@ -130,6 +136,28 @@ export function SequenceInput({ sources, onRun }: SequenceInputProps) {
       const name = nameFromUrl(url);
       setFetched(await toLoaded(name, blob));
       void recentFiles.add({ name, size: blob.size, source: 'url', url: url.trim(), blob });
+    } catch (error) {
+      setMessage(errorMessage(error));
+    } finally {
+      setFetching(false);
+    }
+  }
+
+  async function loadNcbi(event: FormEvent) {
+    event.preventDefault();
+    setFetching(true);
+    setMessage('');
+    try {
+      const ids = parseAccessions(accessions);
+      const address = efetchUrl(ids, ncbiFormat);
+      const blob = await fetchBlobWithLimit(address, MAX_LARGE_FILE_BYTES, NCBI_TIMEOUT_MS).catch((error: unknown) => {
+        throw error instanceof FetchTextError && error.status ? new Error(ncbiHttpProblem(error.status, ids)) : error;
+      });
+      const problem = ncbiProblem(await blob.slice(0, 2000).text());
+      if (problem) throw new Error(problem);
+      const name = fileNameFor(ids, ncbiFormat);
+      setFetched(await toLoaded(name, blob));
+      void recentFiles.add({ name, size: blob.size, source: 'url', url: address, blob });
     } catch (error) {
       setMessage(errorMessage(error));
     } finally {
@@ -253,6 +281,41 @@ export function SequenceInput({ sources, onRun }: SequenceInputProps) {
             <p className="mt-2 text-sm text-ink-soft text-pretty">
               Your browser requests the link directly from that site, so the site sees the request. It only works for sites
               that allow cross-origin requests, such as raw GitHub files.
+            </p>
+          </form>
+          <form onSubmit={(event) => void loadNcbi(event)} className="mt-3 rounded-md border border-rule bg-card p-3">
+            <label htmlFor={`${id}-ncbi-field`} className="text-sm font-medium">NCBI accession</label>
+            <div className="mt-1.5 flex flex-wrap gap-2">
+              <input
+                id={`${id}-ncbi-field`}
+                name="accession"
+                type="text"
+                required
+                value={accessions}
+                onChange={(event) => setAccessions(event.target.value)}
+                autoComplete="off"
+                spellCheck={false}
+                placeholder="NC_012920.1, or several separated by spaces"
+                className="min-w-0 flex-1 rounded-md border border-rule bg-paper px-3 py-2 font-mono text-sm"
+              />
+              <label htmlFor={`${id}-ncbi-format`} className="sr-only">Format</label>
+              <select
+                id={`${id}-ncbi-format`}
+                name="ncbiFormat"
+                value={ncbiFormat}
+                onChange={(event) => setNcbiFormat(event.target.value as NcbiFormat)}
+                className="rounded-md border border-rule bg-paper px-2 py-2 text-sm"
+              >
+                <option value="fasta">FASTA</option>
+                <option value="genbank">GenBank</option>
+              </select>
+              <Button type="submit" variant="primary" disabled={fetching || !accessions.trim()}>
+                {fetching ? 'Fetching…' : 'Fetch from NCBI'}
+              </Button>
+            </div>
+            <p className="mt-2 text-sm text-ink-soft text-pretty">
+              Nucleotide and protein accessions both work (up to {MAX_ACCESSIONS} at once). Your browser asks NCBI
+              directly, so NCBI sees the request and the accessions.
             </p>
           </form>
           {fetched && (

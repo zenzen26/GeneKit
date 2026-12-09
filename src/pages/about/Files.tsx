@@ -16,7 +16,7 @@ export default function Files() {
     <>
       <p>
         Every tool takes its input in one of three ways: <strong className="font-medium">Paste</strong>,{' '}
-        <strong className="font-medium">Load File</strong> or <strong className="font-medium">From URL</strong>. Whichever
+        <strong className="font-medium">Load File</strong> or <strong className="font-medium">From URL or NCBI</strong>. Whichever
         you use, your sequences are processed in your own browser and are never sent to a server.
       </p>
 
@@ -41,6 +41,15 @@ export default function Files() {
           read up to {formatBytes(MAX_LARGE_TEXT_CHARS)} of text, and workflows up to {formatBytes(MAX_WORKFLOW_TEXT_CHARS)}.
           These limits come from measuring how much memory each tool needs, so that none of them needs more than about
           1.6 GB.
+        </p>
+      </Part>
+
+      <Part title="Fetching from NCBI">
+        <p>
+          The From URL or NCBI tab also takes NCBI accessions, such as NC_012920.1 (nucleotide) or NP_000537.3 (protein),
+          up to 20 at once, as FASTA or GenBank. Your browser asks NCBI’s E-utilities service directly, so NCBI sees the
+          request and the accessions, as it would if you searched its website. The record arrives as a file and is
+          kept under Recent files like any other.
         </p>
       </Part>
 
