@@ -1,3 +1,4 @@
+import { BUFFER_OPTIONS } from './bufferOptions';
 import type { ToolInfo } from './types';
 
 export const meltingTempTool: ToolInfo = {
@@ -5,7 +6,7 @@ export const meltingTempTool: ToolInfo = {
   name: 'Melting Temperature',
   category: 'Primers',
   description:
-    'Estimates the Tm of a DNA oligo. Nearest-neighbour (Allawi and SantaLucia 1997, as in Biopython) is the one to use for primers; the Wallace rule is a quick estimate for very short oligos. Sodium only: magnesium is not modelled.',
+    'Estimates the Tm of a DNA oligo in a PCR buffer. Nearest-neighbour (Allawi and SantaLucia 1997, with the Owczarzy 2008 correction for sodium, magnesium and dNTPs, as Biopython Tm_NN with saltcorr=7) is the one to use for primers; the Wallace rule is a quick estimate for very short oligos.',
   input: 'nucleotide',
   output: 'report',
   options: [
@@ -19,8 +20,7 @@ export const meltingTempTool: ToolInfo = {
       ],
       default: 'nn',
     },
-    { id: 'sodiumMm', label: 'Sodium (mM)', type: 'number', default: 50, min: 1, max: 2000 },
-    { id: 'oligoNm', label: 'Oligo (nM)', type: 'number', default: 25, min: 1, max: 1000000 },
+    ...BUFFER_OPTIONS,
   ],
   maxTextChars: 50 * 1024 * 1024,
   load: () => import('./melting-temp.run'),

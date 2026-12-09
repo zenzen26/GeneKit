@@ -1,0 +1,1085 @@
+{
+ "biopython": "1.88",
+ "cases": [
+  {
+   "primer": "GTGGACCCCCCGCTAGTTGTG",
+   "sodiumMm": 50,
+   "magnesiumMm": 0,
+   "dntpMm": 0,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 64.89292402900668
+  },
+  {
+   "primer": "CTAACTGAACAACGCGAGTCCTGAC",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0,
+   "primerNm": 500,
+   "templateNm": 0,
+   "tm": 68.29465802023475
+  },
+  {
+   "primer": "CACGGTCGCGTGGAGAGACCCCTA",
+   "sodiumMm": 50,
+   "magnesiumMm": 0,
+   "dntpMm": 0,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 68.72859414045126
+  },
+  {
+   "primer": "TATTCAGCGTAGGTTTCATAGATTTGAACAACCG",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0,
+   "primerNm": 500,
+   "templateNm": 0,
+   "tm": 68.6110334233503
+  },
+  {
+   "primer": "CATATAAAATTGGGCGG",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0.6,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 51.10840319145416
+  },
+  {
+   "primer": "TCCCAGCTATGGTAACAGTGATCTCTAATGT",
+   "sodiumMm": 20,
+   "magnesiumMm": 3.0,
+   "dntpMm": 0.8,
+   "primerNm": 200,
+   "templateNm": 10,
+   "tm": 68.1398467896883
+  },
+  {
+   "primer": "TGACTAGGGCAAACGTGGTGAGGGGGCGCTAAG",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0,
+   "primerNm": 500,
+   "templateNm": 0,
+   "tm": 79.42613714438482
+  },
+  {
+   "primer": "GACTATTAGATGTCGCTC",
+   "sodiumMm": 100,
+   "magnesiumMm": 0.5,
+   "dntpMm": 0.2,
+   "primerNm": 50,
+   "templateNm": 50,
+   "tm": 48.49322162906128
+  },
+  {
+   "primer": "ATGATTCTTGTATATAAA",
+   "sodiumMm": 5,
+   "magnesiumMm": 2.0,
+   "dntpMm": 0,
+   "primerNm": 1000,
+   "templateNm": 0,
+   "tm": 47.251391038593795
+  },
+  {
+   "primer": "TACTGCGGACCGCGCACATA",
+   "sodiumMm": 300,
+   "magnesiumMm": 1.0,
+   "dntpMm": 0.0,
+   "primerNm": 25,
+   "templateNm": 25,
+   "tm": 69.98147492305594
+  },
+  {
+   "primer": "ACGAGATGGTGGGGGCCTTAGACGAAGAGCCCCATGA",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0,
+   "primerNm": 500,
+   "templateNm": 0,
+   "tm": 81.2280561187161
+  },
+  {
+   "primer": "AGGTGGTGAGGCACCGGTGATCGA",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0,
+   "primerNm": 500,
+   "templateNm": 0,
+   "tm": 75.38716971404591
+  },
+  {
+   "primer": "AAACCGCAGCTGAATCTCCAAGCGTATC",
+   "sodiumMm": 50,
+   "magnesiumMm": 0,
+   "dntpMm": 0,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 63.81187549515579
+  },
+  {
+   "primer": "TGCGGGCCAAATTAGGGGCCGTTGAGGCCTTCATGTA",
+   "sodiumMm": 300,
+   "magnesiumMm": 1.0,
+   "dntpMm": 0.0,
+   "primerNm": 25,
+   "templateNm": 25,
+   "tm": 83.12827417228152
+  },
+  {
+   "primer": "CTCGGGTAATGCCGTCGGAAGGGGATG",
+   "sodiumMm": 100,
+   "magnesiumMm": 0.5,
+   "dntpMm": 0.2,
+   "primerNm": 50,
+   "templateNm": 50,
+   "tm": 71.1653289309441
+  },
+  {
+   "primer": "TACCATCATATTCGGTAGCAAATCT",
+   "sodiumMm": 50,
+   "magnesiumMm": 0,
+   "dntpMm": 0,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 53.663020375163114
+  },
+  {
+   "primer": "TGTAATTACAAAGTGCCATGATTT",
+   "sodiumMm": 100,
+   "magnesiumMm": 0.5,
+   "dntpMm": 0.2,
+   "primerNm": 50,
+   "templateNm": 50,
+   "tm": 53.497589136608326
+  },
+  {
+   "primer": "TCGAATTTACGTCA",
+   "sodiumMm": 20,
+   "magnesiumMm": 3.0,
+   "dntpMm": 0.8,
+   "primerNm": 200,
+   "templateNm": 10,
+   "tm": 45.92293637197122
+  },
+  {
+   "primer": "TTCCATTGTTCAGCAGCTTCGCCCGACGAAGCGAAGA",
+   "sodiumMm": 5,
+   "magnesiumMm": 2.0,
+   "dntpMm": 0,
+   "primerNm": 1000,
+   "templateNm": 0,
+   "tm": 79.96318988187454
+  },
+  {
+   "primer": "CCAATTCGCCGCTGGCTGCATCTTGCGTCGGAGCGTCGGC",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0,
+   "primerNm": 500,
+   "templateNm": 0,
+   "tm": 85.70033908890667
+  },
+  {
+   "primer": "CGTCTTCCAACGTAGCAGTA",
+   "sodiumMm": 100,
+   "magnesiumMm": 0.5,
+   "dntpMm": 0.2,
+   "primerNm": 50,
+   "templateNm": 50,
+   "tm": 57.13733274842389
+  },
+  {
+   "primer": "ATCTCCGTGCGCATGA",
+   "sodiumMm": 5,
+   "magnesiumMm": 2.0,
+   "dntpMm": 0,
+   "primerNm": 1000,
+   "templateNm": 0,
+   "tm": 65.15959052879981
+  },
+  {
+   "primer": "TCGAGTTCGGAACCTTCTAGAGAG",
+   "sodiumMm": 5,
+   "magnesiumMm": 2.0,
+   "dntpMm": 0,
+   "primerNm": 1000,
+   "templateNm": 0,
+   "tm": 67.6842724182834
+  },
+  {
+   "primer": "CCAGAAACCCTACACCCGTAGAGACAGG",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0.6,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 70.8681284018885
+  },
+  {
+   "primer": "CGTTCAACACGAAGGT",
+   "sodiumMm": 300,
+   "magnesiumMm": 1.0,
+   "dntpMm": 0.0,
+   "primerNm": 25,
+   "templateNm": 25,
+   "tm": 56.076714719632605
+  },
+  {
+   "primer": "CTAGAACCGTATGAGCATGTACCT",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0.6,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 62.80479745719407
+  },
+  {
+   "primer": "GGATCCTAAACGCCTGCTACGTTTGTGGGATTAA",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0,
+   "primerNm": 500,
+   "templateNm": 0,
+   "tm": 73.1316113683306
+  },
+  {
+   "primer": "AACATAGTCCAGCGTC",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0.6,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 54.13693719122654
+  },
+  {
+   "primer": "TGGTTGGCAGCCCATGGAGCTTGGCATTAACAGCTTCGT",
+   "sodiumMm": 5,
+   "magnesiumMm": 2.0,
+   "dntpMm": 0,
+   "primerNm": 1000,
+   "templateNm": 0,
+   "tm": 81.14728238254355
+  },
+  {
+   "primer": "TATTTATTATAGACCTTCCATTGGTCTATCCCC",
+   "sodiumMm": 300,
+   "magnesiumMm": 1.0,
+   "dntpMm": 0.0,
+   "primerNm": 25,
+   "templateNm": 25,
+   "tm": 67.09765144355003
+  },
+  {
+   "primer": "AGTCCTGTGGGGTCAGGTACGTTGCTGGA",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0.6,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 75.44610420763496
+  },
+  {
+   "primer": "GAGGTATATCACGACTGTTCTACCACAAGGCCC",
+   "sodiumMm": 5,
+   "magnesiumMm": 2.0,
+   "dntpMm": 0,
+   "primerNm": 1000,
+   "templateNm": 0,
+   "tm": 73.78011471899015
+  },
+  {
+   "primer": "CATATTGTAAAAG",
+   "sodiumMm": 300,
+   "magnesiumMm": 1.0,
+   "dntpMm": 0.0,
+   "primerNm": 25,
+   "templateNm": 25,
+   "tm": 30.728479959232857
+  },
+  {
+   "primer": "TTATTCTTTCTACACATC",
+   "sodiumMm": 5,
+   "magnesiumMm": 2.0,
+   "dntpMm": 0,
+   "primerNm": 1000,
+   "templateNm": 0,
+   "tm": 51.349223940241245
+  },
+  {
+   "primer": "ATCATGCAACTA",
+   "sodiumMm": 300,
+   "magnesiumMm": 1.0,
+   "dntpMm": 0.0,
+   "primerNm": 25,
+   "templateNm": 25,
+   "tm": 35.521230908574296
+  },
+  {
+   "primer": "ATTTAAATTCACTCGCTAAATCCGCTTACAAGCCAAGGAC",
+   "sodiumMm": 20,
+   "magnesiumMm": 3.0,
+   "dntpMm": 0.8,
+   "primerNm": 200,
+   "templateNm": 10,
+   "tm": 71.91205979126562
+  },
+  {
+   "primer": "CGTCAGGTGACTAGAACACAC",
+   "sodiumMm": 5,
+   "magnesiumMm": 2.0,
+   "dntpMm": 0,
+   "primerNm": 1000,
+   "templateNm": 0,
+   "tm": 65.49158060142202
+  },
+  {
+   "primer": "CCCGAGGTTGTAGTTTTTGGTAGTCGGTGGTA",
+   "sodiumMm": 50,
+   "magnesiumMm": 0,
+   "dntpMm": 0,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 65.19997092769535
+  },
+  {
+   "primer": "TCCTCCGACGTTCCCGTTGACAATTGCAAGTGTGTGCT",
+   "sodiumMm": 20,
+   "magnesiumMm": 3.0,
+   "dntpMm": 0.8,
+   "primerNm": 200,
+   "templateNm": 10,
+   "tm": 78.33256510046243
+  },
+  {
+   "primer": "TCGCAATTTTAGTAATTTATAA",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0.6,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 49.593741637411995
+  },
+  {
+   "primer": "ATCACTCCTTAAAAGCCAATAGGATAGTCCTTACGCA",
+   "sodiumMm": 100,
+   "magnesiumMm": 0.5,
+   "dntpMm": 0.2,
+   "primerNm": 50,
+   "templateNm": 50,
+   "tm": 66.70053268886437
+  },
+  {
+   "primer": "GCATATATGGCCCTCCAC",
+   "sodiumMm": 100,
+   "magnesiumMm": 0.5,
+   "dntpMm": 0.2,
+   "primerNm": 50,
+   "templateNm": 50,
+   "tm": 55.258484945722216
+  },
+  {
+   "primer": "TCCAAGGTTAAATAGGTAGTCCAG",
+   "sodiumMm": 20,
+   "magnesiumMm": 3.0,
+   "dntpMm": 0.8,
+   "primerNm": 200,
+   "templateNm": 10,
+   "tm": 61.4208148417041
+  },
+  {
+   "primer": "TGTTTCAATTTCGAAAGGAAGTGTTCGGCGAAATTGGC",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0.6,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 72.47759730924838
+  },
+  {
+   "primer": "TCGCTATATGCAGGTAGGTTTCATTCGCT",
+   "sodiumMm": 100,
+   "magnesiumMm": 0.5,
+   "dntpMm": 0.2,
+   "primerNm": 50,
+   "templateNm": 50,
+   "tm": 65.1063116225954
+  },
+  {
+   "primer": "GTGAAGTCAACCACGCGGCGTCTAGTCCTATCGT",
+   "sodiumMm": 50,
+   "magnesiumMm": 0,
+   "dntpMm": 0,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 69.51741315295027
+  },
+  {
+   "primer": "CAAAAGCTTATGGGGAG",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0.6,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 53.3766400268143
+  },
+  {
+   "primer": "TTAGCTCCATTACTAAAGTTACCCCAC",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0.6,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 63.265766417350505
+  },
+  {
+   "primer": "TAATGTAATCCA",
+   "sodiumMm": 300,
+   "magnesiumMm": 1.0,
+   "dntpMm": 0.0,
+   "primerNm": 25,
+   "templateNm": 25,
+   "tm": 29.523602806298072
+  },
+  {
+   "primer": "GTCGGTTACCAAAGAGGCACGAACGTCACGCCGCCA",
+   "sodiumMm": 300,
+   "magnesiumMm": 1.0,
+   "dntpMm": 0.0,
+   "primerNm": 25,
+   "templateNm": 25,
+   "tm": 83.59191724838729
+  },
+  {
+   "primer": "CTAAGCCTATCTTGTA",
+   "sodiumMm": 5,
+   "magnesiumMm": 2.0,
+   "dntpMm": 0,
+   "primerNm": 1000,
+   "templateNm": 0,
+   "tm": 51.346647161516444
+  },
+  {
+   "primer": "CGTGTTGAGAGCCATGTCCGTCTAATGCC",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0,
+   "primerNm": 500,
+   "templateNm": 0,
+   "tm": 73.35022286919775
+  },
+  {
+   "primer": "CACGCCGGGGACCACC",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0.6,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 68.61982292426882
+  },
+  {
+   "primer": "ACTGTGTGAGCCATGC",
+   "sodiumMm": 5,
+   "magnesiumMm": 2.0,
+   "dntpMm": 0,
+   "primerNm": 1000,
+   "templateNm": 0,
+   "tm": 63.511982519198
+  },
+  {
+   "primer": "GCCTGTCGTAAACAAGCGCGCGGTCTGT",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0.6,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 75.91934600578355
+  },
+  {
+   "primer": "CGCACGCCGACACGCAAGGG",
+   "sodiumMm": 100,
+   "magnesiumMm": 0.5,
+   "dntpMm": 0.2,
+   "primerNm": 50,
+   "templateNm": 50,
+   "tm": 71.29077869796737
+  },
+  {
+   "primer": "TATTAACATTACTTAGAGTGCGAGCTCAACT",
+   "sodiumMm": 50,
+   "magnesiumMm": 0,
+   "dntpMm": 0,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 57.223333320360894
+  },
+  {
+   "primer": "CAACTGACATATGCCGGAGGATCGCCCTCAG",
+   "sodiumMm": 300,
+   "magnesiumMm": 1.0,
+   "dntpMm": 0.0,
+   "primerNm": 25,
+   "templateNm": 25,
+   "tm": 77.16442746091496
+  },
+  {
+   "primer": "AATATTCTCTATACTCTACCATACTTGA",
+   "sodiumMm": 50,
+   "magnesiumMm": 0,
+   "dntpMm": 0,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 49.992812390220195
+  },
+  {
+   "primer": "TGAAGTGCGCAATAGTGA",
+   "sodiumMm": 300,
+   "magnesiumMm": 1.0,
+   "dntpMm": 0.0,
+   "primerNm": 25,
+   "templateNm": 25,
+   "tm": 58.93998299555187
+  },
+  {
+   "primer": "TTGGCGTTTGTCTATTATGGGGAGAAGTTGAACTAGCG",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0.6,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 72.29862129101087
+  },
+  {
+   "primer": "AATCATGGTTGCCAGCCCACATGTATGCCCGGATCCA",
+   "sodiumMm": 100,
+   "magnesiumMm": 0.5,
+   "dntpMm": 0.2,
+   "primerNm": 50,
+   "templateNm": 50,
+   "tm": 75.6688123721305
+  },
+  {
+   "primer": "TAGGAGTCGTAGACAGTGGAC",
+   "sodiumMm": 20,
+   "magnesiumMm": 3.0,
+   "dntpMm": 0.8,
+   "primerNm": 200,
+   "templateNm": 10,
+   "tm": 62.56064551107585
+  },
+  {
+   "primer": "GAGCCATACACCCGACCCCCCTGATGTGACGCTCA",
+   "sodiumMm": 100,
+   "magnesiumMm": 0.5,
+   "dntpMm": 0.2,
+   "primerNm": 50,
+   "templateNm": 50,
+   "tm": 77.57974900818897
+  },
+  {
+   "primer": "CTGTATTCCCGCC",
+   "sodiumMm": 20,
+   "magnesiumMm": 3.0,
+   "dntpMm": 0.8,
+   "primerNm": 200,
+   "templateNm": 10,
+   "tm": 50.745806394204294
+  },
+  {
+   "primer": "GTTGTGGGCACTCTACGCGTCAG",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0.6,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 69.40460571819972
+  },
+  {
+   "primer": "GAGTTCCGCCGC",
+   "sodiumMm": 100,
+   "magnesiumMm": 0.5,
+   "dntpMm": 0.2,
+   "primerNm": 50,
+   "templateNm": 50,
+   "tm": 50.66971643734661
+  },
+  {
+   "primer": "ACACTTCGCGCTA",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0.6,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 51.238038255144545
+  },
+  {
+   "primer": "TCTTTGAAATAG",
+   "sodiumMm": 20,
+   "magnesiumMm": 3.0,
+   "dntpMm": 0.8,
+   "primerNm": 200,
+   "templateNm": 10,
+   "tm": 31.34732411247967
+  },
+  {
+   "primer": "GTAGTCAGAGCTGTCTACCCTCCCGGATAAGAAAG",
+   "sodiumMm": 20,
+   "magnesiumMm": 3.0,
+   "dntpMm": 0.8,
+   "primerNm": 200,
+   "templateNm": 10,
+   "tm": 72.47702555183986
+  },
+  {
+   "primer": "GCTGGTCCAACTTGA",
+   "sodiumMm": 300,
+   "magnesiumMm": 1.0,
+   "dntpMm": 0.0,
+   "primerNm": 25,
+   "templateNm": 25,
+   "tm": 54.33933659309952
+  },
+  {
+   "primer": "CGAAATACGCTTCCA",
+   "sodiumMm": 5,
+   "magnesiumMm": 2.0,
+   "dntpMm": 0,
+   "primerNm": 1000,
+   "templateNm": 0,
+   "tm": 56.62619271963308
+  },
+  {
+   "primer": "TAGTGTACATTCAACTCGTTCA",
+   "sodiumMm": 20,
+   "magnesiumMm": 3.0,
+   "dntpMm": 0.8,
+   "primerNm": 200,
+   "templateNm": 10,
+   "tm": 58.95018831656404
+  },
+  {
+   "primer": "ATGGAAGTTTAAG",
+   "sodiumMm": 20,
+   "magnesiumMm": 3.0,
+   "dntpMm": 0.8,
+   "primerNm": 200,
+   "templateNm": 10,
+   "tm": 37.840109288170254
+  },
+  {
+   "primer": "CCATCGACTCCTGTTTTTTGGGTAG",
+   "sodiumMm": 5,
+   "magnesiumMm": 2.0,
+   "dntpMm": 0,
+   "primerNm": 1000,
+   "templateNm": 0,
+   "tm": 68.02131031735962
+  },
+  {
+   "primer": "ACGTATCATGGTGTTAGT",
+   "sodiumMm": 100,
+   "magnesiumMm": 0.5,
+   "dntpMm": 0.2,
+   "primerNm": 50,
+   "templateNm": 50,
+   "tm": 49.198217497073244
+  },
+  {
+   "primer": "ACCAGTCCGCTGTCGATCTAACCAGCCGAGTATTCTAC",
+   "sodiumMm": 300,
+   "magnesiumMm": 1.0,
+   "dntpMm": 0.0,
+   "primerNm": 25,
+   "templateNm": 25,
+   "tm": 78.69035264548216
+  },
+  {
+   "primer": "TGACCCTTCCAATTGGATTGTAGACT",
+   "sodiumMm": 300,
+   "magnesiumMm": 1.0,
+   "dntpMm": 0.0,
+   "primerNm": 25,
+   "templateNm": 25,
+   "tm": 67.14709503486131
+  },
+  {
+   "primer": "ATGAGCTTCGCCCACGTACGCAGAAC",
+   "sodiumMm": 5,
+   "magnesiumMm": 2.0,
+   "dntpMm": 0,
+   "primerNm": 1000,
+   "templateNm": 0,
+   "tm": 75.08870869035314
+  },
+  {
+   "primer": "TCAGCCCTGCGCG",
+   "sodiumMm": 300,
+   "magnesiumMm": 1.0,
+   "dntpMm": 0.0,
+   "primerNm": 25,
+   "templateNm": 25,
+   "tm": 61.126817236529234
+  },
+  {
+   "primer": "GCTCACGGAAGACCTCGAAGCGA",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0.6,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 70.32567079063836
+  },
+  {
+   "primer": "CCGCGGGATGGATGA",
+   "sodiumMm": 5,
+   "magnesiumMm": 2.0,
+   "dntpMm": 0,
+   "primerNm": 1000,
+   "templateNm": 0,
+   "tm": 65.50723540761521
+  },
+  {
+   "primer": "CTGAACTCAGAGTGCGCGGTTGGAGTTTTTGGTCA",
+   "sodiumMm": 300,
+   "magnesiumMm": 1.0,
+   "dntpMm": 0.0,
+   "primerNm": 25,
+   "templateNm": 25,
+   "tm": 78.17663410629854
+  },
+  {
+   "primer": "AATCGATCACATGGCTTCCTTATCTTTTGCT",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0,
+   "primerNm": 500,
+   "templateNm": 0,
+   "tm": 68.86870670634613
+  },
+  {
+   "primer": "CTAGAATGAGTCCTGGACGTCCCAC",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0.6,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 67.63356959541665
+  },
+  {
+   "primer": "GCCACGGCACTCAGATACTCAGAAT",
+   "sodiumMm": 300,
+   "magnesiumMm": 1.0,
+   "dntpMm": 0.0,
+   "primerNm": 25,
+   "templateNm": 25,
+   "tm": 70.07948311467868
+  },
+  {
+   "primer": "AGATTCACCCCTAATAAA",
+   "sodiumMm": 300,
+   "magnesiumMm": 1.0,
+   "dntpMm": 0.0,
+   "primerNm": 25,
+   "templateNm": 25,
+   "tm": 51.017547250878124
+  },
+  {
+   "primer": "TTTTAATGGTGAACGCGCCCCTGAGCTAGCGTGTTG",
+   "sodiumMm": 5,
+   "magnesiumMm": 2.0,
+   "dntpMm": 0,
+   "primerNm": 1000,
+   "templateNm": 0,
+   "tm": 78.30059468065133
+  },
+  {
+   "primer": "CATGCGCTGACTGAGTCCCCGCCCGTACAAGC",
+   "sodiumMm": 20,
+   "magnesiumMm": 3.0,
+   "dntpMm": 0.8,
+   "primerNm": 200,
+   "templateNm": 10,
+   "tm": 79.6032476160924
+  },
+  {
+   "primer": "TCTTAAGTCGAAAAAGACAGCCATCTTCCCACATAGAA",
+   "sodiumMm": 20,
+   "magnesiumMm": 3.0,
+   "dntpMm": 0.8,
+   "primerNm": 200,
+   "templateNm": 10,
+   "tm": 70.9073900279135
+  },
+  {
+   "primer": "CGCACATGCGCATAATTTATAAGGCGGAAGAACTTGTTAT",
+   "sodiumMm": 300,
+   "magnesiumMm": 1.0,
+   "dntpMm": 0.0,
+   "primerNm": 25,
+   "templateNm": 25,
+   "tm": 74.8870119049941
+  },
+  {
+   "primer": "GGCAGGTCGGATTAAACGTAAGACCGT",
+   "sodiumMm": 50,
+   "magnesiumMm": 0,
+   "dntpMm": 0,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 63.53775226772399
+  },
+  {
+   "primer": "CACCCATAACCCCGATCAAAACTTGCGTCGCCC",
+   "sodiumMm": 50,
+   "magnesiumMm": 0,
+   "dntpMm": 0,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 70.32446882987728
+  },
+  {
+   "primer": "AAATGAAAAGGCCGCATAGCATTCACTGACTGT",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0.6,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 70.89501771761712
+  },
+  {
+   "primer": "TCCGACTCAAACTGGCAGCTG",
+   "sodiumMm": 300,
+   "magnesiumMm": 1.0,
+   "dntpMm": 0.0,
+   "primerNm": 25,
+   "templateNm": 25,
+   "tm": 68.45856738132812
+  },
+  {
+   "primer": "ATCCTTCGGTCCAGCGCAAGCAATGTGGAGGGTTA",
+   "sodiumMm": 20,
+   "magnesiumMm": 3.0,
+   "dntpMm": 0.8,
+   "primerNm": 200,
+   "templateNm": 10,
+   "tm": 77.77452926332796
+  },
+  {
+   "primer": "AGTGTTTAACCAACAGAAG",
+   "sodiumMm": 50,
+   "magnesiumMm": 0,
+   "dntpMm": 0,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 47.31974330906263
+  },
+  {
+   "primer": "CACACGGCTCCATGTCAGATTCAAGTGCCATCACACCT",
+   "sodiumMm": 300,
+   "magnesiumMm": 1.0,
+   "dntpMm": 0.0,
+   "primerNm": 25,
+   "templateNm": 25,
+   "tm": 80.10975792381629
+  },
+  {
+   "primer": "GGTTTAGATGTGCGCCTAATAACGA",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0,
+   "primerNm": 500,
+   "templateNm": 0,
+   "tm": 65.84827942113975
+  },
+  {
+   "primer": "ACGGGCCTCTGCG",
+   "sodiumMm": 5,
+   "magnesiumMm": 2.0,
+   "dntpMm": 0,
+   "primerNm": 1000,
+   "templateNm": 0,
+   "tm": 66.11008968923551
+  },
+  {
+   "primer": "TGCAGGTGGACTCACCCATCGC",
+   "sodiumMm": 20,
+   "magnesiumMm": 3.0,
+   "dntpMm": 0.8,
+   "primerNm": 200,
+   "templateNm": 10,
+   "tm": 71.75056181483711
+  },
+  {
+   "primer": "ATCAGAAAACGTACCACAACATACACAA",
+   "sodiumMm": 5,
+   "magnesiumMm": 2.0,
+   "dntpMm": 0,
+   "primerNm": 1000,
+   "templateNm": 0,
+   "tm": 67.0775181772475
+  },
+  {
+   "primer": "GCACGTGATACCCGGATACTATTTCACCCGCCAGGAACAC",
+   "sodiumMm": 50,
+   "magnesiumMm": 0,
+   "dntpMm": 0,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 70.93383816737969
+  },
+  {
+   "primer": "ACCAGCCCATCCGGTGATGGGGTAAGAGGTTAC",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0,
+   "primerNm": 500,
+   "templateNm": 0,
+   "tm": 77.55475433223086
+  },
+  {
+   "primer": "CGCTGTTAGCGACTGCGATACCCAC",
+   "sodiumMm": 20,
+   "magnesiumMm": 3.0,
+   "dntpMm": 0.8,
+   "primerNm": 200,
+   "templateNm": 10,
+   "tm": 71.43913816844139
+  },
+  {
+   "primer": "TACTCGGAGTGGCGTAATCTCATAAGCCGACTA",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0,
+   "primerNm": 500,
+   "templateNm": 0,
+   "tm": 72.94858037291186
+  },
+  {
+   "primer": "ATTATCACGAAGGTAGTGTACCAG",
+   "sodiumMm": 50,
+   "magnesiumMm": 0,
+   "dntpMm": 0,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 54.26278357426082
+  },
+  {
+   "primer": "TACCCTGAGACGTGAGACTTA",
+   "sodiumMm": 5,
+   "magnesiumMm": 2.0,
+   "dntpMm": 0,
+   "primerNm": 1000,
+   "templateNm": 0,
+   "tm": 64.92822994511641
+  },
+  {
+   "primer": "TTTCCCTCTCCATCCCGTTTCGAGAGCCTTC",
+   "sodiumMm": 100,
+   "magnesiumMm": 0.5,
+   "dntpMm": 0.2,
+   "primerNm": 50,
+   "templateNm": 50,
+   "tm": 70.67710820029993
+  },
+  {
+   "primer": "ATGCGGACTCACGAGCCGCTTTACTTTGGA",
+   "sodiumMm": 100,
+   "magnesiumMm": 0.5,
+   "dntpMm": 0.2,
+   "primerNm": 50,
+   "templateNm": 50,
+   "tm": 71.10131915136867
+  },
+  {
+   "primer": "TCAAGGGTTAGGCTATCAA",
+   "sodiumMm": 50,
+   "magnesiumMm": 1.5,
+   "dntpMm": 0,
+   "primerNm": 500,
+   "templateNm": 0,
+   "tm": 58.76141573913702
+  },
+  {
+   "primer": "GAGATAACGTGCGGCACGTGGATGTACA",
+   "sodiumMm": 300,
+   "magnesiumMm": 1.0,
+   "dntpMm": 0.0,
+   "primerNm": 25,
+   "templateNm": 25,
+   "tm": 74.06907920550486
+  },
+  {
+   "primer": "GACGGCGAATAGCCCAAGAAGACTCTCTTACAAGGGGTT",
+   "sodiumMm": 50,
+   "magnesiumMm": 0,
+   "dntpMm": 0,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 69.06384024278009
+  },
+  {
+   "primer": "AGCCGACTGACAGGTAGTGT",
+   "sodiumMm": 5,
+   "magnesiumMm": 2.0,
+   "dntpMm": 0,
+   "primerNm": 1000,
+   "templateNm": 0,
+   "tm": 68.63195165771987
+  },
+  {
+   "primer": "ATATGGTGACGTTGCGCCGCCCCGCTTAACGGG",
+   "sodiumMm": 50,
+   "magnesiumMm": 0,
+   "dntpMm": 0,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 74.7924753475416
+  },
+  {
+   "primer": "GGCTCCCCCTTGTACG",
+   "sodiumMm": 50,
+   "magnesiumMm": 0,
+   "dntpMm": 0,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 57.41153697918759
+  },
+  {
+   "primer": "ATAGGGTTGTTACGATAGCGCAGGAGAG",
+   "sodiumMm": 5,
+   "magnesiumMm": 2.0,
+   "dntpMm": 0,
+   "primerNm": 1000,
+   "templateNm": 0,
+   "tm": 71.44591126283677
+  },
+  {
+   "primer": "TGATAGTCTCAGCCTTATTTCAGCACCTGGGAGAGGGC",
+   "sodiumMm": 50,
+   "magnesiumMm": 0,
+   "dntpMm": 0,
+   "primerNm": 250,
+   "templateNm": 0,
+   "tm": 69.32478169338015
+  },
+  {
+   "primer": "GCAGTCTGCAAGGA",
+   "sodiumMm": 20,
+   "magnesiumMm": 3.0,
+   "dntpMm": 0.8,
+   "primerNm": 200,
+   "templateNm": 10,
+   "tm": 54.44901732508197
+  },
+  {
+   "primer": "CTCCTTATAGGCGGATGGCCACACACCTCATAG",
+   "sodiumMm": 300,
+   "magnesiumMm": 1.0,
+   "dntpMm": 0.0,
+   "primerNm": 25,
+   "templateNm": 25,
+   "tm": 76.2140813427236
+  }
+ ]
+}

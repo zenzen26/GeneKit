@@ -192,7 +192,8 @@ describe('consensus-profile', () => {
 
 describe('melting-temp', () => {
   it('reports Tm, length and GC for nearest-neighbour by default', () => {
-    expect(run('melting-temp', 'GCTAGATCGCTAGGATCCTAGA')).toBe('Tm: 52.0 °C\nLength: 22 bases\nGC content: 50.00%');
+    // Biopython: Tm_NN(seq, Na=50, Mg=1.5, dNTPs=0.6, dnac1=250, dnac2=0, saltcorr=7) = 61.504 (a PCR buffer).
+    expect(run('melting-temp', 'GCTAGATCGCTAGGATCCTAGA')).toBe('Tm: 61.5 °C\nLength: 22 bases\nGC content: 50.00%');
   });
 
   it('supports the Wallace rule', () => {
@@ -205,12 +206,12 @@ describe('melting-temp', () => {
   });
 
   it('labels each FASTA record', () => {
-    expect(run('melting-temp', '>fwd\nGCTAGATCGCTAGGATCCTAGA\n>rev\nGATCGCTAGCTAGGCTAGCTAC')).toMatch(/^# fwd\nTm: 52\.0 °C[\s\S]*# rev\nTm: 53\.9 °C/);
+    expect(run('melting-temp', '>fwd\nGCTAGATCGCTAGGATCCTAGA\n>rev\nGATCGCTAGCTAGGCTAGCTAC')).toMatch(/^# fwd\nTm: 61\.5 °C[\s\S]*# rev\nTm: 63\.2 °C/);
   });
 
   it('explains unsupported input and bad numbers', () => {
     expect(() => run('melting-temp', 'ACGN')).toThrow(/Only A, C, G and T/);
-    expect(() => run('melting-temp', 'ACGTACGT', { sodiumMm: 0 })).toThrow(/Sodium \(mM\) must be a number between/);
+    expect(() => run('melting-temp', 'ACGTACGT', { primerNm: 0 })).toThrow(/Primer \(nM\) must be a number between/);
   });
 });
 
@@ -223,7 +224,8 @@ describe('primer-check', () => {
 
   it('counts the checks that need attention', () => {
     const report = run('primer-check', 'GGGGCCCCGG');
-    expect(report).toMatch(/^5 of 5 checks need attention\./);
+    // Tm is 55.3 °C in the PCR buffer (Biopython), inside the 50–65 °C rule; the other four fail.
+    expect(report).toMatch(/^4 of 5 checks need attention\./);
     expect(report).toContain('Check  Length 18 to 30: 10 bases');
   });
 });
