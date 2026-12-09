@@ -8,7 +8,7 @@ Entries marked *(planned)* do not exist yet.
 
 ```
 GeneKit/
-├── CLAUDE.md, PLAN.md, .claude/     Committed (owner's decision). .claude/skills/, commands/, worktrees/ and settings.local.json stay local.
+├── CLAUDE.md, .claude/              Committed (owner's decision). .claude/skills/, commands/, worktrees/, settings.local.json and PLAN.md stay local.
 ├── README.md                        Public overview: tools, privacy, how results are checked, setup. Keep its tool list and counts accurate.
 ├── CONTRIBUTING.md                  Public contributor guide (linked from the About page).
 ├── LICENSE                          MIT.

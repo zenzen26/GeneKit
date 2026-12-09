@@ -11,3 +11,6 @@ dist/
 
 # Temporary git worktrees made by Claude Code agents
 .claude/worktrees/
+
+# Local planning notes
+PLAN.md
