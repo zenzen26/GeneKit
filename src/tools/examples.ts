@@ -53,6 +53,11 @@ export const EXAMPLES: Readonly<Record<string, ToolExample>> = {
   'six-frame': { input: GENE },
   'orf-finder': { input: GENE, options: { minLength: 5 } },
   'splice-introns': { input: '>gene\nATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG\n>intron1\nGTAATGGG\n' },
+  'filter-records': {
+    input: '>read1 sample A\nATGGCCATTGTAATGGGCCGCTGG\n>read2 sample A\nATGGCC\n>read3 sample B\nATGGCCATTGTAATGGGCCGCTGG\n>read4 sample B\nTTGACCGATGCAATGCAGGTACCA\n',
+    options: { minLength: 10, unique: true },
+  },
+  'hwe-test': { input: 'AA 298, Aa 489, aa 213' },
   'codon-usage': { input: GENE },
   'gc-window': {
     input: `>region made-up\n${'ATATTAAGTATTTAAATAAT'.repeat(6)}${'CGCGGCGCCGCGTCGACGGC'.repeat(6)}${'ATGCATTGACATGCAATGCA'.repeat(6)}\n`,

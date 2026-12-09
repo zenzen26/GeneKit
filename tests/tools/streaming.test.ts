@@ -36,13 +36,19 @@ async function streamed(tool: Tool, text: string, options: Options, batchChars: 
   return output;
 }
 
-const OPTIONS: Record<string, Options> = { 'find-motif': { pattern: 'ATG', mismatches: 1, bothStrands: true }, 'orf-finder': { minLength: 5 }, 'gc-window': { window: 20, step: 7 } };
+const OPTIONS: Record<string, Options> = {
+  'find-motif': { pattern: 'ATG', mismatches: 1, bothStrands: true },
+  'orf-finder': { minLength: 5 },
+  'gc-window': { window: 20, step: 7 },
+  // Every step that depends on earlier records (duplicates, sampling, first N) is on; tests/tools/filterRecords.test.ts covers more.
+  'filter-records': { minLength: 20, pattern: 'sample', unique: true, fraction: 0.7, seed: 5, first: 25 },
+};
 const streaming = TOOLS.filter((tool) => tool.stream);
 
 describe('tools that run record by record', () => {
   it('include the per-sequence tools', () => {
     expect(streaming.map((tool) => tool.id).sort()).toEqual([
-      'clean-sequence', 'codon-usage', 'find-motif', 'gc-window', 'kmer-counts', 'orf-finder', 'protein-mass', 'protein-params', 'restriction-sites',
+      'clean-sequence', 'codon-usage', 'filter-records', 'find-motif', 'gc-window', 'kmer-counts', 'orf-finder', 'protein-mass', 'protein-params', 'restriction-sites',
       'reverse-complement', 'reverse-palindromes', 'reverse-translate', 'sequence-info', 'six-frame', 'transcribe', 'translate',
     ]);
   });

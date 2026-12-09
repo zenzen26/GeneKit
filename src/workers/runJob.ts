@@ -11,6 +11,8 @@ export type Job = { kind: 'tool'; toolId: string; options: Options } | { kind: '
 
 export interface JobOutput extends ToolResult {
   toolId: string;
+  /** A line about the run from the tool, such as how many records Filter Sequences kept. */
+  note?: string;
 }
 
 export type JobOutcome =
@@ -72,11 +74,11 @@ export async function runJob(job: Job, file: Blob, onProgress?: Progress, onRunn
       const { chunks, finish } = await openText(file, onProgress);
       onRunning?.();
       const output = outputCollector(streaming.id);
-      const { inputChars } = await streamTool(streaming, chunks, job.kind === 'tool' ? job.options : {}, (text) => output.add(text), {
+      const { inputChars, note } = await streamTool(streaming, chunks, job.kind === 'tool' ? job.options : {}, (text) => output.add(text), {
         maxRecordChars: Math.min(MAX_LARGE_TEXT_CHARS, streaming.maxTextChars ?? MAX_LARGE_TEXT_CHARS),
       });
       finish();
-      return { ok: true, inputChars, outputs: [output.finish()] };
+      return { ok: true, inputChars, outputs: [{ ...output.finish(), note }] };
     }
     const toolLimit = job.kind === 'tool' ? getTool(job.toolId)?.maxTextChars : undefined;
     const maxChars = job.kind === 'recipe' ? MAX_WORKFLOW_TEXT_CHARS : Math.min(MAX_LARGE_TEXT_CHARS, toolLimit ?? MAX_LARGE_TEXT_CHARS);

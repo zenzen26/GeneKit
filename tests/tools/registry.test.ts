@@ -15,5 +15,6 @@ describe('tool registration', () => {
     const loaded = await tool.load();
     expect(loaded.run).toBe(getTool(id)!.run);
     expect(loaded.runBatch).toBe(getTool(id)!.runBatch);
+    expect(loaded.startStream).toBe(getTool(id)!.startStream);
   });
 });

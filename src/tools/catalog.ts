@@ -2,6 +2,7 @@ import type { Category, ToolInfo, Tool } from './types';
 import { cleanSequenceTool } from './clean-sequence';
 import { sequenceInfoTool } from './sequence-info';
 import { gcWindowTool } from './gc-window';
+import { filterRecordsTool } from './filter-records';
 import { reverseComplementTool } from './reverse-complement';
 import { transcribeTool } from './transcribe';
 import { translateTool } from './translate';
@@ -26,6 +27,7 @@ import { distanceMatrixTool } from './distance-matrix';
 import { buildTreeTool } from './build-tree';
 import { newickInfoTool } from './newick-info';
 import { hardyWeinbergTool } from './hardy-weinberg';
+import { hweTestTool } from './hwe-test';
 import { vcfViewerTool } from './vcf-viewer';
 import { genbankConvertTool } from './genbank-convert';
 
@@ -34,6 +36,7 @@ export const TOOL_INFOS: readonly ToolInfo[] = [
   cleanSequenceTool,
   sequenceInfoTool,
   gcWindowTool,
+  filterRecordsTool,
   reverseComplementTool,
   transcribeTool,
   translateTool,
@@ -58,6 +61,7 @@ export const TOOL_INFOS: readonly ToolInfo[] = [
   buildTreeTool,
   newickInfoTool,
   hardyWeinbergTool,
+  hweTestTool,
   vcfViewerTool,
   genbankConvertTool,
 ];
@@ -70,6 +74,6 @@ export const getToolInfo = (id: string): ToolInfo | undefined => byId.get(id);
 
 /** Downloads a tool's code the first time it is needed. */
 export async function loadTool(tool: ToolInfo): Promise<Tool> {
-  const { run, runBatch } = await tool.load();
-  return { ...tool, run, runBatch };
+  const { run, runBatch, startStream } = await tool.load();
+  return { ...tool, run, runBatch, startStream };
 }

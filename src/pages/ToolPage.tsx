@@ -69,7 +69,8 @@ export default function ToolPage({ tool }: { tool: ToolInfo }) {
               {job.state.status === 'reading' &&
                 `Reading the input… ${formatSize(job.state.bytes)} of ${formatSize(job.state.total)}`}
               {job.state.status === 'running' && 'Running the tool…'}
-              {job.state.status === 'done' && `Done. The output has ${formatInteger(job.state.outputs[0].characters)} characters.`}
+              {job.state.status === 'done' &&
+                `Done. ${job.state.outputs[0].note ? `${job.state.outputs[0].note} ` : ''}The output has ${formatInteger(job.state.outputs[0].characters)} characters.`}
             </span>
           </div>
           <div role="alert" className="text-sm text-danger">{outcome && 'error' in outcome ? outcome.error : ''}</div>

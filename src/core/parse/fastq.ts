@@ -68,3 +68,7 @@ export async function* streamFastq(lines: AsyncIterable<string>): AsyncGenerator
   }
   reader.end();
 }
+
+export function formatFastq(records: readonly FastqRecord[]): string {
+  return records.map(({ id, description, sequence, quality }) => `@${description || id}\n${sequence}\n+\n${quality}`).join('\n');
+}
