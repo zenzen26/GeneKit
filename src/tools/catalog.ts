@@ -7,6 +7,7 @@ import { translateTool } from './translate';
 import { reverseTranslateTool } from './reverse-translate';
 import { sixFrameTool } from './six-frame';
 import { orfFinderTool } from './orf-finder';
+import { codonUsageTool } from './codon-usage';
 import { spliceIntronsTool } from './splice-introns';
 import { proteinMassTool } from './protein-mass';
 import { findMotifTool } from './find-motif';
@@ -36,6 +37,7 @@ export const TOOL_INFOS: readonly ToolInfo[] = [
   reverseTranslateTool,
   sixFrameTool,
   orfFinderTool,
+  codonUsageTool,
   spliceIntronsTool,
   proteinMassTool,
   findMotifTool,

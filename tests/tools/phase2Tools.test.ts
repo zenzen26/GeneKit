@@ -529,3 +529,28 @@ describe('Reverse Translate tool', () => {
     expect(run('reverse-translate', 'mw', { code: 'vertebrateMito' })).toBe('>sequence back-translated\nATRTGR');
   });
 });
+
+describe('codon-usage', () => {
+  it('reports counts, GC by codon position, CAI and the 64-codon table for each record', () => {
+    const report = run('codon-usage', '>a\nATGCTGAAATAAGC\n>b\nATGNNNTAAGGG');
+    const [first, second] = report.split('\n\n');
+    expect(first.split('\n').slice(0, 5)).toEqual([
+      '# a',
+      'Codons: 4',
+      'GC: 25.00% (GC1 25.00%, GC2 0.00%, GC3 50.00%)',
+      'CAI (E. coli, Sharp & Li 1987): 1.000',
+      'Note: 2 bases after the last full codon ignored.',
+    ]);
+    expect(first).toContain('Codon\tAmino acid\tCount\tPer thousand\tRSCU');
+    expect(first).toContain('CTG\tLeu\t1\t250.0\t6.00');
+    expect(first).toContain('TTA\tLeu\t0\t0.0\t0.00');
+    expect(first).toContain('TGT\tCys\t0\t0.0\t-');
+    expect(first.split('\n').filter((line) => /^[ACGT]{3}\t/.test(line))).toHaveLength(64);
+    expect(second).toContain('Note: 1 codon with letters other than A, C, G and T left out.');
+    expect(second).toContain('Note: 1 internal stop codon (codon 3).');
+  });
+
+  it('skips CAI for a code with different codons', () => {
+    expect(run('codon-usage', 'ATGAAATAA', { code: 'vertebrateMito' })).toContain('CAI (E. coli, Sharp & Li 1987): not calculated');
+  });
+});

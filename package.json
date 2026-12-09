@@ -14,7 +14,8 @@
     "phylotree": ".venv\\Scripts\\python scripts/generate-phylotree.py",
     "lint": "oxlint --deny-warnings",
     "tm-salt-fixtures": ".venv\\Scripts\\python scripts/generate-tm-salt-fixtures.py",
-    "genetic-codes": ".venv\\Scripts\\python scripts/generate-genetic-codes.py"
+    "genetic-codes": ".venv\\Scripts\\python scripts/generate-genetic-codes.py",
+    "codon-fixtures": ".venv\\Scripts\\python scripts/generate-codon-fixtures.py"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
