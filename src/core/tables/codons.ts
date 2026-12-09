@@ -1,3 +1,5 @@
+import { GENETIC_CODE_DATA } from './geneticCodes.generated';
+
 const BASES = 'TCAG';
 
 export interface GeneticCode {
@@ -7,6 +9,8 @@ export interface GeneticCode {
   starts: readonly string[];
 }
 
+export type GeneticCodeKey = keyof typeof GENETIC_CODE_DATA;
+
 function buildCodons(aminoAcids: string): Record<string, string> {
   const codons: Record<string, string> = {};
   let i = 0;
@@ -14,19 +18,7 @@ function buildCodons(aminoAcids: string): Record<string, string> {
   return codons;
 }
 
-export const GENETIC_CODES = {
-  standard: {
-    id: 1,
-    name: 'Standard',
-    codons: buildCodons('FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'),
-    starts: ['TTG', 'CTG', 'ATG'],
-  },
-  vertebrateMito: {
-    id: 2,
-    name: 'Vertebrate Mitochondrial',
-    codons: buildCodons('FFLLSSSSYY**CCWWLLLLPPPPHHQQRRRRIIMMTTTTNNKKSS**VVVVAAAADDEEGGGG'),
-    starts: ['ATT', 'ATC', 'ATA', 'ATG', 'GTG'],
-  },
-} as const satisfies Record<string, GeneticCode>;
-
-export type GeneticCodeKey = keyof typeof GENETIC_CODES;
+/** The NCBI genetic codes, in table-number order. */
+export const GENETIC_CODES = Object.fromEntries(
+  Object.entries(GENETIC_CODE_DATA).map(([key, { id, name, aminoAcids, starts }]) => [key, { id, name, codons: buildCodons(aminoAcids), starts }]),
+) as Record<string, GeneticCode> as Record<GeneticCodeKey, GeneticCode>;

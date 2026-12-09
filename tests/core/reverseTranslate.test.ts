@@ -59,9 +59,11 @@ describe('back-translating a protein', () => {
   });
 
   it('round-trips: any codon picked from the patterns translates back to the protein', () => {
-    // Every residue here has an exact pattern in both codes (no L, R, S or stop).
-    const protein = 'MACDEFGHIKNPQTVWY';
+    // Only residues with an exact pattern in the code (in the standard code: all but L, R, S and stop).
     for (const code of CODES) {
+      const table = backTranslationTable(code);
+      const protein = [...'MACDEFGHIKNPQTVWY'].filter((letter) => table.get(letter)?.alsoMatches.length === 0).join('');
+      if (code === 'standard') expect(protein).toBe('MACDEFGHIKNPQTVWY');
       const { sequence } = reverseTranslate(protein, code);
       for (let trial = 0; trial < 20; trial++) {
         let dna = '';

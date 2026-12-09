@@ -350,9 +350,14 @@ describe('genbank-convert', () => {
     expect(() => run('genbank-convert', genbank.replaceAll('CDS', 'gene'), { output: 'proteins' })).toThrow(/No CDS features/);
   });
 
+  it('translates with the transl_table genetic code', () => {
+    const ciliate = genbank.replace('/transl_table=1', '/transl_table=6');
+    expect(run('genbank-convert', ciliate, { output: 'proteins' }).split('\n')[1]).toBe('MAQE');
+  });
+
   it('refuses to guess a genetic code it does not know', () => {
-    const odd = genbank.replace('/transl_table=1', '/transl_table=11');
-    expect(() => run('genbank-convert', odd, { output: 'proteins' })).toThrow(/genetic code table 11 is not supported/);
+    const odd = genbank.replace('/transl_table=1', '/transl_table=27');
+    expect(() => run('genbank-convert', odd, { output: 'proteins' })).toThrow(/genetic code table 27 is not supported/);
   });
 });
 

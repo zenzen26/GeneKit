@@ -3,7 +3,8 @@ import translations from '../fixtures/translate.json';
 import tables from '../fixtures/tables.json';
 import aminoAcidCodes from '../fixtures/amino_acid_codes.json';
 import { AMINO_ACIDS } from '../../src/core/tables/aminoAcids';
-import { GENETIC_CODES } from '../../src/core/tables/codons';
+import geneticCodes from '../fixtures/genetic_codes.json';
+import { GENETIC_CODES, type GeneticCodeKey } from '../../src/core/tables/codons';
 import { translate } from '../../src/core/translate/translate';
 
 describe('translate matches Biopython', () => {
@@ -46,6 +47,34 @@ describe('genetic code tables match Biopython', () => {
     }
     expect(forward).toEqual(reference.forward);
     expect(stops.sort()).toEqual(reference.stops);
+  });
+});
+
+describe('every NCBI genetic code matches Biopython', () => {
+  const keys = Object.keys(geneticCodes.tables) as GeneticCodeKey[];
+
+  it('offers exactly the generated tables, in table-number order, keeping the original keys', () => {
+    expect(Object.keys(GENETIC_CODES)).toEqual(keys);
+    expect(keys.map((key) => GENETIC_CODES[key].id)).toEqual([1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 16, 21, 22, 23, 24, 25, 26]);
+    expect(GENETIC_CODES.standard.id).toBe(1);
+    expect(GENETIC_CODES.vertebrateMito.id).toBe(2);
+  });
+
+  it.each(keys)('%s: all 64 codons translate as Seq.translate does, with the same start codons', (key) => {
+    const reference = geneticCodes.tables[key];
+    const code = GENETIC_CODES[key];
+    expect(code.id).toBe(reference.id);
+    expect(reference.names).toContain(code.name.split(/, | and /)[0]);
+    expect(translate(reference.codons.join(''), { code: key })).toBe(reference.translation);
+    expect(Object.keys(code.codons).sort()).toEqual([...reference.codons].sort());
+    expect([...code.starts].sort()).toEqual(reference.starts);
+  });
+
+  it('gives every amino acid in every code a name', () => {
+    const named = new Set(AMINO_ACIDS.map(({ letter }) => letter));
+    for (const code of Object.values(GENETIC_CODES)) {
+      expect(Object.values(code.codons).filter((aa) => aa !== '*' && !named.has(aa))).toEqual([]);
+    }
   });
 });
 

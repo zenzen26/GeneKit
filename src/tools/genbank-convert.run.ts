@@ -1,12 +1,12 @@
 import { formatFasta } from '../core/parse/fasta';
 import { extractFeature, parseGenBank, type GenBankFeature, type GenBankRecord } from '../core/parse/genbank';
-import type { GeneticCodeKey } from '../core/tables/codons';
+import { GENETIC_CODES, type GeneticCodeKey } from '../core/tables/codons';
 import { translate } from '../core/translate/translate';
 import { formatInteger } from '../lib/format';
 import type { ToolRun } from './types';
 
 const STRANDS = { 1: '+', '-1': '-', 0: 'mixed' } as const;
-const CODE_BY_TABLE: Record<string, GeneticCodeKey> = { '1': 'standard', '2': 'vertebrateMito' };
+const CODE_BY_TABLE = new Map(Object.entries(GENETIC_CODES).map(([key, { id }]) => [String(id), key as GeneticCodeKey]));
 
 const first = (feature: GenBankFeature, key: string) => feature.qualifiers[key]?.[0] ?? '';
 const nameOf = (record: GenBankRecord, feature: GenBankFeature) => first(feature, 'gene') || first(feature, 'locus_tag') || record.id;
@@ -15,7 +15,7 @@ function proteinOf(record: GenBankRecord, feature: GenBankFeature): string {
   const given = first(feature, 'translation');
   if (given) return given;
   const tableId = first(feature, 'transl_table') || '1';
-  const code = CODE_BY_TABLE[tableId];
+  const code = CODE_BY_TABLE.get(tableId);
   if (!code) throw new Error(`${nameOf(record, feature)} has no translation, and genetic code table ${tableId} is not supported.`);
   const start = Math.max(1, Number(first(feature, 'codon_start') || '1')) - 1;
   return translate(extractFeature(record, feature).slice(start), { code, toStop: true });
