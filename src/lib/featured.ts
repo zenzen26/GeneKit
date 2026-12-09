@@ -17,6 +17,16 @@ export const FEATURED: readonly FeaturedItem[] = [
     description: 'Statistics and a preview for FASTQ, FASTA, VCF, GenBank, GFF and BED files of any size, without uploading them.',
   },
   {
+    href: '#/tools/in-silico-pcr',
+    name: 'In-silico PCR',
+    description: 'Where a primer pair binds a template, the products it would make, and checks for primer dimers and hairpins.',
+  },
+  {
+    href: '#/tools/virtual-digest',
+    name: 'Virtual Digest',
+    description: 'Cut linear or circular DNA with any of 98 enzymes, Golden Gate (Type IIS) included, and see the fragment sizes.',
+  },
+  {
     href: '#/workflows/custom',
     name: 'Build a Workflow',
     description: 'Chain tools step by step and share the workflow as a link.',
