@@ -10,6 +10,7 @@ import { compareSamples, comparisonToTsv, countStatuses, STATUS_TEXT, type Compa
 import { EXAMPLE_VCF } from '../core/mtdna/example';
 import { sampleVariants, visibleComparisons, visibleVariants, type SortBy } from '../core/mtdna/view';
 import { readMtCallsInWorker } from '../lib/readMtCallsInWorker';
+import { checkContamination } from '../core/mtdna/contamination';
 import { downloadFile } from '../lib/download';
 import { fractionBand, summarise, variantsToTsv, type FractionBand } from '../core/mtdna/summary';
 import { formatInteger, formatPercent, formatSize } from '../lib/format';
@@ -215,6 +216,8 @@ export default function MtDnaPage() {
   const { tree, error: treeError } = usePhylotree(merged !== null);
   const firstHaplogroup = useClassification(tree, firstVariants);
   const secondHaplogroup = useClassification(tree, secondVariants);
+  const firstContamination = useMemo(() => (tree ? checkContamination(tree, firstVariants) : undefined), [tree, firstVariants]);
+  const secondContamination = useMemo(() => (tree && comparing ? checkContamination(tree, secondVariants) : undefined), [tree, comparing, secondVariants]);
 
   const summary = summarise(single.map(({ variant }) => variant));
   const counts = countStatuses(compared);
@@ -415,8 +418,8 @@ export default function MtDnaPage() {
               <p role="alert" className="text-sm text-danger">The haplogroup tree could not be loaded: {treeError}</p>
             ) : (
               <div className={`grid gap-4 ${comparing ? 'lg:grid-cols-2' : ''}`}>
-                <HaplogroupCard sample={sample} result={firstHaplogroup} treeName={tree?.name ?? ''} />
-                {comparing && <HaplogroupCard sample={compareWith} result={secondHaplogroup} treeName={tree?.name ?? ''} />}
+                <HaplogroupCard sample={sample} result={firstHaplogroup} treeName={tree?.name ?? ''} contamination={firstContamination} />
+                {comparing && <HaplogroupCard sample={compareWith} result={secondHaplogroup} treeName={tree?.name ?? ''} contamination={secondContamination} />}
               </div>
             )}
             {comparing && firstHaplogroup && secondHaplogroup && (

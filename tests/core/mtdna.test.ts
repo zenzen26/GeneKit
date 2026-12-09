@@ -135,7 +135,7 @@ describe('reading calls', () => {
     const set = await readMtCalls(vcf(['chrM\t263\t.\tA\tG\t.\tPASS\t.\tGT:AF:DP\t1:0.998:900\t0'], 'S1\tS2'));
     expect(set.format).toBe('vcf');
     expect(set.samples).toEqual(['S1', 'S2']);
-    expect(set.calls).toEqual([{ sample: 'S1', position: 263, ref: 'A', alt: 'G', alleleFraction: 0.998, depth: 900, filter: 'PASS' }]);
+    expect(set.calls).toEqual([{ sample: 'S1', position: 263, ref: 'A', alt: 'G', alleleFraction: 0.998, depth: 900, filter: 'PASS', heteroplasmic: false }]);
   });
 
   it('takes the fraction from AD when there is no AF, and reads each ALT of a multi-allelic site', async () => {
@@ -169,7 +169,7 @@ describe('reading calls', () => {
 
   it('treats a homozygous alternative genotype without a fraction as 100%', async () => {
     const set = await readMtCalls(vcf(['chrM\t73\t.\tA\tG\t.\t.\t.\tGT\t1/1\t0/0']));
-    expect(set.calls).toEqual([{ sample: 'S1', position: 73, ref: 'A', alt: 'G', alleleFraction: 1, depth: null, filter: null }]);
+    expect(set.calls).toEqual([{ sample: 'S1', position: 73, ref: 'A', alt: 'G', alleleFraction: 1, depth: null, filter: null, heteroplasmic: false }]);
   });
 
   it('reads fractions from INFO in a sites-only VCF', async () => {

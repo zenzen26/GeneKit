@@ -1,3 +1,4 @@
+import type { ContaminationCheck } from '../../core/mtdna/contamination';
 import { PROFILE_FROM, QUALITY_WARNING, type Classification } from '../../core/mtdna/haplogroup';
 
 const asPercent = (quality: number) => `${(quality * 100).toFixed(1)}%`;
@@ -11,7 +12,27 @@ function VariantList({ label, items, empty }: { label: string; items: string[]; 
   );
 }
 
-export function HaplogroupCard({ sample, result, treeName }: { sample: string; result: Classification | null; treeName: string }) {
+/** The contamination line: a second haplogroup in the heteroplasmic sites, or why there is no sign of one. */
+function Contamination({ check }: { check: ContaminationCheck | null | undefined }) {
+  if (check === undefined) return null;
+  if (check === null) return <p className="mt-3 text-ink-soft text-pretty">No heteroplasmic sites, so contamination cannot be checked.</p>;
+  if (!check.contaminated) {
+    return (
+      <p className="mt-3 text-ink-soft text-pretty">
+        No sign of contamination: the {check.heteroplasmicSites} heteroplasmic {check.heteroplasmicSites === 1 ? 'site does' : 'sites do'} not point to a second haplogroup.
+      </p>
+    );
+  }
+  return (
+    <p role="note" className="mt-3 rounded-md border border-danger/40 bg-danger/5 p-2 text-danger text-pretty">
+      Possible contamination or a sample mix: the minor alleles fit a second haplogroup, {check.minor.haplogroup} ({check.distance} steps from{' '}
+      {check.major.haplogroup}), at about {((check.level ?? 0) * 100).toFixed(1)}% of reads, backed by {check.supportingMajor + check.supportingMinor} haplogroup-defining
+      heteroplasmic sites. Checked the way haplocheck does.
+    </p>
+  );
+}
+
+export function HaplogroupCard({ sample, result, treeName, contamination }: { sample: string; result: Classification | null; treeName: string; contamination?: ContaminationCheck | null }) {
   if (!result) return <section aria-label={`Haplogroup of ${sample}`} className="rounded-md border border-rule bg-card p-4 text-sm text-ink-soft">Working out the haplogroup…</section>;
   const [best, ...others] = result.hits;
   const low = best.quality <= QUALITY_WARNING;
@@ -34,6 +55,7 @@ export function HaplogroupCard({ sample, result, treeName }: { sample: string; r
         <VariantList label="Expected, not found" items={result.missing} empty="None" />
         <VariantList label="Not explained" items={result.extra} empty="None" />
       </dl>
+      <Contamination check={contamination} />
       <p className="mt-3 text-xs text-ink-soft text-pretty">
         From {result.profile.length} variants at {PROFILE_FROM * 100}% or more of reads. {treeName}, scored the way Haplogrep 3 does
         (Kulczynski measure, phylogenetic weights). "Not explained" variants are usually private mutations; many of them

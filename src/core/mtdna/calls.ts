@@ -11,6 +11,11 @@ export interface MtCall {
   alleleFraction: number | null;
   depth: number | null;
   filter: string | null;
+  /**
+   * From the genotype: true for a mixed call (mutserve writes 0/1), false for a single allele (1). Undefined when the
+   * file has no genotype; then the allele fraction decides (see contamination.ts).
+   */
+  heteroplasmic?: boolean;
 }
 
 export interface MtCallSet {
@@ -113,6 +118,7 @@ function callsFromRecord(record: VcfRecord, header: VcfHeader): MtCall[] {
         alleleFraction: homozygous ? 1 : fraction,
         depth: depthFor(record, call, infoIsSample),
         filter: record.filter ? record.filter.join(';') : null,
+        ...(typeof call?.GT === 'string' && /\d/.test(call.GT) ? { heteroplasmic: new Set(call.GT.split(/[/|]/).filter((allele) => allele !== '.')).size > 1 } : {}),
       });
     }
   });

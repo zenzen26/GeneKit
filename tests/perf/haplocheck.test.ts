@@ -3,6 +3,7 @@ import { gunzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { annotateCall, readMtCalls } from '../../src/core/mtdna/calls';
 import { buildPhylotree, classify, profileFromVariants } from '../../src/core/mtdna/haplogroup';
+import { checkContamination } from '../../src/core/mtdna/contamination';
 import { PHYLOTREE_NAME, PHYLOTREE_TREE, PHYLOTREE_WEIGHTS } from '../../src/core/mtdna/phylotree.generated';
 
 /**
@@ -20,6 +21,7 @@ interface HaplocheckRow {
   hgMajor: string;
   hgMajorQ: string;
   status: string;
+  overallLevel: string;
 }
 
 function readHaplocheck(path: string): HaplocheckRow[] {
@@ -58,5 +60,17 @@ describe.skipIf(!vcfPath || !htmlPath)('haplogroups agree with haplocheck on rea
     for (const row of [...deeper, ...differ]) console.log(`${row.id}: haplocheck ${row.hgMajor} (${row.hgMajorQ}), GeneKit ${row.ours} (${row.quality})`);
     expect(clean.length).toBeGreaterThan(0);
     expect(differ.map((row) => row.id)).toEqual([]);
+
+    // Contamination: haplocheck's status (YES/NO) against GeneKit's check on the same calls.
+    const verdicts = expected.map((row) => {
+      const variants = set.calls.filter((call) => call.sample === row.id).map(annotateCall);
+      const check = checkContamination(tree, variants);
+      return { id: row.id, haplocheck: row.status, ours: check?.contaminated ? 'YES' : 'NO', level: check?.level ?? null, minor: check?.minor.haplogroup, expectedLevel: row.overallLevel };
+    });
+    const disagreements = verdicts.filter((v) => v.ours !== v.haplocheck);
+    for (const v of verdicts.filter((x) => x.ours === 'YES' || x.haplocheck === 'YES')) {
+      console.log(`${v.id}: haplocheck ${v.haplocheck} (level ${v.expectedLevel}), GeneKit ${v.ours} (level ${v.level?.toFixed(3)}, minor ${v.minor})`);
+    }
+    expect(disagreements.map((v) => v.id)).toEqual([]);
   }, 120_000);
 });
