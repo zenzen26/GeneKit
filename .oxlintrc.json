@@ -55,6 +55,7 @@
     "dist",
     "node_modules",
     "src/core/mtdna/reference.generated.ts",
-    "src/core/mtdna/phylotree.generated.ts"
+    "src/core/mtdna/phylotree.generated.ts",
+    ".claude"
   ]
 }

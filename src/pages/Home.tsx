@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import { CATEGORIES, TOOL_INFOS } from '../tools/catalog';
 import { ENTRIES, searchEntries } from '../tools/search';
+import { FEATURED } from '../lib/featured';
 
 const CARD = 'block h-full rounded-md border border-rule bg-card p-4 transition-colors hover:border-ink';
 
@@ -61,6 +62,20 @@ export default function Home({ query, onQueryChange }: HomeProps) {
         </section>
       ) : (
         <>
+          <section className="mt-8" aria-labelledby="cat-featured">
+            <h2 id="cat-featured" className="text-sm font-semibold tracking-wider text-ink-soft uppercase">Featured</h2>
+            <ul className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {FEATURED.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href} className={`${CARD} border-ink/30`}>
+                    <span className="font-medium">{item.name}</span>
+                    <span className="mt-1 block text-sm text-ink-soft text-pretty">{item.description}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
           {CATEGORIES.map((category) => (
             <section key={category} className="mt-8" aria-labelledby={`cat-${category}`}>
               <h2 id={`cat-${category}`} className="text-sm font-semibold tracking-wider text-ink-soft uppercase">{category}</h2>

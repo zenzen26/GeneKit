@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { ABOUT_SECTIONS } from '../../pages/aboutSections';
+import { FEATURED, isFeaturedActive } from '../../lib/featured';
 import { CATEGORIES, TOOL_INFOS } from '../../tools/catalog';
 import { ENTRIES, searchEntries, type Entry } from '../../tools/search';
 import { Version } from './Version';
@@ -129,6 +130,13 @@ export function Sidebar({ route, query, onQueryChange }: SidebarProps) {
         ) : (
           <>
             <NavLink href="#/" active={!section} onNavigate={close}>Home</NavLink>
+            <Group heading="Featured">
+              {FEATURED.map((item) => (
+                <NavLink key={item.href} href={item.href} active={isFeaturedActive(item, section, id)} onNavigate={close}>
+                  {item.name}
+                </NavLink>
+              ))}
+            </Group>
             {CATEGORIES.map((category) => (
               <Group key={category} heading={category}>
                 {TOOL_INFOS.filter((tool) => tool.category === category).map((tool) => (

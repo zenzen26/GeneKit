@@ -8,3 +8,6 @@ dist/
 .venv/
 .claude/skills/
 .claude/commands/
+
+# Temporary git worktrees made by Claude Code agents
+.claude/worktrees/
