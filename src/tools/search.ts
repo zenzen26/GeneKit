@@ -10,7 +10,7 @@ export interface Entry {
 
 export const PAGE_ENTRIES: readonly Entry[] = [
   { id: 'file-check', name: 'File Check', description: 'Statistics, quality and a preview for FASTQ, FASTA, VCF, GenBank, GFF/GTF and BED files of any size, plain or gzipped (.gz).', href: '#/file-check', group: 'More' },
-  { id: 'workflows', name: 'Workflows', description: 'Chain several tools in a row, such as clean, reverse-complement, translate.', href: '#/workflows', group: 'More' },
+  { id: 'workflows', name: 'Workflows', description: 'Chain several tools in a row, from presets such as clean, reverse-complement, translate, or build your own and share it as a link.', href: '#/workflows', group: 'More' },
   { id: 'mtdna', name: 'Heteroplasmy Map', description: 'Plot mitochondrial variants from a VCF or mutserve file on a circular mtDNA map, coloured by allele fraction, with gene and protein effect.', href: '#/mtdna', group: 'Mitochondria' },
   { id: 'codons', name: 'Codon Lookup', description: 'Look up what a codon codes for, with codon tables for the standard and mitochondrial genetic codes.', href: '#/codons', group: 'Lookup Tables' },
   { id: 'settings', name: 'Settings', description: 'See and clear the files kept in this browser to pick again, the last five loaded.', href: '#/settings', group: 'Settings' },
