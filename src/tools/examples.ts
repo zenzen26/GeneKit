@@ -76,6 +76,11 @@ export const EXAMPLES: Readonly<Record<string, ToolExample>> = {
   'ts-tv': { input: '>a\nGCAACGCACAACGAAAACCCTTAGGGACTGGATTATTTCGTGATCGTTGTAGTTATTGGAAGTACGGGCATCAACCCAGTT\n>b\nTTATCTGACAAAGAAAGCCGTCAACGGCTGGATAATTTCGCGATCGTGCTGGTTACTGGCGGTACGAGTGTTCCTTTGGGT\n' },
   'consensus-profile': { input: ALIGNED },
   'melting-temp': { input: '>forward\nAGCGGATAACAATTTCACACAGGA\n>reverse\nGTAAAACGACGGCCAGT\n' },
+  // M13 forward and reverse primers around a pUC19-style multiple cloning site.
+  'in-silico-pcr': {
+    input:
+      '>template\nTTGACGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTCATAGCTGTTTCCTGACCAT\n>M13 forward\nGTAAAACGACGGCCAGT\n>M13 reverse\nCAGGAAACAGCTATGAC\n',
+  },
   'primer-check': { input: '>forward\nAGCGGATAACAATTTCACACAGGA\n' },
   'distance-matrix': { input: ALIGNED },
   'build-tree': { input: ALIGNED },

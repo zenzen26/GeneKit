@@ -22,3 +22,9 @@ describe('the shared example gene', () => {
     expect(() => runTool(TOOLS.find((t) => t.id === 'protein-mass')!, '>gene1\nMAIVMGRWKGARGSNEF*')).not.toThrow();
   });
 });
+
+describe('the in-silico PCR example', () => {
+  it('gives the one 94 bp M13 product', () => {
+    expect(runTool(TOOLS.find((t) => t.id === 'in-silico-pcr')!, EXAMPLES['in-silico-pcr'].input)).toMatch(/^1 product:\n.*\n1\s+94\s+6–99/m);
+  });
+});
