@@ -6,7 +6,7 @@ const names = (query: string) => searchEntries(ENTRIES, query).map((entry) => en
 
 describe('search entries', () => {
   it('lists every tool and page', () => {
-    expect(ENTRIES).toHaveLength(TOOLS.length + 6);
+    expect(ENTRIES).toHaveLength(TOOLS.length + 7);
     expect(new Set(ENTRIES.map((entry) => entry.href)).size).toBe(ENTRIES.length);
   });
 

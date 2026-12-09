@@ -17,6 +17,11 @@ export const FEATURED: readonly FeaturedItem[] = [
     description: 'Statistics and a preview for FASTQ, FASTA, VCF, GenBank, GFF and BED files of any size, without uploading them.',
   },
   {
+    href: '#/viewer',
+    name: 'Sequence Map',
+    description: 'A GenBank record or any sequence drawn as a map: features, ORFs, cut sites and motif hits on one ruler.',
+  },
+  {
     href: '#/tools/in-silico-pcr',
     name: 'In-silico PCR',
     description: 'Where a primer pair binds a template, the products it would make, and checks for primer dimers and hairpins.',

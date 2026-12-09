@@ -151,6 +151,7 @@ export function Sidebar({ route, query, onQueryChange }: SidebarProps) {
             </Group>
             <Group heading="More">
               <NavLink href="#/file-check" active={section === 'file-check'} onNavigate={close}>File Check</NavLink>
+              <NavLink href="#/viewer" active={section === 'viewer'} onNavigate={close}>Sequence Map</NavLink>
               <NavLink href="#/workflows" active={section === 'workflows'} onNavigate={close}>Workflows</NavLink>
             </Group>
             <Group heading="Lookup Tables">
