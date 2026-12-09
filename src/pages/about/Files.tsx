@@ -65,6 +65,12 @@ export default function Files() {
           from the moment you fetched it: if the file on the site changes, fetch it again to get the new version.
         </p>
         <p>
+          There is no limit on how much is kept, so five very large files can take several gigabytes of disk space. Saving
+          a large file takes a few seconds in the background. When kept files reach 100 MB each or 1 GB in all, the list
+          and Settings warn you and show how much space they use. If the browser runs out of room for this site, new
+          files are kept only until the page is closed, and nothing else is affected.
+        </p>
+        <p>
           To remove them, go to <a href="#/settings" className="text-accent-strong underline">Settings → Local Files</a>,
           where you can remove one file or clear them all. In a private window, or if the browser refuses to store them,
           they are kept only until you close or reload the page.

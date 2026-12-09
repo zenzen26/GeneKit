@@ -76,3 +76,25 @@ describe('recent files', () => {
     expect(calls).toBe(before);
   });
 });
+
+describe('storage warning', () => {
+  it('stays quiet for small files', async () => {
+    const { storageWarning } = await import('../../src/lib/recentFiles');
+    expect(storageWarning([{ name: 'a.fa', size: 5_000_000 }], true)).toBeNull();
+  });
+
+  it('names a large file and the disk space used, and says how to remove it', async () => {
+    const { storageWarning, LARGE_FILE_BYTES } = await import('../../src/lib/recentFiles');
+    const warning = storageWarning([{ name: 'reads.fq.gz', size: 2 * LARGE_FILE_BYTES }, { name: 'a.fa', size: 1024 }], true)!;
+    expect(warning).toMatch(/reads\.fq\.gz is 200 MB/);
+    expect(warning).toMatch(/disk space/);
+    expect(warning).toMatch(/Settings → Local Files/);
+  });
+
+  it('warns about the total once it passes 1 GB, and not when nothing is saved to disk', async () => {
+    const { storageWarning } = await import('../../src/lib/recentFiles');
+    const files = Array.from({ length: 5 }, (_, i) => ({ name: `f${i}`, size: 450 * 1024 * 1024 }));
+    expect(storageWarning(files, true)).toMatch(/2\.2 GB of disk space .*5 of them are over 100 MB/);
+    expect(storageWarning(files, false)).toBeNull();
+  });
+});

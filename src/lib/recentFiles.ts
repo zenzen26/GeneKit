@@ -3,6 +3,25 @@ import { useEffect, useSyncExternalStore } from 'react';
 /** How many loaded files are kept to pick again. Loading a sixth drops the oldest. */
 export const MAX_RECENT_FILES = 5;
 
+/** A kept file this big, or kept files this big in all, earn a warning about the disk space they take. */
+export const LARGE_FILE_BYTES = 100 * 1024 * 1024;
+export const LARGE_TOTAL_BYTES = 1024 * 1024 * 1024;
+
+const megabytes = (bytes: number) => (bytes >= LARGE_TOTAL_BYTES ? `${(bytes / LARGE_TOTAL_BYTES).toFixed(1)} GB` : `${Math.round(bytes / 1024 / 1024)} MB`);
+
+/**
+ * There is no cap on what is kept, so large files are called out: they sit in the browser's storage on this
+ * computer, as big as the files themselves, until removed. Null when nothing is large, or when nothing is saved.
+ */
+export function storageWarning(files: readonly Pick<RecentFile, 'name' | 'size'>[], saved: boolean): string | null {
+  const total = files.reduce((sum, file) => sum + file.size, 0);
+  const large = files.filter((file) => file.size >= LARGE_FILE_BYTES);
+  // Unsaved files are only references to files on disk (or downloads the browser holds), gone on reload: no disk is used.
+  if (!saved || (large.length === 0 && total < LARGE_TOTAL_BYTES)) return null;
+  const which = large.length === 1 ? `${large[0].name} is ${megabytes(large[0].size)}` : `${large.length} of them are over ${megabytes(LARGE_FILE_BYTES)}`;
+  return `Kept files use ${megabytes(total)} of disk space on this computer (${which}). They stay until you remove them in Settings → Local Files. If the browser runs out of room for this site, new files are kept only until the page is closed.`;
+}
+
 export interface RecentFile {
   id: string;
   name: string;

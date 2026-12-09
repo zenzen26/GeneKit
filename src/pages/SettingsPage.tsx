@@ -1,8 +1,24 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { clearLoadedInputs } from '../components/sequence/useInputSources';
 import { Button } from '../components/ui/Button';
 import { formatSize } from '../lib/format';
-import { MAX_RECENT_FILES, recentFiles, useRecentFiles } from '../lib/recentFiles';
+import { MAX_RECENT_FILES, recentFiles, storageWarning, useRecentFiles } from '../lib/recentFiles';
+
+/** What the browser says this site uses and may use, when it says (navigator.storage.estimate). */
+function useStorageEstimate(deps: unknown) {
+  const [estimate, setEstimate] = useState<{ usage: number; quota: number } | null>(null);
+  useEffect(() => {
+    let live = true;
+    navigator.storage?.estimate?.().then(
+      ({ usage, quota }) => live && usage !== undefined && quota !== undefined && setEstimate({ usage, quota }),
+      () => {},
+    );
+    return () => {
+      live = false;
+    };
+  }, [deps]);
+  return estimate;
+}
 
 const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short' });
 
@@ -10,6 +26,8 @@ export default function SettingsPage() {
   const { files, saved, ready } = useRecentFiles();
   const [status, setStatus] = useState('');
   const total = files.reduce((sum, file) => sum + file.size, 0);
+  const warning = storageWarning(files, saved);
+  const estimate = useStorageEstimate(files);
 
   async function clearAll() {
     await recentFiles.clear();
@@ -56,6 +74,12 @@ export default function SettingsPage() {
           {files.length > 0 && <span className="text-sm text-ink-soft">{files.length} {files.length === 1 ? 'file' : 'files'}, {formatSize(total)} in all</span>}
           <span role="status" className="text-sm text-ink-soft">{status}</span>
         </div>
+        {warning && <p role="note" className="mt-3 rounded-md border border-danger/40 bg-danger/5 p-3 text-sm text-danger text-pretty">{warning}</p>}
+        {estimate && (
+          <p className="mt-3 text-sm text-ink-soft">
+            The browser reports this site using {formatSize(estimate.usage)} of the {formatSize(estimate.quota)} it allows here.
+          </p>
+        )}
       </section>
     </>
   );
