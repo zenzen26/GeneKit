@@ -32,7 +32,7 @@ function Page({ route, query, onQueryChange }: { route: string[]; query: string;
     return tool ? <ToolPage key={tool.id} tool={tool} /> : <NotFound />;
   }
   if (section === 'file-check') return <FileCheckPage />;
-  if (section === 'workflows') return <WorkflowsPage recipeId={id} />;
+  if (section === 'workflows') return <WorkflowsPage recipeId={id} encoded={route[2]} />;
   if (section === 'about') return <AboutPage sectionId={id} />;
   if (section === 'mtdna') return <MtDnaPage />;
   if (section === 'settings') return <SettingsPage />;
