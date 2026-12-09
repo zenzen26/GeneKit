@@ -181,6 +181,7 @@ export function CodonLookupPage({ codeKey, alphabetKey }: LookupPageProps) {
 
   useEffect(() => {
     if (foundCodon) document.getElementById(`codon-${foundCodon}`)?.scrollIntoView({ block: 'nearest' });
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- the table re-renders for a new code (key), so scroll again
   }, [foundCodon, key]);
 
   return (

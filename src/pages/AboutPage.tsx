@@ -21,6 +21,7 @@ export default function AboutPage({ sectionId }: { sectionId?: string }) {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- scroll to the top each time another section opens
   }, [section.id]);
 
   return (

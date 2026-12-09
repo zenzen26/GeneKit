@@ -29,7 +29,7 @@ describe('openLines with gzip', () => {
 
   it('fails clearly on truncated gzip data', async () => {
     const whole = gzipSync('some text that is long enough to need compressing '.repeat(50));
-    await expect(collect(new Blob([whole.subarray(0, whole.length - 20)]))).rejects.toThrow();
+    await expect(collect(new Blob([whole.subarray(0, whole.length - 20)]))).rejects.toThrow(/unexpected EOF/);
   });
 
   it('reads plain text unchanged', async () => {

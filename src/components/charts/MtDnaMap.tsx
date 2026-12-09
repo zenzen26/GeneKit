@@ -1,7 +1,5 @@
 import { MT_FEATURES, RCRS_LENGTH } from '../../core/mtdna/annotate';
 import { angleOf, polar, ringSegment } from '../../core/mtdna/geometry';
-import type { ComparisonStatus } from '../../core/mtdna/compare';
-import type { FractionBand } from '../../core/mtdna/summary';
 import type { MtFeatureKind } from '../../core/mtdna/types';
 
 const SIZE = 860;
@@ -16,27 +14,6 @@ const FEATURE_FILL: Record<MtFeatureKind, string> = {
   rRNA: '#737373',
   tRNA: '#a3a3a3',
   control: '#bfd0f8',
-};
-
-export const BAND_COLOUR: Record<FractionBand, string> = {
-  homoplasmic: '#737373',
-  heteroplasmic: '#1d4ed8',
-  'low-level': '#b42318',
-  unknown: '#a3a3a3',
-};
-
-export const BAND_LABEL: Record<FractionBand, string> = {
-  homoplasmic: 'Homoplasmic (95% or more)',
-  heteroplasmic: 'Heteroplasmic (10% to 95%)',
-  'low-level': 'Low level (under 10%)',
-  unknown: 'Fraction not given',
-};
-
-export const STATUS_COLOUR: Record<ComparisonStatus, string> = {
-  shared: '#a3a3a3',
-  changed: '#1d4ed8',
-  'only-first': '#171717',
-  'only-second': '#b42318',
 };
 
 const labelled =MT_FEATURES.filter((feature) => feature.kind === 'protein' || feature.kind === 'rRNA');
@@ -90,7 +67,8 @@ export function MtDnaMap({ marks, selectedKey, onSelect, title }: MtDnaMapProps)
   const ticks = Array.from({ length: Math.floor(RCRS_LENGTH / TICK_STEP) }, (_, i) => (i + 1) * TICK_STEP);
 
   return (
-    <svg viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={title} className="mx-auto h-auto w-full max-w-3xl select-none">
+    // role="group", not "img": an img hides its content, and each variant below is a focusable button.
+    <svg viewBox={`0 0 ${SIZE} ${SIZE}`} role="group" aria-label={title} className="mx-auto h-auto w-full max-w-3xl select-none">
       <circle cx={CENTRE.x} cy={CENTRE.y} r={RING.reverse[0] - 4} fill="#ffffff" stroke="#e5e5e5" />
 
       {MT_FEATURES.map((feature) => {
@@ -128,7 +106,20 @@ export function MtDnaMap({ marks, selectedKey, onSelect, title }: MtDnaMapProps)
         const base = polar(CENTRE, STEM_START, angle);
         const head = polar(CENTRE, Math.max(...mark.heads.map((h) => radiusFor(h.fraction))), angle);
         return (
-          <g key={mark.key} onClick={() => onSelect(isSelected ? null : mark.key)} className="cursor-pointer">
+          <g
+            key={mark.key}
+            role="button"
+            tabIndex={0}
+            aria-label={mark.title}
+            aria-pressed={isSelected}
+            onClick={() => onSelect(isSelected ? null : mark.key)}
+            onKeyDown={(event) => {
+              if (event.key !== 'Enter' && event.key !== ' ') return;
+              event.preventDefault();
+              onSelect(isSelected ? null : mark.key);
+            }}
+            className="cursor-pointer outline-none focus-visible:[&>line]:stroke-[3]"
+          >
             <title>{mark.title}</title>
             <line x1={base.x} y1={base.y} x2={head.x} y2={head.y} stroke={stroke} strokeWidth={isSelected ? 2 : 1} />
             {mark.heads.map((h, i) => {

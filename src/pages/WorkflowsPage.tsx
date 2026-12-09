@@ -1,4 +1,5 @@
-import { RecipeRunner, stepWord } from '../components/workflows/RecipeRunner';
+import { RecipeRunner } from '../components/workflows/RecipeRunner';
+import { stepWord } from '../components/workflows/stepWord';
 import { WorkflowBuilder } from '../components/workflows/WorkflowBuilder';
 import { getToolInfo } from '../tools/catalog';
 import { PRESETS } from '../workflows/presets';

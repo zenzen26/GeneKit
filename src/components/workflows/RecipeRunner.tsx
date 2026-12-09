@@ -11,13 +11,6 @@ import { getToolInfo, loadTool } from '../../tools/catalog';
 import type { Tool } from '../../tools/types';
 import { RecipeError, runRecipe, type Recipe } from '../../workflows/runner';
 
-const STEP_WORDS = ['First,', 'Then…', 'Finally,'];
-
-export function stepWord(index: number, total: number): string {
-  if (index === 0) return STEP_WORDS[0];
-  return index === total - 1 ? STEP_WORDS[2] : STEP_WORDS[1];
-}
-
 /** Input, Run button and one output per step, for a preset or a custom workflow. */
 export function RecipeRunner({ recipe }: { recipe: Recipe }) {
   const sources = useInputSources();

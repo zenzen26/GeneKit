@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FetchTextError, fetchTextWithLimit } from '../../src/lib/fetchText';
 
 function mockFetch(response: Response | Error) {
-  const fn = vi.fn(async (_input: URL) => {
+  const fn = vi.fn<(input: URL) => Promise<Response>>(async () => {
     if (response instanceof Error) throw response;
     return response;
   });

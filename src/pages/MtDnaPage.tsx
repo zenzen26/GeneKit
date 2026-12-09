@@ -1,12 +1,15 @@
 import { useId, useMemo, useRef, useState, type DragEvent, type ReactNode } from 'react';
-import { BAND_COLOUR, BAND_LABEL, MtDnaMap, STATUS_COLOUR, type MapMark } from '../components/charts/MtDnaMap';
+import { MtDnaMap, type MapMark } from '../components/charts/MtDnaMap';
+import { BAND_COLOUR, BAND_LABEL, STATUS_COLOUR } from '../components/charts/mtdnaColours';
 import { Button } from '../components/ui/Button';
 import { Stat } from '../components/ui/Stat';
-import { HaplogroupCard, useClassification, usePhylotree } from '../components/mtdna/HaplogroupCard';
-import { annotateCall, mergeCallSets, readMtCalls, type MtCallSet, type MtVariant } from '../core/mtdna/calls';
+import { HaplogroupCard } from '../components/mtdna/HaplogroupCard';
+import { useClassification, usePhylotree } from '../lib/usePhylotree';
+import { mergeCallSets, readMtCalls, type MtCallSet, type MtVariant } from '../core/mtdna/calls';
 import { compareSamples, comparisonToTsv, countStatuses, STATUS_TEXT, type ComparisonStatus, type MtComparison } from '../core/mtdna/compare';
 import { EXAMPLE_VCF } from '../core/mtdna/example';
-import { openLines } from '../core/parse/openLines';
+import { sampleVariants, visibleComparisons, visibleVariants, type SortBy } from '../core/mtdna/view';
+import { readMtCallsInWorker } from '../lib/readMtCallsInWorker';
 import { fractionBand, summarise, variantsToTsv, type FractionBand } from '../core/mtdna/summary';
 import { formatInteger, formatPercent, formatSize } from '../lib/format';
 import { errorMessage } from '../lib/errorMessage';
@@ -28,9 +31,9 @@ interface Keyed {
   variant: MtVariant;
 }
 
-type SortBy = 'position' | 'fraction';
-
 const percent = (fraction: number | null | undefined) => (fraction === null || fraction === undefined ? '—' : formatPercent(fraction));
+const variantKey = (variant: MtVariant) => `${variant.position}:${variant.ref}>${variant.alt}`;
+const pText = (p: number | null) => (p === null ? '' : p < 0.0001 ? ', p < 0.0001' : `, p = ${p.toFixed(4)}`);
 const points = (change: number | null) => (change === null ? '—' : `${change > 0 ? '+' : change < 0 ? '−' : ''}${Math.abs(change * 100).toFixed(1)} pts`);
 const sampleName = (name: string) => name || 'the sample';
 
@@ -98,7 +101,7 @@ function ComparisonDetails({ row, first, second }: { row: MtComparison; first: s
     <Facts title={row.label}>
       <Fact term={sampleName(first)}>{side(row.first)}</Fact>
       <Fact term={sampleName(second)}>{side(row.second)}</Fact>
-      <Fact term="Change">{points(row.change)} <span className="text-ink-soft">({statusLabel(row.status, first, second)})</span></Fact>
+      <Fact term="Change">{points(row.change)} <span className="text-ink-soft">({statusLabel(row.status, first, second)}{pText(row.pValue)})</span></Fact>
       <Location loci={row.loci} effects={row.effects} notes={row.notes} />
     </Facts>
   );
@@ -122,24 +125,32 @@ export default function MtDnaPage() {
   const [onlyDifferences, setOnlyDifferences] = useState(false);
   const [minPercent, setMinPercent] = useState(0);
   const [hideHomoplasmic, setHideHomoplasmic] = useState(false);
+  const [passOnly, setPassOnly] = useState(true);
+  const [minDepth, setMinDepth] = useState(0);
+  const depthId = useId();
   const [sortBy, setSortBy] = useState<SortBy>('position');
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
 
   /** Replaces the loaded files, or adds to them. Adding keeps the chosen samples (names can gain a file suffix). */
-  async function accept(name: string, size: number | null, lines: AsyncIterable<string> | Iterable<string>, add = false) {
+  function accept(name: string, size: number | null, set: MtCallSet, add: boolean) {
+    const next = add ? [...files, { name, size, set }] : [{ name, size, set }];
+    const before = merged?.samples ?? [];
+    const after = merge(next).samples;
+    const carry = (old: string) => (add && before.includes(old) ? after[before.indexOf(old)] : '');
+    setFiles(next);
+    setSample(carry(sample) || after[0] || '');
+    // After adding a file, start comparing against its first sample.
+    setCompareWith(add ? (after[before.length] ?? carry(compareWith)) : '');
+    setSelectedKey(null);
+  }
+
+  /** Reads one file at a time; a second drop while one is being read is ignored. */
+  async function load(name: string, size: number | null, read: () => Promise<MtCallSet>, add = false) {
+    if (busy) return;
     setBusy(true);
     setError('');
     try {
-      const set = await readMtCalls(lines);
-      const next = add ? [...files, { name, size, set }] : [{ name, size, set }];
-      const before = merged?.samples ?? [];
-      const after = merge(next).samples;
-      const carry = (old: string) => (add && before.includes(old) ? after[before.indexOf(old)] : '');
-      setFiles(next);
-      setSample(carry(sample) || after[0] || '');
-      // After adding a file, start comparing against its first sample.
-      setCompareWith(add ? (after[before.length] ?? carry(compareWith)) : '');
-      setSelectedKey(null);
+      accept(name, size, await read(), add);
     } catch (problem) {
       setError(errorMessage(problem));
     } finally {
@@ -147,19 +158,13 @@ export default function MtDnaPage() {
     }
   }
 
-  async function loadFile(file: File | undefined, add = false) {
-    if (!file) return;
-    try {
-      const { lines } = await openLines(file);
-      await accept(file.name, file.size, lines, add);
-    } catch (problem) {
-      setError(errorMessage(problem));
-    }
+  function loadFile(file: File | undefined, add = false) {
+    if (file) void load(file.name, file.size, () => readMtCallsInWorker(file), add);
   }
 
   const onDrop = (event: DragEvent) => {
     event.preventDefault();
-    void loadFile(event.dataTransfer.files[0]);
+    loadFile(event.dataTransfer.files[0]);
   };
 
   function removeFile(index: number) {
@@ -170,38 +175,24 @@ export default function MtDnaPage() {
     setSelectedKey(null);
   }
 
-  const variantsOf = useMemo(() => {
-    const cache = new Map<string, MtVariant[]>();
-    return (name: string) => {
-      if (!cache.has(name)) cache.set(name, merged ? merged.calls.filter((call) => call.sample === name).map(annotateCall) : []);
-      return cache.get(name)!;
-    };
-  }, [merged]);
-
   const comparing = compareWith !== '' && compareWith !== sample;
-  const isHomoplasmic = (fraction: number | null | undefined) => fraction !== undefined && fractionBand(fraction) === 'homoplasmic';
-  const aboveMin = (fraction: number | null | undefined) => fraction === null || fraction === undefined || fraction * 100 >= minPercent;
+  // Quality filters decide which calls are trusted (map, comparison and haplogroup); display filters only thin the view.
+  const firstVariants = useMemo(() => (merged ? sampleVariants(merged.calls, sample, { passOnly, minDepth }) : []), [merged, sample, passOnly, minDepth]);
+  const secondVariants = useMemo(
+    () => (merged && comparing ? sampleVariants(merged.calls, compareWith, { passOnly, minDepth }) : []),
+    [merged, comparing, compareWith, passOnly, minDepth],
+  );
+  const hiddenByQuality = merged ? merged.calls.filter((call) => call.sample === sample).length - firstVariants.length : 0;
 
-  const single = useMemo<Keyed[]>(() => {
-    if (comparing) return [];
-    const kept = variantsOf(sample)
-      .map((variant, index) => ({ key: `${index}:${variant.position}${variant.alt}`, variant }))
-      .filter(({ variant }) => aboveMin(variant.alleleFraction) && !(hideHomoplasmic && isHomoplasmic(variant.alleleFraction)));
-    return kept.sort((a, b) =>
-      sortBy === 'fraction' ? (b.variant.alleleFraction ?? -1) - (a.variant.alleleFraction ?? -1) : a.variant.position - b.variant.position,
-    );
-  }, [comparing, variantsOf, sample, minPercent, hideHomoplasmic, sortBy]);
+  const single = useMemo<Keyed[]>(
+    () => (comparing ? [] : visibleVariants(firstVariants, { minPercent, hideHomoplasmic, onlyDifferences: false }, sortBy).map((variant) => ({ key: variantKey(variant), variant }))),
+    [comparing, firstVariants, minPercent, hideHomoplasmic, sortBy],
+  );
 
-  const compared = useMemo<MtComparison[]>(() => {
-    if (!comparing) return [];
-    const rows = compareSamples(variantsOf(sample), variantsOf(compareWith), changePercent / 100).filter((row) => {
-      const fractions = [row.first?.alleleFraction, row.second?.alleleFraction].filter((fraction) => fraction !== undefined);
-      if (onlyDifferences && row.status === 'shared') return false;
-      if (hideHomoplasmic && row.status === 'shared' && fractions.every(isHomoplasmic)) return false;
-      return fractions.some(aboveMin);
-    });
-    return sortBy === 'fraction' ? rows.sort((a, b) => Math.abs(b.change ?? -1) - Math.abs(a.change ?? -1)) : rows;
-  }, [comparing, variantsOf, sample, compareWith, changePercent, onlyDifferences, minPercent, hideHomoplasmic, sortBy]);
+  const compared = useMemo<MtComparison[]>(
+    () => (comparing ? visibleComparisons(compareSamples(firstVariants, secondVariants, changePercent / 100), { minPercent, hideHomoplasmic, onlyDifferences }, sortBy) : []),
+    [comparing, firstVariants, secondVariants, changePercent, minPercent, hideHomoplasmic, onlyDifferences, sortBy],
+  );
 
   const marks = useMemo<MapMark[]>(() => {
     if (comparing) {
@@ -226,8 +217,8 @@ export default function MtDnaPage() {
   }, [comparing, compared, single, sample, compareWith]);
 
   const { tree, error: treeError } = usePhylotree(merged !== null);
-  const firstHaplogroup = useClassification(tree, useMemo(() => variantsOf(sample), [variantsOf, sample]));
-  const secondHaplogroup = useClassification(tree, useMemo(() => (comparing ? variantsOf(compareWith) : []), [variantsOf, comparing, compareWith]));
+  const firstHaplogroup = useClassification(tree, firstVariants);
+  const secondHaplogroup = useClassification(tree, secondVariants);
 
   const summary = summarise(single.map(({ variant }) => variant));
   const counts = countStatuses(compared);
@@ -264,7 +255,7 @@ export default function MtDnaPage() {
         {merged && (
           <Button onClick={() => { addMode.current = true; fileInput.current?.click(); }} disabled={busy}>Add Another File…</Button>
         )}
-        <Button onClick={() => void accept('Example (made up)', null, EXAMPLE_VCF.split('\n'))} disabled={busy}>Try the Example</Button>
+        <Button onClick={() => void load('Example (made up)', null, () => readMtCalls(EXAMPLE_VCF.split('\n')))} disabled={busy}>Try the Example</Button>
         <input
           ref={fileInput}
           type="file"
@@ -272,7 +263,7 @@ export default function MtDnaPage() {
           className="hidden"
           aria-label="Choose a VCF or mutserve file"
           onChange={(event) => {
-            void loadFile(event.target.files?.[0], addMode.current);
+            loadFile(event.target.files?.[0], addMode.current);
             addMode.current = false;
             event.target.value = '';
           }}
@@ -346,6 +337,26 @@ export default function MtDnaPage() {
               />
               <span>% of reads{comparing && ' in both samples'}</span>
             </div>
+            <label className="flex items-center gap-2">
+              <input type="checkbox" name="passOnly" checked={passOnly} onChange={(event) => setPassOnly(event.target.checked)} />
+              Only calls that passed the caller’s filters (PASS)
+            </label>
+            <div className="flex items-center gap-2">
+              <label htmlFor={depthId}>Minimum read depth</label>
+              <input
+                id={depthId}
+                name="minDepth"
+                type="number"
+                min={0}
+                step={10}
+                value={minDepth}
+                onChange={(event) => setMinDepth(Math.max(0, Number(event.target.value) || 0))}
+                className={`${SELECT} w-24`}
+              />
+            </div>
+            {hiddenByQuality > 0 && (
+              <span className="text-ink-soft">{formatInteger(hiddenByQuality)} {hiddenByQuality === 1 ? 'call' : 'calls'} of {sampleName(sample)} left out by these quality filters (and from the haplogroup)</span>
+            )}
             <label className="flex items-center gap-2">
               <input type="checkbox" name="hideHomoplasmic" checked={hideHomoplasmic} onChange={(event) => setHideHomoplasmic(event.target.checked)} />
               Hide homoplasmic variants{comparing ? ' that both samples share' : ' (the common differences from the reference)'}
@@ -497,8 +508,7 @@ export default function MtDnaPage() {
                 <tbody>
                   {comparing
                     ? compared.map((row) => (
-                        <Row key={row.key} selected={selectedKey === row.key} onClick={() => select(row.key)}>
-                          <td className="whitespace-nowrap p-2 font-mono">{row.label}</td>
+                        <Row key={row.key} label={row.label} selected={selectedKey === row.key} onSelect={() => select(row.key)}>
                           <td className="whitespace-nowrap p-2 tabular-nums">{row.first ? percent(row.first.alleleFraction) : 'Not listed'}</td>
                           <td className="whitespace-nowrap p-2 tabular-nums">{row.second ? percent(row.second.alleleFraction) : 'Not listed'}</td>
                           <td className="whitespace-nowrap p-2 tabular-nums">{points(row.change)}</td>
@@ -510,8 +520,7 @@ export default function MtDnaPage() {
                         </Row>
                       ))
                     : single.map(({ key, variant }) => (
-                        <Row key={key} selected={selectedKey === key} onClick={() => select(key)}>
-                          <td className="whitespace-nowrap p-2 font-mono">{variant.label}</td>
+                        <Row key={key} label={variant.label} selected={selectedKey === key} onSelect={() => select(key)}>
                           <td className="whitespace-nowrap p-2 tabular-nums">{percent(variant.alleleFraction)}</td>
                           <td className="whitespace-nowrap p-2 tabular-nums">{variant.depth === null ? '—' : formatInteger(variant.depth)}</td>
                           <td className="whitespace-nowrap p-2 font-mono">{variant.loci.join(', ') || '—'}</td>
@@ -530,9 +539,25 @@ export default function MtDnaPage() {
   );
 }
 
-function Row({ selected, onClick, children }: { selected: boolean; onClick(): void; children: ReactNode }) {
+/** A table row whose variant name is a button (keyboard and screen readers); clicking anywhere on the row also works. */
+function Row({ label, selected, onSelect, children }: { label: string; selected: boolean; onSelect(): void; children: ReactNode }) {
   return (
-    <tr onClick={onClick} aria-selected={selected} className={`cursor-pointer border-b border-rule last:border-b-0 hover:bg-soft ${selected ? 'bg-accent-soft' : ''}`}>
+    // The row click is a mouse convenience; the button in the first cell is the accessible control.
+    // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
+    <tr onClick={onSelect} className={`cursor-pointer border-b border-rule last:border-b-0 hover:bg-soft ${selected ? 'bg-accent-soft' : ''}`}>
+      <td className="whitespace-nowrap p-2">
+        <button
+          type="button"
+          aria-pressed={selected}
+          onClick={(event) => {
+            event.stopPropagation();
+            onSelect();
+          }}
+          className="font-mono underline decoration-rule underline-offset-2 hover:decoration-ink"
+        >
+          {label}
+        </button>
+      </td>
       {children}
     </tr>
   );

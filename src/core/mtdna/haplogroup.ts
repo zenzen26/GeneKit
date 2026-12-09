@@ -160,6 +160,9 @@ export function expectedProfile(tree: Phylotree, nodeIndex: number): Poly[] {
   return [...profile.values()].sort((a, b) => a.position - b.position);
 }
 
+/** Haplogrep warns at this quality or below. */
+export const QUALITY_WARNING = 0.9;
+
 /** Variants at or above this allele fraction go into the profile, as Haplogrep's default --hetLevel 0.9. */
 export const PROFILE_FROM = 0.9;
 

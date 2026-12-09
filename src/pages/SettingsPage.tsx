@@ -16,6 +16,7 @@ function useStorageEstimate(deps: unknown) {
     return () => {
       live = false;
     };
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- re-read the estimate whenever the kept files change
   }, [deps]);
   return estimate;
 }
