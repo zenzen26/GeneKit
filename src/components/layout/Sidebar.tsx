@@ -149,6 +149,9 @@ export function Sidebar({ route, query, onQueryChange }: SidebarProps) {
               <NavLink href="#/codons" active={section === 'codons'} onNavigate={close}>Codon Lookup</NavLink>
               <NavLink href="#/amino-acids" active={section === 'amino-acids'} onNavigate={close}>Amino Acid Lookup</NavLink>
             </Group>
+            <Group heading="Settings">
+              <NavLink href="#/settings" active={section === 'settings'} onNavigate={close}>Local Files</NavLink>
+            </Group>
             <Group heading="About">
               {ABOUT_SECTIONS.map(({ id: sectionId, title }) => (
                 <NavLink key={sectionId} href={`#/about/${sectionId}`} active={section === 'about' && (id ?? ABOUT_SECTIONS[0].id) === sectionId} onNavigate={close}>

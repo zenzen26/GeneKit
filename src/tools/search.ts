@@ -13,6 +13,7 @@ export const PAGE_ENTRIES: readonly Entry[] = [
   { id: 'workflows', name: 'Workflows', description: 'Chain several tools in a row, such as clean, reverse-complement, translate.', href: '#/workflows', group: 'More' },
   { id: 'mtdna', name: 'Heteroplasmy Map', description: 'Plot mitochondrial variants from a VCF or mutserve file on a circular mtDNA map, coloured by allele fraction, with gene and protein effect.', href: '#/mtdna', group: 'Mitochondria' },
   { id: 'codons', name: 'Codon Lookup', description: 'Look up what a codon codes for, with codon tables for the standard and mitochondrial genetic codes.', href: '#/codons', group: 'Lookup Tables' },
+  { id: 'settings', name: 'Settings', description: 'See and clear the files kept in this browser to pick again, the last five loaded.', href: '#/settings', group: 'Settings' },
   { id: 'amino-acids', name: 'Amino Acid Lookup', description: 'Find the codons for an amino acid by name, three-letter or one-letter code, for the standard and mitochondrial genetic codes.', href: '#/amino-acids', group: 'Lookup Tables' },
 ];
 

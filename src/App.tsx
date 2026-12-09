@@ -10,6 +10,7 @@ const AminoAcidLookupPage = lazy(() => import('./pages/LookupPage').then((m) => 
 const MtDnaPage = lazy(() => import('./pages/MtDnaPage'));
 const ToolPage = lazy(() => import('./pages/ToolPage'));
 const WorkflowsPage = lazy(() => import('./pages/WorkflowsPage'));
+const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 import { getToolInfo } from './tools/catalog';
 
 function NotFound() {
@@ -34,6 +35,7 @@ function Page({ route, query, onQueryChange }: { route: string[]; query: string;
   if (section === 'workflows') return <WorkflowsPage recipeId={id} />;
   if (section === 'about') return <AboutPage sectionId={id} />;
   if (section === 'mtdna') return <MtDnaPage />;
+  if (section === 'settings') return <SettingsPage />;
   if (section === 'codons') return <CodonLookupPage codeKey={id} alphabetKey={route[2]} />;
   if (section === 'amino-acids') return <AminoAcidLookupPage codeKey={id} alphabetKey={route[2]} />;
   return <NotFound />;

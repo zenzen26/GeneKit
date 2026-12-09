@@ -40,6 +40,9 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener);
 }
 
+/** Forgets the loaded file and download (pasted text stays), as when the local files are cleared in Settings. */
+export const clearLoadedInputs = () => update({ file: null, url: null });
+
 /** For tests: back to an empty input. */
 export const resetInputSources = () => update({ mode: 'paste', text: '', file: null, url: null, urlText: '' });
 

@@ -6,6 +6,7 @@ import { MAX_LARGE_FILE_BYTES } from '../../lib/limits';
 import { Button } from '../ui/Button';
 import type { InputMode, InputSources, LoadedInput } from './useInputSources';
 import { errorMessage } from '../../lib/errorMessage';
+import { recentFiles, useRecentFiles, type RecentFile } from '../../lib/recentFiles';
 
 const MODES: readonly { mode: InputMode; label: string }[] = [
   { mode: 'paste', label: 'Paste' },
@@ -49,6 +50,47 @@ function LoadedPanel({ loaded, onRemove, removeLabel }: { loaded: LoadedInput; o
   );
 }
 
+function RecentFiles({ current, onPick }: { current: LoadedInput | null; onPick(file: RecentFile): void }) {
+  const { files, saved } = useRecentFiles();
+  if (files.length === 0) return null;
+  return (
+    <section aria-label="Recent files" className="mt-3 rounded-md border border-rule bg-card p-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="text-sm font-medium">Recent files</h3>
+        <a href="#/settings" className="text-sm text-accent-strong underline">Manage</a>
+      </div>
+      <ul className="mt-2 space-y-1">
+        {files.map((file) => {
+          const inUse = current?.name === file.name && current.size === file.size;
+          return (
+            <li key={file.id}>
+              <button
+                type="button"
+                onClick={() => onPick(file)}
+                aria-pressed={inUse}
+                className={`flex w-full flex-wrap items-baseline gap-x-2 rounded-md border px-2 py-1.5 text-left text-sm ${
+                  inUse ? 'border-ink bg-soft' : 'border-transparent hover:border-rule'
+                }`}
+              >
+                <span className="font-medium break-all">{file.name}</span>
+                <span className="text-ink-soft">
+                  {formatSize(file.size)} · {file.source === 'url' ? 'from a URL' : 'from this computer'}
+                  {inUse ? ' · in use' : ''}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-2 text-xs text-ink-soft text-pretty">
+        {saved
+          ? 'The last 5 files you loaded are kept in this browser, so you can pick one again without loading it. They are never uploaded.'
+          : 'This browser would not store files, so these are kept only until you close or reload the page.'}
+      </p>
+    </section>
+  );
+}
+
 interface SequenceInputProps {
   sources: InputSources;
   onRun?(): void;
@@ -71,6 +113,7 @@ export function SequenceInput({ sources, onRun }: SequenceInputProps) {
     try {
       setFile(await toLoaded(chosen.name, chosen));
       setMode('file');
+      void recentFiles.add({ name: chosen.name, size: chosen.size, source: 'file', blob: chosen });
     } catch (error) {
       setMessage(`${chosen.name} could not be read: ${errorMessage(error)}`);
     }
@@ -81,7 +124,10 @@ export function SequenceInput({ sources, onRun }: SequenceInputProps) {
     setFetching(true);
     setMessage('');
     try {
-      setFetched(await toLoaded(nameFromUrl(url), await fetchBlobWithLimit(url, MAX_LARGE_FILE_BYTES)));
+      const blob = await fetchBlobWithLimit(url, MAX_LARGE_FILE_BYTES);
+      const name = nameFromUrl(url);
+      setFetched(await toLoaded(name, blob));
+      void recentFiles.add({ name, size: blob.size, source: 'url', url: url.trim(), blob });
     } catch (error) {
       setMessage(errorMessage(error));
     } finally {
@@ -92,6 +138,19 @@ export function SequenceInput({ sources, onRun }: SequenceInputProps) {
   function onDrop(event: DragEvent) {
     event.preventDefault();
     void load(event.dataTransfer.files[0]);
+  }
+
+  /** Uses a recent file in the current tab without loading it again. */
+  async function pick(recent: RecentFile) {
+    setMessage('');
+    try {
+      const loaded = await toLoaded(recent.name, recent.blob);
+      if (mode === 'url') setFetched(loaded);
+      else setFile(loaded);
+      void recentFiles.add({ name: recent.name, size: recent.size, source: recent.source, url: recent.url, blob: recent.blob });
+    } catch (error) {
+      setMessage(`${recent.name} could not be read: ${errorMessage(error)}`);
+    }
   }
 
   function onKeyDown(event: KeyboardEvent) {
@@ -163,6 +222,7 @@ export function SequenceInput({ sources, onRun }: SequenceInputProps) {
               </p>
             </div>
           )}
+          <RecentFiles current={file} onPick={(recent) => void pick(recent)} />
         </>
       )}
 
@@ -198,6 +258,7 @@ export function SequenceInput({ sources, onRun }: SequenceInputProps) {
               <LoadedPanel loaded={fetched} onRemove={() => { setFetched(null); setMessage(''); }} removeLabel="Remove Download" />
             </div>
           )}
+          <RecentFiles current={fetched} onPick={(recent) => void pick(recent)} />
         </>
       )}
 
