@@ -7,6 +7,12 @@ type Status = 'Next' | 'Later' | 'Exploring';
 const ROADMAP: readonly { status: Status; title: string; detail: string }[] = [];
 
 const RECENT: readonly { title: string; detail: string }[] = [
+  { title: 'In-silico PCR', detail: 'Where a primer pair binds, the products it makes (circular templates too), and primer-dimer and hairpin checks.' },
+  { title: 'Virtual Digest', detail: 'Cut linear or circular DNA with 98 enzymes, Golden Gate (Type IIS) ones included, and see the fragment sizes.' },
+  { title: 'Sequence Map', detail: 'A GenBank record or any sequence drawn with its features, ORFs, cut sites and motif hits.' },
+  { title: 'Protein Parameters and Codon Usage', detail: 'ProtParam values (pI, extinction coefficient, GRAVY…), codon tables with CAI, and 19 NCBI genetic codes.' },
+  { title: 'More checks on mtDNA', detail: 'A haplocheck-style contamination check, quality and depth filters, and a depth-aware comparison of two samples.' },
+  { title: 'Send to, examples and Featured', detail: 'Every result can go straight to the next tool, every tool has an example, and the main features are listed first.' },
   { title: 'Build your own workflow', detail: 'Choose tools and options step by step; the workflow is saved in the page link to bookmark or share.' },
   { title: 'Reverse translation', detail: 'Protein back to degenerate DNA, marking the residues no single codon pattern covers exactly.' },
   { title: 'Load by NCBI accession', detail: 'Fetch nucleotide or protein records as FASTA or GenBank by typing an accession.' },

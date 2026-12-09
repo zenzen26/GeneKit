@@ -2,9 +2,9 @@
 
 Bioinformatics quick-check toolkit, published as a static site on GitHub Pages. Plan and open decisions: `PLAN.md`.
 
-Stack: TypeScript + Vite + React 19 + Tailwind v4 + Vitest, client-only (no server, no SSR), hash routing, GitHub Pages at `/GeneKit/`. Heavy work goes in Web Workers (not built yet).
+Stack: TypeScript + Vite + React 19 + Tailwind v4 + Vitest, client-only (no server, no SSR), hash routing, GitHub Pages at `/GeneKit/`. Heavy work goes in Web Workers: tool runs (pasted or loaded), File Check scans and mtDNA file parsing never run on the main thread.
 
-Commands: `npm run dev`, `npm test`, `npm run build` (typecheck + build; must be clean), `npm run fixtures` (regenerate Biopython reference data; needs `.venv`).
+Commands: `npm run dev`, `npm test`, `npm run lint` (oxlint: hooks, a11y and Vitest rules; must be clean, also run in CI), `npm run build` (typecheck + build; must be clean), `npm run fixtures` and the other `*-fixtures` scripts (regenerate Biopython reference data; need `.venv`).
 
 **Start here:** [`.claude/FILE-MAP.md`](.claude/FILE-MAP.md) — "I want to change X, which file?" lookup. Check it before creating any file, and update it when you add, move or rename one.
 
@@ -35,4 +35,4 @@ Use the project skills `vercel-react-best-practices` and `vercel-composition-pat
 - Every tool gets a test comparing its output to Biopython / SeqKit / EMBOSS / Primer3 reference fixtures (see `PLAN.md` §5).
 - Light mode only. Black, gray and white with a few accents: one blue accent (`accent`) for links, focus and data highlights, red for errors. Primary buttons are black. No dashed or dotted borders, and no gradients. Inter for the UI, JetBrains Mono for sequences with ligatures off.
 - Show the "quick checks only — use Biopython/Nextflow for big data" disclaimer in the app.
-- Do not commit `PLAN.md`, `CLAUDE.md` or `.claude/` (kept local via `.gitignore`).
+- `PLAN.md`, `CLAUDE.md` and the `.claude/` rules and FILE-MAP are committed (the owner's decision); `.claude/skills/`, `.claude/commands/`, `.claude/worktrees/` and `settings.local.json` stay local.

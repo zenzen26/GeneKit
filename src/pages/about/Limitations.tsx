@@ -2,13 +2,14 @@ export default function Limitations() {
   return (
     <>
       <div>
-        <h2 className="font-medium">Melting temperature and magnesium</h2>
+        <h2 className="font-medium">Melting temperature</h2>
         <p className="mt-1">
-          Tm is the temperature at which half of a DNA duplex comes apart, and salt raises it. GeneKit lets you set
-          sodium only (default 50 mM). Real PCR buffers also contain magnesium, typically 1.5 to 3 mM, which raises Tm
-          further. If you give Biopython a magnesium value, its answer will be higher than GeneKit’s. With no magnesium
-          the two match exactly, as tested on 150 primers. Practically, GeneKit is fine for comparing primers with each
-          other under the same settings. For a real PCR buffer, expect the true Tm to be somewhat higher than shown.
+          Tm is the temperature at which half of a DNA duplex comes apart. GeneKit calculates it in a PCR buffer: sodium,
+          magnesium and dNTPs (which bind magnesium) with the Owczarzy 2008 correction, and the primer in excess of the
+          template, as Biopython’s Tm_NN does with saltcorr=7 (tested on 120 primers). The defaults are a typical PCR (50 mM
+          sodium, 1.5 mM magnesium, 0.6 mM dNTPs, 250 nM primer); change them to match your buffer. DMSO, betaine and
+          other additives are not modelled, and the primer-dimer and hairpin checks count base pairs rather than
+          calculating their stability.
         </p>
       </div>
       <div>
