@@ -4,6 +4,7 @@ import { sequenceInfoTool } from './sequence-info';
 import { reverseComplementTool } from './reverse-complement';
 import { transcribeTool } from './transcribe';
 import { translateTool } from './translate';
+import { reverseTranslateTool } from './reverse-translate';
 import { sixFrameTool } from './six-frame';
 import { orfFinderTool } from './orf-finder';
 import { spliceIntronsTool } from './splice-introns';
@@ -32,6 +33,7 @@ export const TOOL_INFOS: readonly ToolInfo[] = [
   reverseComplementTool,
   transcribeTool,
   translateTool,
+  reverseTranslateTool,
   sixFrameTool,
   orfFinderTool,
   spliceIntronsTool,

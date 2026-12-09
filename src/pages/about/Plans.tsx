@@ -2,7 +2,6 @@ type Status = 'Next' | 'Later' | 'Exploring';
 
 const ROADMAP: readonly { status: Status; title: string; detail: string }[] = [
   { status: 'Later', title: 'Custom workflow builder', detail: 'Build your own tool chains step by step, instead of only the presets.' },
-  { status: 'Later', title: 'Reverse translation', detail: 'Turn a protein back into the codons that could encode it.' },
   { status: 'Later', title: 'More file formats', detail: 'GFF and BED for annotations, and a GenBank view in File Check.' },
   { status: 'Exploring', title: 'Load by NCBI accession', detail: 'Type an accession such as NC_012920 instead of pasting a sequence.' },
 ];

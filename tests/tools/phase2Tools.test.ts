@@ -512,3 +512,13 @@ describe('hardy-weinberg', () => {
     expect(() => run('hardy-weinberg', '3/4', { known: 'carrier' })).toThrow(/at most 0.5/);
   });
 });
+
+describe('Reverse Translate tool', () => {
+  it('writes FASTA with the inexact positions in the header', () => {
+    expect(run('reverse-translate', '>p1 my protein\nMLW*\n>p2\nMK')).toBe('>p1 back-translated; inexact at L2, *4\nATGYTNTGGTRR\n>p2 back-translated\nATGAAR');
+  });
+
+  it('back-translates plain text and follows the genetic code', () => {
+    expect(run('reverse-translate', 'mw', { code: 'vertebrateMito' })).toBe('>sequence back-translated\nATRTGR');
+  });
+});

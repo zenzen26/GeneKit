@@ -9,6 +9,7 @@ import * as sequenceInfo from './sequence-info.run';
 import * as reverseComplement from './reverse-complement.run';
 import * as transcribe from './transcribe.run';
 import * as translate from './translate.run';
+import * as reverseTranslate from './reverse-translate.run';
 import * as sixFrame from './six-frame.run';
 import * as orfFinder from './orf-finder.run';
 import * as spliceIntrons from './splice-introns.run';
@@ -36,6 +37,7 @@ const CODE: Record<string, { run: ToolRun; runBatch?: ToolRun }> = {
   'reverse-complement': reverseComplement,
   'transcribe': transcribe,
   'translate': translate,
+  'reverse-translate': reverseTranslate,
   'six-frame': sixFrame,
   'orf-finder': orfFinder,
   'splice-introns': spliceIntrons,
