@@ -1,12 +1,14 @@
 import type { Category, ToolInfo, Tool } from './types';
 import { cleanSequenceTool } from './clean-sequence';
 import { sequenceInfoTool } from './sequence-info';
+import { gcWindowTool } from './gc-window';
 import { reverseComplementTool } from './reverse-complement';
 import { transcribeTool } from './transcribe';
 import { translateTool } from './translate';
 import { reverseTranslateTool } from './reverse-translate';
 import { sixFrameTool } from './six-frame';
 import { orfFinderTool } from './orf-finder';
+import { codonUsageTool } from './codon-usage';
 import { spliceIntronsTool } from './splice-introns';
 import { proteinMassTool } from './protein-mass';
 import { proteinParamsTool } from './protein-params';
@@ -31,12 +33,14 @@ import { genbankConvertTool } from './genbank-convert';
 export const TOOL_INFOS: readonly ToolInfo[] = [
   cleanSequenceTool,
   sequenceInfoTool,
+  gcWindowTool,
   reverseComplementTool,
   transcribeTool,
   translateTool,
   reverseTranslateTool,
   sixFrameTool,
   orfFinderTool,
+  codonUsageTool,
   spliceIntronsTool,
   proteinMassTool,
   proteinParamsTool,

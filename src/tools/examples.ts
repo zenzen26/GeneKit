@@ -53,6 +53,11 @@ export const EXAMPLES: Readonly<Record<string, ToolExample>> = {
   'six-frame': { input: GENE },
   'orf-finder': { input: GENE, options: { minLength: 5 } },
   'splice-introns': { input: '>gene\nATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG\n>intron1\nGTAATGGG\n' },
+  'codon-usage': { input: GENE },
+  'gc-window': {
+    input: `>region made-up\n${'ATATTAAGTATTTAAATAAT'.repeat(6)}${'CGCGGCGCCGCGTCGACGGC'.repeat(6)}${'ATGCATTGACATGCAATGCA'.repeat(6)}\n`,
+    options: { window: 60, step: 20 },
+  },
   'protein-mass': { input: '>protein1\nMAIVMGRWKGAR\n' },
   'protein-params': {
     input: '>lysozyme\nKVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGSTDYGILQINSRWWCNDGRTPGSRNLCNIPCSALLSSDITASVNCAKKIVSDGNGMNAWVAWRNRCKGTDVQAWIRGCRL\n',

@@ -188,7 +188,7 @@ export function CodonLookupPage({ codeKey, alphabetKey }: LookupPageProps) {
     <>
       <h1 className="text-2xl font-semibold tracking-tight">Codon Lookup</h1>
       <p className="mt-1 text-ink-soft text-pretty">
-        Look up what a codon codes for under the standard or the vertebrate mitochondrial genetic code. Amino acids are
+        Look up what a codon codes for under any of the NCBI genetic codes (standard, mitochondrial, bacterial and others). Amino acids are
         shown with their one-letter code (the letters FASTA protein files use) and their three-letter name.
       </p>
       <Controls keyName={key} alphabet={alphabet} go={go} />
@@ -234,7 +234,7 @@ export function AminoAcidLookupPage({ codeKey, alphabetKey }: LookupPageProps) {
     <>
       <h1 className="text-2xl font-semibold tracking-tight">Amino Acid Lookup</h1>
       <p className="mt-1 text-ink-soft text-pretty">
-        Find which codons encode an amino acid, under the standard or the vertebrate mitochondrial genetic code. Search
+        Find which codons encode an amino acid, under any of the NCBI genetic codes. Search
         by name, three-letter code, one-letter code or codon.
       </p>
       <Controls keyName={key} alphabet={alphabet} go={go} />

@@ -383,9 +383,14 @@ describe('genbank-convert', () => {
     expect(() => run('genbank-convert', genbank.replaceAll('CDS', 'gene'), { output: 'proteins' })).toThrow(/No CDS features/);
   });
 
+  it('translates with the transl_table genetic code', () => {
+    const ciliate = genbank.replace('/transl_table=1', '/transl_table=6');
+    expect(run('genbank-convert', ciliate, { output: 'proteins' }).split('\n')[1]).toBe('MAQE');
+  });
+
   it('refuses to guess a genetic code it does not know', () => {
-    const odd = genbank.replace('/transl_table=1', '/transl_table=11');
-    expect(() => run('genbank-convert', odd, { output: 'proteins' })).toThrow(/genetic code table 11 is not supported/);
+    const odd = genbank.replace('/transl_table=1', '/transl_table=27');
+    expect(() => run('genbank-convert', odd, { output: 'proteins' })).toThrow(/genetic code table 27 is not supported/);
   });
 });
 
@@ -555,5 +560,57 @@ describe('Reverse Translate tool', () => {
 
   it('back-translates plain text and follows the genetic code', () => {
     expect(run('reverse-translate', 'mw', { code: 'vertebrateMito' })).toBe('>sequence back-translated\nATRTGR');
+  });
+});
+
+describe('codon-usage', () => {
+  it('reports counts, GC by codon position, CAI and the 64-codon table for each record', () => {
+    const report = run('codon-usage', '>a\nATGCTGAAATAAGC\n>b\nATGNNNTAAGGG');
+    const [first, second] = report.split('\n\n');
+    expect(first.split('\n').slice(0, 5)).toEqual([
+      '# a',
+      'Codons: 4',
+      'GC: 25.00% (GC1 25.00%, GC2 0.00%, GC3 50.00%)',
+      'CAI (E. coli, Sharp & Li 1987): 1.000',
+      'Note: 2 bases after the last full codon ignored.',
+    ]);
+    expect(first).toContain('Codon\tAmino acid\tCount\tPer thousand\tRSCU');
+    expect(first).toContain('CTG\tLeu\t1\t250.0\t6.00');
+    expect(first).toContain('TTA\tLeu\t0\t0.0\t0.00');
+    expect(first).toContain('TGT\tCys\t0\t0.0\t-');
+    expect(first.split('\n').filter((line) => /^[ACGT]{3}\t/.test(line))).toHaveLength(64);
+    expect(second).toContain('Note: 1 codon with letters other than A, C, G and T left out.');
+    expect(second).toContain('Note: 1 internal stop codon (codon 3).');
+  });
+
+  it('skips CAI for a code with different codons, and says when there is no codon to count', () => {
+    expect(run('codon-usage', 'AC')).toBe('No complete codon of A, C, G and T to count.');
+    expect(run('codon-usage', 'ATGAAATAA', { code: 'vertebrateMito' })).toContain('CAI (E. coli, Sharp & Li 1987): not calculated');
+  });
+});
+
+describe('gc-window', () => {
+  const island = 'CG'.repeat(150);
+  const sequence = 'AT'.repeat(150) + island + 'AT'.repeat(150);
+
+  it('lists merged CpG-island-like regions, then one row per window', () => {
+    const lines = run('gc-window', sequence, { window: 200, step: 100 }).split('\n');
+    expect(lines.slice(0, 4)).toEqual([
+      'CpG-island-like regions (GC above 50%, CpG o/e above 0.6): 1',
+      'Start\tEnd\tLength',
+      '301\t600\t300',
+      'Windows: 8 of 200 bases, every 100 bases',
+    ]);
+    expect(lines[4]).toBe('Start\tEnd\tGC %\tGC skew\tCpG o/e\tIsland-like');
+    expect(lines[5]).toBe('1\t200\t0.00\t-\t-\tno');
+    expect(lines).toContain('301\t500\t100.00\t0.0000\t2.000\tyes');
+    expect(lines).toHaveLength(13);
+  });
+
+  it('says which bases no full window reaches, and skips islands for short windows', () => {
+    const report = run('gc-window', 'ACGTACGTAC', { window: 4, step: 4 });
+    expect(report).toContain('CpG islands not checked: they need windows of at least 200 bases.');
+    expect(report).toContain('Windows: 2 of 4 bases, every 4 bases; the last 2 bases are in no full window');
+    expect(run('gc-window', 'ACGT')).toBe('The sequence (4 bases) is shorter than the window.');
   });
 });

@@ -47,6 +47,13 @@ describe('ORF finder matches the Biopython-translation reference', () => {
     });
   });
 
+  it('finds GTG-start ORFs with the bacterial code (table 11) and alternative starts', () => {
+    expect(findOrfs('GTGAAAGGTTAA', { minLength: 1, code: 'bacterial' })).toEqual([]);
+    expect(findOrfs('GTGAAAGGTTAA', { minLength: 1, code: 'bacterial', alternativeStarts: true })).toEqual([
+      { strand: '+', frame: 1, start: 1, end: 12, protein: 'MKG', hasStop: true },
+    ]);
+  });
+
   it('accepts RNA', () => {
     expect(findOrfs('AUGAAAUAA', { minLength: 1 })[0].protein).toBe('MK');
   });
