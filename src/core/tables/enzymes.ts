@@ -1,34 +1,32 @@
+import { DIGEST_ENZYMES } from './enzymes.generated';
+
 export interface RestrictionEnzyme {
   name: string;
   site: string;
   cut: number;
 }
 
-export const ENZYMES: readonly RestrictionEnzyme[] = [
-  { name: 'AluI', site: 'AGCT', cut: 2 },
-  { name: 'ApaI', site: 'GGGCCC', cut: 5 },
-  { name: 'AvaI', site: 'CYCGRG', cut: 1 },
-  { name: 'BamHI', site: 'GGATCC', cut: 1 },
-  { name: 'BglII', site: 'AGATCT', cut: 1 },
-  { name: 'ClaI', site: 'ATCGAT', cut: 2 },
-  { name: 'EcoRI', site: 'GAATTC', cut: 1 },
-  { name: 'EcoRV', site: 'GATATC', cut: 3 },
-  { name: 'HaeIII', site: 'GGCC', cut: 2 },
-  { name: 'HincII', site: 'GTYRAC', cut: 3 },
-  { name: 'HindIII', site: 'AAGCTT', cut: 1 },
-  { name: 'KpnI', site: 'GGTACC', cut: 5 },
-  { name: 'MluI', site: 'ACGCGT', cut: 1 },
-  { name: 'MspI', site: 'CCGG', cut: 1 },
-  { name: 'NcoI', site: 'CCATGG', cut: 1 },
-  { name: 'NdeI', site: 'CATATG', cut: 2 },
-  { name: 'NheI', site: 'GCTAGC', cut: 1 },
-  { name: 'NotI', site: 'GCGGCCGC', cut: 2 },
-  { name: 'PstI', site: 'CTGCAG', cut: 5 },
-  { name: 'SacI', site: 'GAGCTC', cut: 5 },
-  { name: 'SalI', site: 'GTCGAC', cut: 1 },
-  { name: 'SmaI', site: 'CCCGGG', cut: 3 },
-  { name: 'SpeI', site: 'ACTAGT', cut: 1 },
-  { name: 'TaqI', site: 'TCGA', cut: 1 },
-  { name: 'XbaI', site: 'TCTAGA', cut: 1 },
-  { name: 'XhoI', site: 'CTCGAG', cut: 1 },
+/**
+ * An enzyme that cuts once on each strand, as Bio.Restriction describes it. Cuts are counted from the start of the
+ * site: `cut` on the top strand for a site read forward, `reverseCut` for a site found on the bottom strand
+ * (the top-strand cut is then `reverseCut` bases before the site), and `overhang` is the top-strand cut minus the
+ * bottom-strand cut, negative for a 5' overhang.
+ */
+export interface DigestEnzyme extends RestrictionEnzyme {
+  reverseCut: number;
+  overhang: number;
+  palindromic: boolean;
+  /** The site with ^ at the top-strand cut and _ at the bottom-strand cut, such as G^AATT_C. */
+  pattern: string;
+}
+
+const RESTRICTION_SITE_NAMES = [
+  'AluI', 'ApaI', 'AvaI', 'BamHI', 'BglII', 'ClaI', 'EcoRI', 'EcoRV', 'HaeIII', 'HincII', 'HindIII', 'KpnI', 'MluI',
+  'MspI', 'NcoI', 'NdeI', 'NheI', 'NotI', 'PstI', 'SacI', 'SalI', 'SmaI', 'SpeI', 'TaqI', 'XbaI', 'XhoI',
 ];
+
+/** The palindromic enzymes the Restriction Sites tool searches for. */
+export const ENZYMES: readonly RestrictionEnzyme[] = RESTRICTION_SITE_NAMES.map((name) => {
+  const { site, cut } = DIGEST_ENZYMES.find((enzyme) => enzyme.name === name)!;
+  return { name, site, cut };
+});
