@@ -54,6 +54,9 @@ export const EXAMPLES: Readonly<Record<string, ToolExample>> = {
   'orf-finder': { input: GENE, options: { minLength: 5 } },
   'splice-introns': { input: '>gene\nATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG\n>intron1\nGTAATGGG\n' },
   'protein-mass': { input: '>protein1\nMAIVMGRWKGAR\n' },
+  'protein-params': {
+    input: '>lysozyme\nKVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGSTDYGILQINSRWWCNDGRTPGSRNLCNIPCSALLSSDITASVNCAKKIVSDGNGMNAWVAWRNRCKGTDVQAWIRGCRL\n',
+  },
   'find-motif': { input: GENE, options: { pattern: 'GAATTC', mismatches: 1, bothStrands: true } },
   'reverse-palindromes': { input: GENE },
   'restriction-sites': { input: GENE },
