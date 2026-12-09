@@ -150,6 +150,39 @@ describe('protein-mass', () => {
   });
 });
 
+describe('protein-params', () => {
+  // Biopython's ProtParam docstring example; its doctest gives 17103.16, 7.72, 17420/17545, 41.98, 0.10 and 0.33/0.29/0.37.
+  const example = 'MAEGEITTFTALTEKFNLPPGNYKKPKLLYCSNGGHFLRILPDGTVDGTRDRSDQHIQLQLSAESVGEVYIKSTETGQYLAMDTSGLLYGSQTPSEECLFLERLEENHYNTYTSKKHAEKNWFVGLKKNGSCKRGPRTHYGQKAILFLPLPV';
+
+  it('reports the ProtParam values', () => {
+    const report = run('protein-params', `>p\n${example}*`);
+    expect(report).toContain('# p\nLength: 152 aa\nAverage mass: 17,103.16 Da\n');
+    expect(report).toContain('Theoretical pI: 7.72\n');
+    expect(report).toContain('All Cys reduced: 17,420 M⁻¹ cm⁻¹');
+    expect(report).toContain('All Cys pairs form cystines: 17,545 M⁻¹ cm⁻¹');
+    expect(report).toContain('Instability index: 41.98 (unstable;');
+    expect(report).toContain('Secondary structure fraction: helix 0.329, turn 0.289, sheet 0.368');
+    expect(report).toContain('  Ala (A)       6    3.9%');
+    expect(report).not.toContain('Note:');
+  });
+
+  it('explains values that ambiguous letters leave undefined, and still gives the rest', () => {
+    const report = run('protein-params', 'MKXAU');
+    expect(report).toContain('Average mass: not calculated (no defined mass for X = any amino acid)');
+    expect(report).toContain('GRAVY (Kyte-Doolittle): not calculated (the scale has values only for the 20 standard amino acids, not U = selenocysteine, X = any amino acid)');
+    expect(report).toContain('Abs 0.1% = not calculated without a mass');
+    expect(report).toMatch(/Theoretical pI: \d+\.\d\d\n/);
+    expect(report).toContain('  Xaa (X)       1   20.0%');
+    expect(report).toContain('Note: letters other than the 20 standard amino acids');
+    expect(run('protein-params', 'MKU')).toMatch(/Average mass: [\d,.]+ Da/);
+  });
+
+  it('reports an empty record without failing the others, and refuses a stop inside a protein', () => {
+    expect(run('protein-params', '>a\n*\n>b\nMK')).toMatch(/^# a\nEmpty sequence: nothing to calculate\.\n\n# b\nLength: 2 aa/);
+    expect(() => run('protein-params', 'MK*AL')).toThrow(/a stop inside the protein/);
+  });
+});
+
 describe('hamming-distance', () => {
   it('reports the distance, share and positions', () => {
     expect(run('hamming-distance', '>a\nACGTACGT\n>b\nACCTACGA')).toBe(

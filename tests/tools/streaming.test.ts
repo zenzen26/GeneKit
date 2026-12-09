@@ -42,7 +42,7 @@ const streaming = TOOLS.filter((tool) => tool.stream);
 describe('tools that run record by record', () => {
   it('include the per-sequence tools', () => {
     expect(streaming.map((tool) => tool.id).sort()).toEqual([
-      'clean-sequence', 'find-motif', 'kmer-counts', 'orf-finder', 'protein-mass', 'restriction-sites',
+      'clean-sequence', 'find-motif', 'kmer-counts', 'orf-finder', 'protein-mass', 'protein-params', 'restriction-sites',
       'reverse-complement', 'reverse-palindromes', 'reverse-translate', 'sequence-info', 'six-frame', 'transcribe', 'translate',
     ]);
   });
