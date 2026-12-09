@@ -24,6 +24,7 @@ import { distanceMatrixTool } from './distance-matrix';
 import { buildTreeTool } from './build-tree';
 import { newickInfoTool } from './newick-info';
 import { hardyWeinbergTool } from './hardy-weinberg';
+import { hweTestTool } from './hwe-test';
 import { vcfViewerTool } from './vcf-viewer';
 import { genbankConvertTool } from './genbank-convert';
 
@@ -54,6 +55,7 @@ export const TOOL_INFOS: readonly ToolInfo[] = [
   buildTreeTool,
   newickInfoTool,
   hardyWeinbergTool,
+  hweTestTool,
   vcfViewerTool,
   genbankConvertTool,
 ];
