@@ -1,4 +1,26 @@
-export type Kind = 'nucleotide' | 'protein' | 'tree' | 'report' | 'any';
+import { nucleotideProblem } from '../core/sequence/validate';
+
+/**
+ * What a tool takes and gives, for chaining tools in workflows.
+ * - sequence: DNA, RNA or protein (whichever the input was);
+ * - same (output only): the same kind as the input, as Clean Sequence gives;
+ * - any (input only): any text;
+ * - report: a result to read, which ends a chain.
+ */
+export type Kind = 'nucleotide' | 'protein' | 'sequence' | 'tree' | 'vcf' | 'genbank' | 'counts' | 'report' | 'same' | 'any';
+
+export const KIND_LABELS: Record<Kind, string> = {
+  nucleotide: 'DNA/RNA',
+  protein: 'protein',
+  sequence: 'DNA, RNA or protein',
+  tree: 'tree (Newick)',
+  vcf: 'VCF',
+  genbank: 'GenBank',
+  counts: 'genotype counts',
+  report: 'report',
+  same: 'same as input',
+  any: 'any text',
+};
 
 export type OptionValue = string | boolean | number;
 
@@ -63,9 +85,24 @@ export function runTool(tool: Tool, input: string, options: Options = {}, batch 
     const what = batch ? 'one sequence' : 'text at a time';
     throw new Error(`${tool.name} takes up to ${Math.round(tool.maxTextChars / 1024 / 1024)} MB of ${what}, because it needs a lot of memory for its input. Split the file first.`);
   }
+  if (tool.input === 'nucleotide') {
+    const problem = nucleotideProblem(input);
+    if (problem) throw new Error(problem);
+  }
   return (batch && tool.runBatch ? tool.runBatch : tool.run)(input, merged);
 }
 
+/** Whether a step that gives `output` can feed a step that takes `input`. A report ends a chain. */
 export function kindsConnect(output: Kind, input: Kind): boolean {
-  return output === 'any' || input === 'any' || output === input;
+  if (output === 'report') return false;
+  if (input === 'any') return true;
+  const sequences: Kind[] = ['nucleotide', 'protein', 'sequence'];
+  if (input === 'sequence') return sequences.includes(output);
+  if (output === 'sequence') return sequences.includes(input);
+  return output === input;
+}
+
+/** What a step really gives, following "same" through from the step before (a first step's "same" is a sequence). */
+export function effectiveOutput(tool: Pick<ToolInfo, 'output'>, before: Kind | undefined): Kind {
+  return tool.output === 'same' ? (before ?? 'sequence') : tool.output;
 }

@@ -1,5 +1,5 @@
 import { getToolInfo } from '../tools/catalog';
-import { kindsConnect, runTool, type Options, type Tool } from '../tools/types';
+import { KIND_LABELS, effectiveOutput, kindsConnect, runTool, type Kind, type Options, type Tool } from '../tools/types';
 import { errorMessage } from '../lib/errorMessage';
 
 export interface Step {
@@ -30,13 +30,17 @@ export class RecipeError extends Error {
 
 export function checkSteps(steps: readonly Step[]): void {
   if (steps.length === 0) throw new RecipeError(0, 'A recipe needs at least one step.');
+  let kind: Kind | undefined;
+  let previousName = '';
   steps.forEach((step, i) => {
     const tool = getToolInfo(step.toolId);
     if (!tool) throw new RecipeError(i, `Unknown tool "${step.toolId}".`);
-    const previous = i > 0 ? getToolInfo(steps[i - 1].toolId) : undefined;
-    if (previous && !kindsConnect(previous.output, tool.input)) {
-      throw new RecipeError(i, `${tool.name} needs ${tool.input} input, but ${previous.name} outputs ${previous.output}.`);
+    if (kind !== undefined && !kindsConnect(kind, tool.input)) {
+      const gives = kind === 'report' ? 'a report, which ends a workflow' : KIND_LABELS[kind];
+      throw new RecipeError(i, `${tool.name} needs ${KIND_LABELS[tool.input]}, but ${previousName} gives ${gives}.`);
     }
+    kind = effectiveOutput(tool, kind);
+    previousName = tool.name;
   });
 }
 

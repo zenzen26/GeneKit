@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { CATEGORIES, getToolInfo } from '../../tools/catalog';
-import { defaultOptions, type Options } from '../../tools/types';
-import { MAX_STEPS, WorkflowLinkError, compatibleTools, decodeSteps, encodeSteps } from '../../workflows/custom';
+import { KIND_LABELS, defaultOptions, effectiveOutput, type Options } from '../../tools/types';
+import { MAX_STEPS, WorkflowLinkError, chainOutput, compatibleTools, decodeSteps, encodeSteps } from '../../workflows/custom';
 import { checkSteps, RecipeError, type Step } from '../../workflows/runner';
 import { OptionField } from '../tools/OptionField';
 import { Button } from '../ui/Button';
@@ -58,7 +58,7 @@ export function WorkflowBuilder({ encoded }: { encoded?: string }) {
   }, [encoded]);
 
   const last = steps.at(-1);
-  const options = compatibleTools(last?.toolId);
+  const options = compatibleTools(steps);
   const full = steps.length >= MAX_STEPS;
   let problem = '';
   try {
@@ -103,7 +103,9 @@ export function WorkflowBuilder({ encoded }: { encoded?: string }) {
                   <p className="font-medium">
                     <span className="mr-2 text-ink-soft tabular-nums">{index + 1}.</span>
                     {tool.name}
-                    <span className="ml-2 text-xs font-normal text-ink-soft">{tool.input} → {tool.output}</span>
+                    <span className="ml-2 text-xs font-normal text-ink-soft">
+                      takes {KIND_LABELS[tool.input]}, gives {KIND_LABELS[effectiveOutput(tool, chainOutput(steps.slice(0, index)))]}
+                    </span>
                   </p>
                   <div className="flex gap-1.5">
                     <Button onClick={() => move(index, -1)} disabled={index === 0} aria-label={`Move step ${index + 1} up`}>↑</Button>
@@ -154,7 +156,7 @@ export function WorkflowBuilder({ encoded }: { encoded?: string }) {
           <span role="status" className={`text-sm ${failed ? 'text-danger' : 'text-accent-strong'}`}>{message}</span>
         </div>
         {full && <p className="text-sm text-ink-soft">A workflow can have up to {MAX_STEPS} steps.</p>}
-        {last && options.length === 0 && <p className="text-sm text-ink-soft">No tool takes {getToolInfo(last.toolId)!.name}’s output, so it has to be the last step.</p>}
+        {last && options.length === 0 && <p className="text-sm text-ink-soft">{getToolInfo(last.toolId)!.name} gives a report, so it has to be the last step.</p>}
         {problem && <p role="alert" className="text-sm text-danger">{problem} Move or remove a step to fix it.</p>}
       </section>
 

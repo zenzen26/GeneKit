@@ -6,7 +6,7 @@ export const cleanSequenceTool: ToolInfo = {
   category: 'Sequence',
   description: 'Removes whitespace and digits and uppercases. FASTA input is cleaned record by record.',
   input: 'any',
-  output: 'any',
+  output: 'same',
   stream: { separator: '\n' },
   load: () => import('./clean-sequence.run'),
 };

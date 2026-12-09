@@ -6,7 +6,7 @@ export const hardyWeinbergTool: ToolInfo = {
   category: 'Genetics',
   description:
     'Hardy-Weinberg calculator for a recessive condition. Enter one frequency (such as 1/2500, 1 in 2500, 0.04% or 0.0004) and choose what it is; you get the others. It assumes an autosomal recessive condition, random mating and no selection, so treat it as an estimate for a whole population, not for one family.',
-  input: 'any',
+  input: 'counts',
   output: 'report',
   options: [
     {

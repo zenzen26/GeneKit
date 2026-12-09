@@ -6,7 +6,7 @@ export const buildTreeTool: ToolInfo = {
   category: 'Phylogeny',
   description:
     'Builds a tree from aligned sequences of equal length and gives it in Newick format with branch lengths. Neighbour-joining gives an unrooted tree; UPGMA assumes a constant rate of change and gives a rooted one. This is a quick sketch, not a substitute for a maximum-likelihood tool such as IQ-TREE.',
-  input: 'any',
+  input: 'sequence',
   output: 'tree',
   options: [
     {

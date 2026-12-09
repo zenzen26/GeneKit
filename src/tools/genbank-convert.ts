@@ -6,8 +6,8 @@ export const genbankConvertTool: ToolInfo = {
   category: 'Formats',
   description:
     'Reads a GenBank file and gives you its sequence as FASTA, a table of its features, or the proteins encoded by its CDS features (from the /translation qualifier, or translated from the sequence).',
-  input: 'any',
-  output: 'any',
+  input: 'genbank',
+  output: 'sequence',
   fixedWidth: true,
   options: [
     {

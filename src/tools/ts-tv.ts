@@ -6,7 +6,7 @@ export const tsTvTool: ToolInfo = {
   category: 'Alignment',
   description:
     'Counts transitions (A↔G, C↔T) and transversions between two sequences of equal length, and their ratio. Positions with ambiguous bases are skipped. Paste two FASTA records.',
-  input: 'any',
+  input: 'nucleotide',
   output: 'report',
   load: () => import('./ts-tv.run'),
 };

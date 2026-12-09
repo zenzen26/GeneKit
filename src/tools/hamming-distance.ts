@@ -5,7 +5,7 @@ export const hammingDistanceTool: ToolInfo = {
   name: 'Hamming Distance',
   category: 'Alignment',
   description: 'Counts the positions where two sequences of equal length differ. Paste two FASTA records.',
-  input: 'any',
+  input: 'sequence',
   output: 'report',
   load: () => import('./hamming-distance.run'),
 };

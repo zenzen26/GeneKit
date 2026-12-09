@@ -5,14 +5,23 @@ import { MAX_STEPS, compatibleTools, decodeSteps, encodeSteps } from '../../src/
 import { checkSteps, runRecipe, type Step } from '../../src/workflows/runner';
 
 describe('custom workflows', () => {
-  it('offers every tool first, then only tools that take the previous output', () => {
+  it('offers every tool first, then only tools that take what the chain gives', () => {
     expect(compatibleTools()).toHaveLength(TOOL_INFOS.length);
-    const afterTranslate = compatibleTools('translate').map((tool) => tool.id);
+    const ids = (steps: string[]) => compatibleTools(steps.map((toolId) => ({ toolId }))).map((tool) => tool.id);
+    const afterTranslate = ids(['translate']);
     expect(afterTranslate).toContain('protein-mass');
     expect(afterTranslate).toContain('reverse-translate');
     expect(afterTranslate).not.toContain('reverse-complement');
-    // Every offered pair passes the runner's own check.
-    for (const first of TOOL_INFOS) for (const next of compatibleTools(first.id)) expect(() => checkSteps([{ toolId: first.id }, { toolId: next.id }])).not.toThrow();
+    // Clean Sequence gives a sequence: no VCF, tree, genotype-count or GenBank tools after it.
+    const afterClean = ids(['clean-sequence']);
+    for (const wrong of ['vcf-viewer', 'newick-info', 'hardy-weinberg', 'genbank-convert']) expect(afterClean).not.toContain(wrong);
+    expect(afterClean).toContain('translate');
+    // …and after Reverse Complement it carries the DNA kind through, so protein-only tools are not offered.
+    expect(ids(['reverse-complement', 'clean-sequence'])).not.toContain('protein-mass');
+    // A report ends a workflow.
+    expect(ids(['sequence-info'])).toEqual([]);
+    // Every offered next tool passes the runner's own check.
+    for (const first of TOOL_INFOS) for (const next of compatibleTools([{ toolId: first.id }])) expect(() => checkSteps([{ toolId: first.id }, { toolId: next.id }])).not.toThrow();
   });
 
   it('round-trips through a link, keeping only changed options', () => {

@@ -1,14 +1,24 @@
 import { TOOL_INFOS, getToolInfo } from '../tools/catalog';
-import { defaultOptions, kindsConnect, type OptionValue, type Options, type ToolInfo } from '../tools/types';
+import { defaultOptions, effectiveOutput, kindsConnect, type Kind, type OptionValue, type Options, type ToolInfo } from '../tools/types';
 import type { Step } from './runner';
 
 /** Longest custom workflow. */
 export const MAX_STEPS = 10;
 
-/** The tools that can follow a step: any tool first, then those whose input takes the previous tool's output. */
-export function compatibleTools(previousToolId?: string): ToolInfo[] {
-  const previous = previousToolId ? getToolInfo(previousToolId) : undefined;
-  return previous ? TOOL_INFOS.filter((tool) => kindsConnect(previous.output, tool.input)) : [...TOOL_INFOS];
+/** What the last of these steps gives, following "same" (Clean Sequence) back to the step before it. */
+export function chainOutput(steps: readonly Step[]): Kind | undefined {
+  let kind: Kind | undefined;
+  for (const step of steps) {
+    const tool = getToolInfo(step.toolId);
+    if (tool) kind = effectiveOutput(tool, kind);
+  }
+  return kind;
+}
+
+/** The tools that can come next: any tool first, then those that take what the chain so far gives. */
+export function compatibleTools(steps: readonly Step[] = []): ToolInfo[] {
+  const kind = chainOutput(steps);
+  return kind === undefined ? [...TOOL_INFOS] : TOOL_INFOS.filter((tool) => kindsConnect(kind, tool.input));
 }
 
 /** Only the options that differ from the tool's defaults, so links stay short. */

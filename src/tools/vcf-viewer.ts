@@ -6,7 +6,7 @@ export const vcfViewerTool: ToolInfo = {
   category: 'Formats',
   description:
     'Turns a VCF into a readable table and filters it. Depth and allele fraction come from the INFO column (DP, AF), or from the first sample (DP, AF, VAF, HF). A variant that lacks a field you filter on is left out. Set a number to 0 to switch that filter off.',
-  input: 'any',
+  input: 'vcf',
   output: 'report',
   fixedWidth: true,
   options: [

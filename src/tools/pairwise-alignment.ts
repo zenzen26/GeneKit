@@ -6,7 +6,7 @@ export const pairwiseAlignmentTool: ToolInfo = {
   category: 'Alignment',
   description:
     'Aligns two sequences with a simple match, mismatch and linear gap score: global (Needleman-Wunsch), local (Smith-Waterman), fitting (the second sequence aligned inside the first, with no penalty for the first sequence overhanging) or overlap (overhang free at both ends, for joining reads). Paste two FASTA records.',
-  input: 'any',
+  input: 'sequence',
   output: 'report',
   fixedWidth: true,
   options: [

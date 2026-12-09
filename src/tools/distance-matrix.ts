@@ -6,7 +6,7 @@ export const distanceMatrixTool: ToolInfo = {
   category: 'Phylogeny',
   description:
     'Pairwise distances between aligned sequences of equal length. p-distance is the share of differing sites; Jukes-Cantor corrects it for repeated changes at the same site. Gaps and ambiguous bases are skipped. The result is tab-separated, so it pastes into a spreadsheet.',
-  input: 'any',
+  input: 'sequence',
   output: 'report',
   fixedWidth: true,
   options: [
