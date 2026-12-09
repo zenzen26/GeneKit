@@ -98,3 +98,27 @@ describe('storage warning', () => {
     expect(storageWarning(files, false)).toBeNull();
   });
 });
+
+describe('keeping URLs without their secrets', () => {
+  it('drops the query, fragment and any user:password from a kept URL', async () => {
+    const { stripSecrets } = await import('../../src/lib/recentFiles');
+    expect(stripSecrets('https://bucket.s3.amazonaws.com/data/reads.fq.gz?X-Amz-Signature=abc&X-Amz-Expires=600')).toBe('https://bucket.s3.amazonaws.com/data/reads.fq.gz');
+    expect(stripSecrets('https://me:secret@example.org/a.fa#part')).toBe('https://example.org/a.fa');
+    expect(stripSecrets('not a url')).toBe('not a url');
+  });
+
+  it('never stores the token, and cleans files kept before this existed', async () => {
+    const backend = memoryBackend();
+    const store = createRecentFiles(backend);
+    await store.add({ name: 'reads.fq', size: 3, source: 'url', url: 'https://host/reads.fq?token=s3cr3t', blob: new Blob(['abc']) });
+    expect(JSON.stringify((await backend.getAll()).map((f) => f.url))).not.toContain('s3cr3t');
+    expect(store.get().files[0].url).toBe('https://host/reads.fq');
+
+    const old = memoryBackend();
+    await old.put({ id: 'x', name: 'old.fa', size: 1, source: 'url', url: 'https://host/old.fa?sig=leaky', addedAt: 1, blob: new Blob(['a']) });
+    const later = createRecentFiles(old);
+    await later.load();
+    expect(later.get().files[0].url).toBe('https://host/old.fa');
+    expect((await old.getAll())[0].url).toBe('https://host/old.fa');
+  });
+});

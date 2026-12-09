@@ -71,7 +71,9 @@ export default function Files() {
         <p>
           They are kept in your browser’s own storage on this computer (IndexedDB), on disk rather than in memory. They
           take up disk space, as much as the files themselves, until you remove them. A file fetched from a URL is a copy
-          from the moment you fetched it: if the file on the site changes, fetch it again to get the new version.
+          from the moment you fetched it: if the file on the site changes, fetch it again to get the new version. Its address is kept without
+          the part after “?” or “#”, where private download links carry their access key, so the link cannot be reused
+          from this computer.
         </p>
         <p>
           There is no limit on how much is kept, so five very large files can take several gigabytes of disk space. Saving

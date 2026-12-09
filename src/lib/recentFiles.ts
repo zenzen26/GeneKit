@@ -22,6 +22,24 @@ export function storageWarning(files: readonly Pick<RecentFile, 'name' | 'size'>
   return `Kept files use ${megabytes(total)} of disk space on this computer (${which}). They stay until you remove them in Settings → Local Files. If the browser runs out of room for this site, new files are kept only until the page is closed.`;
 }
 
+/**
+ * The part of a URL that is safe to keep: no query (?token=…, signed-URL signatures), no fragment and no
+ * user:password@. Signed download links carry their secret in the query, and kept files outlive the visit, so on a
+ * shared computer the next person could reuse it. Text that is not a URL comes back unchanged.
+ */
+export function stripSecrets(url: string): string {
+  try {
+    const parsed = new URL(url);
+    parsed.search = '';
+    parsed.hash = '';
+    parsed.username = '';
+    parsed.password = '';
+    return parsed.toString();
+  } catch {
+    return url;
+  }
+}
+
 export interface RecentFile {
   id: string;
   name: string;
@@ -126,7 +144,11 @@ export function createRecentFiles(backend: RecentFileBackend) {
     load() {
       loading ??= (async () => {
         try {
-          set({ files: sorted(await active.getAll()).slice(0, MAX_RECENT_FILES), ready: true });
+          const stored = await active.getAll();
+          // Files kept before secrets were stripped: clean their URLs and save them back.
+          const cleaned = stored.map((file) => (file.url === undefined || stripSecrets(file.url) === file.url ? file : { ...file, url: stripSecrets(file.url) }));
+          for (const [i, file] of cleaned.entries()) if (file !== stored[i]) await active.put(file);
+          set({ files: sorted(cleaned).slice(0, MAX_RECENT_FILES), ready: true });
         } catch {
           await fallBack([]);
           set({ ready: true });
@@ -135,7 +157,8 @@ export function createRecentFiles(backend: RecentFileBackend) {
       return loading;
     },
     /** Adds a file at the top. The same file loaded again (same name, size and URL) moves to the top instead. */
-    async add(entry: Omit<RecentFile, 'id' | 'addedAt'>): Promise<RecentFile> {
+    async add(added: Omit<RecentFile, 'id' | 'addedAt'>): Promise<RecentFile> {
+      const entry = added.url === undefined ? added : { ...added, url: stripSecrets(added.url) };
       await store.load();
       const same = state.files.find((file) => file.name === entry.name && file.size === entry.size && file.url === entry.url);
       const file: RecentFile = { ...entry, id: same?.id ?? `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, addedAt: Math.max(Date.now(), (state.files[0]?.addedAt ?? 0) + 1) };
