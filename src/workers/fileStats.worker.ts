@@ -1,7 +1,8 @@
 import { previewFile, scanStats, type PreviewOutcome, type StatsOutcome } from './scan';
 import { errorMessage } from '../lib/errorMessage';
 
-export type WorkerRequest = { file: File; mode: 'stats' } | { file: File; mode: 'preview'; count: number };
+/** The file as a Blob (a loaded file, or one picked from Recent files) and the name to show. */
+export type WorkerRequest = { file: Blob; name: string; mode: 'stats' } | { file: Blob; name: string; mode: 'preview'; count: number };
 
 export type WorkerMessage =
   | { type: 'progress'; bytes: number; total: number }

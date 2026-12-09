@@ -25,7 +25,7 @@ export function useFileScan() {
     (request: WorkerRequest) => {
       stop();
       const task = request.mode;
-      const fileName = request.file.name;
+      const fileName = request.name;
       setState({ status: 'running', task, fileName, bytes: 0, total: request.file.size });
 
       const instance = new Worker(new URL('../workers/fileStats.worker.ts', import.meta.url), { type: 'module' });

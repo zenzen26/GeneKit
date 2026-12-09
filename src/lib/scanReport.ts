@@ -9,6 +9,12 @@ export const ENCODING_LABELS = {
   ambiguous: 'Ambiguous (all quality values are high); assumed Phred+33',
 } as const;
 
+/** "a 3, b 2, …" for the first few, with how many more. */
+function listCounts(counts: readonly [string, number][], max = 12): string {
+  const shown = counts.slice(0, max).map(([name, count]) => `${name} ${formatInteger(count)}`).join(', ');
+  return counts.length > max ? `${shown}, and ${formatInteger(counts.length - max)} more` : shown || 'none';
+}
+
 export function formatStatsReport(fileName: string, outcome: StatsOutcome): string {
   const lines = [
     `File: ${fileName} (${formatSize(outcome.fileBytes)}${outcome.gzip ? ', gzip' : ''})`,
@@ -50,6 +56,43 @@ export function formatStatsReport(fileName: string, outcome: StatsOutcome): stri
       `Ts/Tv of SNVs: ${s.tsTv === null ? 'not defined' : s.tsTv.toFixed(2)} (${formatInteger(s.transitions)} transitions, ${formatInteger(s.transversions)} transversions)`,
       `Samples: ${formatInteger(s.samples.length)}`,
       `Chromosomes: ${s.chromosomes.map(([name, count]) => `${name} ${formatInteger(count)}`).join(', ')}`,
+    );
+  }
+
+  if (outcome.kind === 'genbank') {
+    const s = outcome.stats;
+    lines.push(
+      'Format: GenBank',
+      `Records: ${formatInteger(s.records)}`,
+      `Length (from LOCUS): total ${formatInteger(s.totalLength)}, min ${formatInteger(s.length.min)}, mean ${decimal.format(s.length.mean)}, max ${formatInteger(s.length.max)}`,
+      `Molecules: ${listCounts(s.byMolecule)}`,
+      `Organisms: ${listCounts(s.organisms)}`,
+      `Features: ${formatInteger(s.features)} (${listCounts(s.featuresByType)})`,
+    );
+    if (s.withoutSequence > 0) lines.push(`Records without a sequence (no ORIGIN): ${formatInteger(s.withoutSequence)}`);
+    for (const m of s.lengthMismatches) lines.push(`Length mismatch: ${m.name} says ${formatInteger(m.declared)} but has ${formatInteger(m.actual)}`);
+  }
+
+  if (outcome.kind === 'gff') {
+    const s = outcome.stats;
+    lines.push(
+      `Format: ${s.dialect === 'gtf' ? 'GTF' : 'GFF3'}`,
+      `Features: ${formatInteger(s.features)}`,
+      `Types: ${listCounts(s.byType)}`,
+      `Sequences: ${formatInteger(s.bySequence.length)} (${listCounts(s.bySequence)})`,
+      `Strands: + ${formatInteger(s.strands['+'])}, - ${formatInteger(s.strands['-'])}, unstranded ${formatInteger(s.strands['.'] + s.strands['?'])}`,
+      `Feature length: min ${formatInteger(s.length.min)}, mean ${decimal.format(s.length.mean)}, max ${formatInteger(s.length.max)}`,
+    );
+  }
+
+  if (outcome.kind === 'bed') {
+    const s = outcome.stats;
+    lines.push(
+      `Format: BED (${s.columns.min === s.columns.max ? s.columns.max : `${s.columns.min} to ${s.columns.max}`} columns)`,
+      `Intervals: ${formatInteger(s.intervals)}`,
+      `Chromosomes: ${formatInteger(s.byChromosome.length)} (${listCounts(s.byChromosome)})`,
+      `Total length (overlaps counted twice): ${formatInteger(s.length.total)}`,
+      `Interval length: min ${formatInteger(s.length.min)}, mean ${decimal.format(s.length.mean)}, max ${formatInteger(s.length.max)}`,
     );
   }
 

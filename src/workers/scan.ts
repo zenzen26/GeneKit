@@ -7,6 +7,7 @@ import { createVcfReader, type VcfRecord } from '../core/parse/vcf';
 import { recordType } from '../core/variants/classify';
 import { createVcfSummary, type VcfSummary } from '../core/variants/summary';
 import { errorMessage } from '../lib/errorMessage';
+import { createBedStats, createGenBankStats, createGffStats, type AnnotationRow, type BedStats, type GenBankStats, type GffStats } from '../core/stats/annotationStats';
 
 export interface ScanProblem {
   message: string;
@@ -27,6 +28,9 @@ export type StatsOutcome =
   | ({ kind: 'fastq'; stats: FastqStats } & Common)
   | ({ kind: 'fasta'; stats: FastaStats } & Common)
   | ({ kind: 'vcf'; stats: VcfStats } & Common)
+  | ({ kind: 'genbank'; stats: GenBankStats } & Common)
+  | ({ kind: 'gff'; stats: GffStats } & Common)
+  | ({ kind: 'bed'; stats: BedStats } & Common)
   | ({ kind: 'unknown' } & Common);
 
 export interface PreviewRecord {
@@ -46,7 +50,7 @@ export interface VariantRow {
   type: string;
 }
 
-type Kind = 'fastq' | 'fasta' | 'vcf' | 'unknown';
+type Kind = 'fastq' | 'fasta' | 'vcf' | 'genbank' | 'gff' | 'bed' | 'unknown';
 
 export interface PreviewOutcome extends Common {
   kind: Kind;
@@ -54,6 +58,8 @@ export interface PreviewOutcome extends Common {
   records: PreviewRecord[];
   variants: VariantRow[];
   samples: string[];
+  /** GFF and BED: the first features or intervals. */
+  features: AnnotationRow[];
 }
 
 
@@ -75,8 +81,8 @@ function toRow(record: VcfRecord): VariantRow {
   };
 }
 
-async function* chain<T>(first: T, rest: AsyncIterator<T>): AsyncGenerator<T> {
-  yield first;
+async function* chain<T>(first: readonly T[], rest: AsyncIterator<T>): AsyncGenerator<T> {
+  yield* first;
   try {
     for (;;) {
       const next = await rest.next();
@@ -88,16 +94,38 @@ async function* chain<T>(first: T, rest: AsyncIterator<T>): AsyncGenerator<T> {
   }
 }
 
+/** Comment lines (#) read before giving up on finding a GFF or BED data line. */
+const MAX_HEADER_LINES = 500;
+const INTEGER = /^\d+$/;
+
+/** What a first meaningful line says the file is, or 'comment' to keep looking. */
+function classify(line: string): Kind | 'comment' {
+  if (line.startsWith('@')) return 'fastq';
+  if (line.startsWith('>')) return 'fasta';
+  if (line.startsWith('##fileformat=VCF') || line.startsWith('#CHROM')) return 'vcf';
+  if (line.startsWith('LOCUS')) return 'genbank';
+  if (line.startsWith('##gff-version')) return 'gff';
+  if (line.startsWith('track') || line.startsWith('browser')) return 'bed';
+  if (line.startsWith('#')) return 'comment';
+  const tabs = line.split('\t');
+  if (tabs.length >= 8 && INTEGER.test(tabs[3]) && INTEGER.test(tabs[4])) return 'gff';
+  const columns = tabs.length >= 3 ? tabs : line.trim().split(/\s+/);
+  if (columns.length >= 3 && INTEGER.test(columns[1]) && INTEGER.test(columns[2])) return 'bed';
+  return 'unknown';
+}
+
+/** Reads ahead to the first line that shows the format, then replays everything read. */
 async function detect(lines: AsyncGenerator<string>) {
   const iterator = lines[Symbol.asyncIterator]();
+  const seen: string[] = [];
   for (;;) {
     const next = await iterator.next();
-    if (next.done) return { kind: 'unknown' as Kind, lines: (async function* (): AsyncGenerator<string> {})() };
-    const first = next.value;
-    if (!first.trim()) continue;
-    const isVcf = first.startsWith('##fileformat=VCF') || first.startsWith('#CHROM');
-    const kind: Kind = first.startsWith('@') ? 'fastq' : first.startsWith('>') ? 'fasta' : isVcf ? 'vcf' : 'unknown';
-    return { kind, lines: chain(first, iterator) };
+    if (next.done) return { kind: 'unknown' as Kind, lines: chain(seen, iterator) };
+    seen.push(next.value);
+    if (!next.value.trim()) continue;
+    const kind = classify(next.value);
+    if (kind === 'comment' && seen.length < MAX_HEADER_LINES) continue;
+    return { kind: kind === 'comment' ? 'unknown' : kind, lines: chain(seen, iterator) };
   }
 }
 
@@ -112,8 +140,38 @@ function describeProblem(error: unknown, gzip: boolean): ScanProblem {
 }
 
 const NOT_SEQUENCE = {
-  message: 'This does not look like FASTA (starting with ">"), FASTQ (starting with "@") or VCF (starting with "##fileformat=VCF").',
+  message:
+    'This does not look like FASTA (starting with ">"), FASTQ ("@"), VCF ("##fileformat=VCF"), GenBank ("LOCUS"), GFF (9 tab-separated columns) or BED (chromosome, start, end).',
 };
+
+type LineReader<Row> = { pushLine(line: string, lineNumber: number): Row | null; end?(): Row | null };
+
+/**
+ * Feeds numbered lines to a reader. With `preview`, collects the rows it returns and stops after that many;
+ * without, reads to the end and keeps no rows (statistics only, so memory stays flat).
+ */
+async function readNumbered<Row>(lines: AsyncIterable<string>, reader: LineReader<Row>, gzip: boolean, preview?: number) {
+  const rows: Row[] = [];
+  let lineNumber = 0;
+  let problem: ScanProblem | undefined;
+  let truncated = false;
+  try {
+    for await (const line of lines) {
+      const row = reader.pushLine(line, ++lineNumber);
+      if (row && preview !== undefined && rows.push(row) >= preview) {
+        truncated = true;
+        break;
+      }
+    }
+    if (!truncated) {
+      const last = reader.end?.();
+      if (last && preview !== undefined && rows.length < preview) rows.push(last);
+    }
+  } catch (error) {
+    problem = describeProblem(error, gzip);
+  }
+  return { rows, problem, truncated };
+}
 
 export async function scanStats(file: Blob, onProgress?: Progress): Promise<StatsOutcome> {
   const { gzip, lines: raw, finish } = await openLines(file, onProgress);
@@ -142,6 +200,25 @@ export async function scanStats(file: Blob, onProgress?: Progress): Promise<Stat
       }
       finish();
       return { kind, stats: { ...summary.result(), samples: reader.header.samples }, ...common, error: problem };
+    }
+
+    if (kind === 'genbank') {
+      const reader = createGenBankStats();
+      const { problem } = await readNumbered(lines, reader, gzip);
+      finish();
+      return { kind, stats: reader.result(), ...common, error: problem };
+    }
+    if (kind === 'gff') {
+      const reader = createGffStats();
+      const { problem } = await readNumbered(lines, reader, gzip);
+      finish();
+      return { kind, stats: reader.result(), ...common, error: problem };
+    }
+    if (kind === 'bed') {
+      const reader = createBedStats();
+      const { problem } = await readNumbered(lines, reader, gzip);
+      finish();
+      return { kind, stats: reader.result(), ...common, error: problem };
     }
 
     if (kind === 'fasta') {
@@ -187,10 +264,21 @@ export async function previewFile(file: Blob, count: number): Promise<PreviewOut
     try {
       detected = await detect(raw);
     } catch (error) {
-      return { kind: 'unknown', records, variants: [], samples: [], truncated, ...common, error: describeProblem(error, gzip) };
+      return { kind: 'unknown', records, variants: [], samples: [], features: [], truncated, ...common, error: describeProblem(error, gzip) };
     }
     const { kind, lines } = detected;
-    if (kind === 'unknown') return { kind, records, variants: [], samples: [], truncated, ...common, error: NOT_SEQUENCE };
+    if (kind === 'unknown') return { kind, records, variants: [], samples: [], features: [], truncated, ...common, error: NOT_SEQUENCE };
+
+    if (kind === 'gff' || kind === 'bed') {
+      const read = await readNumbered(lines, kind === 'gff' ? createGffStats() : createBedStats(), gzip, count);
+      return { kind, records, variants: [], samples: [], features: read.rows, truncated: read.truncated, ...common, error: read.problem };
+    }
+
+    if (kind === 'genbank') {
+      const read = await readNumbered(lines, createGenBankStats(), gzip, count);
+      const rows = read.rows.map((record) => ({ id: record.name, length: record.declaredLength, sequence: record.start }));
+      return { kind, records: rows, variants: [], samples: [], features: [], truncated: read.truncated, ...common, error: read.problem };
+    }
 
     if (kind === 'vcf') {
       const reader = createVcfReader();
@@ -208,7 +296,7 @@ export async function previewFile(file: Blob, count: number): Promise<PreviewOut
       } catch (error) {
         problem = describeProblem(error, gzip);
       }
-      return { kind, records, variants, samples: reader.header.samples, truncated, ...common, error: problem };
+      return { kind, records, variants, samples: reader.header.samples, features: [], truncated, ...common, error: problem };
     }
 
     try {
@@ -252,7 +340,7 @@ export async function previewFile(file: Blob, count: number): Promise<PreviewOut
     } catch (error) {
       problem = describeProblem(error, gzip);
     }
-    return { kind, records, variants: [], samples: [], truncated, ...common, error: problem };
+    return { kind, records, variants: [], samples: [], features: [], truncated, ...common, error: problem };
   } finally {
     await raw.return(undefined);
   }

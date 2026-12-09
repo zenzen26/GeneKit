@@ -251,3 +251,45 @@ describe('VCF files', () => {
     expect((await scanStats(blobOf('hello\n'))).error?.message).toMatch(/FASTA.*FASTQ.*VCF/);
   });
 });
+
+describe('File Check on GenBank, GFF and BED', () => {
+  it('detects GenBank and matches Biopython record by record', async () => {
+    const { default: fixtures } = await import('../fixtures/genbank.json');
+    const fixture = fixtures[1];
+    const outcome = await scanStats(blobOf(fixture.text));
+    expect(outcome.kind).toBe('genbank');
+    if (outcome.kind !== 'genbank') return;
+    expect(outcome.stats.records).toBe(fixture.records.length);
+    expect(outcome.stats.totalLength).toBe(fixture.records.reduce((sum, r) => sum + r.sequence.length, 0));
+    expect(outcome.stats.features).toBe(fixture.records.reduce((sum, r) => sum + r.features.length, 0));
+    const preview = await previewFile(blobOf(fixture.text), 2);
+    expect(preview).toMatchObject({ kind: 'genbank', truncated: true });
+    expect(preview.records.map((r) => [r.id, r.length])).toEqual(fixture.records.slice(0, 2).map((r) => [r.name, r.sequence.length]));
+    expect(preview.records[0].sequence).toBe(fixture.records[0].sequence.slice(0, 120).toLowerCase());
+  });
+
+  it('detects GFF behind comment lines and BED behind a track line, gzipped too', async () => {
+    const gff = '# made with a tool\n#!processor x\nchr1\tsrc\tgene\t1\t100\t.\t+\t.\tID=g1\nchr1\tsrc\texon\t1\t50\t.\t+\t.\tParent=g1\n';
+    const gffOutcome = await scanStats(await gzipBlob(blobOf(gff)));
+    expect(gffOutcome).toMatchObject({ kind: 'gff', gzip: true });
+    if (gffOutcome.kind === 'gff') expect(gffOutcome.stats.features).toBe(2);
+    const bed = 'track name=peaks\nchr1\t0\t10\tp1\nchr2\t5\t25\tp2\n';
+    const bedOutcome = await scanStats(blobOf(bed));
+    expect(bedOutcome.kind === 'bed' && bedOutcome.stats).toMatchObject({ intervals: 2, length: { total: 30 } });
+    const preview = await previewFile(blobOf(bed), 1);
+    expect(preview).toMatchObject({ kind: 'bed', truncated: true, features: [{ seqid: 'chr1', start: 0, end: 10, name: 'p1' }] });
+  });
+
+  it('reports a bad line with its number and keeps the counts before it', async () => {
+    const outcome = await scanStats(blobOf('chr1\t0\t10\nchr1\t20\t5\nchr1\t0\t1\n'));
+    expect(outcome.kind).toBe('bed');
+    expect(outcome.error).toMatchObject({ line: 2 });
+    if (outcome.kind === 'bed') expect(outcome.stats.intervals).toBe(1);
+  });
+
+  it('still says when a file is none of these', async () => {
+    const outcome = await scanStats(blobOf('just some words\n'));
+    expect(outcome.kind).toBe('unknown');
+    expect(outcome.error?.message).toMatch(/GenBank .*GFF .*BED/);
+  });
+});

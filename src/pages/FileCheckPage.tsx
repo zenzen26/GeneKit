@@ -6,13 +6,44 @@ import { Stat } from '../components/ui/Stat';
 import { formatInteger, formatPercent, formatSize } from '../lib/format';
 import { ENCODING_LABELS, formatStatsReport } from '../lib/scanReport';
 import { useFileScan } from '../lib/useFileScan';
+import { recentFiles } from '../lib/recentFiles';
+import { RecentFiles } from '../components/sequence/RecentFiles';
 import type { PreviewOutcome, StatsOutcome } from '../workers/scan';
 
 const decimal = new Intl.NumberFormat('en', { maximumFractionDigits: 1 });
 const ratio = new Intl.NumberFormat('en', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
 
-const KIND_LABELS = { fastq: 'FASTQ', fasta: 'FASTA', vcf: 'VCF', unknown: 'Unknown' } as const;
-const MAX_CHROMOSOMES = 12;
+const KIND_LABELS = { fastq: 'FASTQ', fasta: 'FASTA', vcf: 'VCF', genbank: 'GenBank', gff: 'GFF', bed: 'BED', unknown: 'Unknown' } as const;
+const MAX_ROWS = 12;
+
+const range = ({ min, mean, max }: { min: number; mean: number; max: number }) => `${formatInteger(min)} / ${decimal.format(mean)} / ${formatInteger(max)}`;
+
+/** A two-column count table (name, count), largest first, showing the first few. */
+function CountsTable({ caption, heading, counts }: { caption: string; heading: string; counts: readonly [string, number][] }) {
+  if (counts.length === 0) return null;
+  return (
+    <div className="overflow-x-auto rounded-md border border-rule bg-card">
+      <table className="w-full border-collapse text-sm">
+        <caption className="sr-only">{caption}</caption>
+        <thead>
+          <tr className="border-b border-rule text-left">
+            <th scope="col" className="p-2 font-medium">{heading}</th>
+            <th scope="col" className="p-2 text-right font-medium">Count</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[...counts].sort(([, a], [, b]) => b - a).slice(0, MAX_ROWS).map(([name, count]) => (
+            <tr key={name} className="border-b border-rule last:border-b-0">
+              <td className="p-2 font-mono break-all">{name}</td>
+              <td className="p-2 text-right tabular-nums">{formatInteger(count)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {counts.length > MAX_ROWS && <p className="border-t border-rule p-2 text-sm text-ink-soft">and {formatInteger(counts.length - MAX_ROWS)} more</p>}
+    </div>
+  );
+}
 
 function Problem({ outcome, partial }: { outcome: StatsOutcome | PreviewOutcome; partial: string }) {
   if (!outcome.error) return null;
@@ -62,7 +93,13 @@ function StatsView({ fileName, outcome }: { fileName: string; outcome: StatsOutc
               ? `The numbers below cover the ${formatInteger(outcome.stats.sequences)} sequences read before the problem.`
               : outcome.kind === 'vcf'
                 ? `The numbers below cover the ${formatInteger(outcome.stats.variants)} variants read before the problem.`
-                : ''
+                : outcome.kind === 'genbank'
+                  ? `The numbers below cover the ${formatInteger(outcome.stats.records)} records read before the problem.`
+                  : outcome.kind === 'gff'
+                    ? `The numbers below cover the ${formatInteger(outcome.stats.features)} features read before the problem.`
+                    : outcome.kind === 'bed'
+                      ? `The numbers below cover the ${formatInteger(outcome.stats.intervals)} intervals read before the problem.`
+                      : ''
         }
       />
 
@@ -123,32 +160,67 @@ function StatsView({ fileName, outcome }: { fileName: string; outcome: StatsOutc
             <Stat label="QUAL (min / max)" value={outcome.stats.minQual === null ? 'n/a' : `${decimal.format(outcome.stats.minQual)} / ${decimal.format(outcome.stats.maxQual ?? 0)}`} />
             <Stat label="Samples" value={formatInteger(outcome.stats.samples.length)} />
           </dl>
-          {outcome.stats.chromosomes.length > 0 && (
-            <div className="overflow-x-auto rounded-md border border-rule bg-card">
-              <table className="w-full border-collapse text-sm">
-                <caption className="sr-only">Variants per chromosome</caption>
-                <thead>
-                  <tr className="border-b border-rule text-left">
-                    <th scope="col" className="p-2 font-medium">Chromosome</th>
-                    <th scope="col" className="p-2 text-right font-medium">Variants</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[...outcome.stats.chromosomes].sort(([, a], [, b]) => b - a).slice(0, MAX_CHROMOSOMES).map(([chrom, count]) => (
-                    <tr key={chrom} className="border-b border-rule last:border-b-0">
-                      <td className="p-2 font-mono">{chrom}</td>
-                      <td className="p-2 text-right tabular-nums">{formatInteger(count)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              {outcome.stats.chromosomes.length > MAX_CHROMOSOMES && (
-                <p className="border-t border-rule p-2 text-sm text-ink-soft">
-                  and {formatInteger(outcome.stats.chromosomes.length - MAX_CHROMOSOMES)} more
-                </p>
-              )}
+          <CountsTable caption="Variants per chromosome" heading="Chromosome" counts={outcome.stats.chromosomes} />
+        </>
+      )}
+
+      {outcome.kind === 'genbank' && (
+        <>
+          <dl className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
+            <Stat label="Records" value={formatInteger(outcome.stats.records)} />
+            <Stat label="Total length" value={formatInteger(outcome.stats.totalLength)} />
+            <Stat label="Length (min / mean / max)" value={range(outcome.stats.length)} />
+            <Stat label="Features" value={formatInteger(outcome.stats.features)} />
+            <Stat label="Molecule" value={outcome.stats.byMolecule.map(([name]) => name).join(', ') || 'n/a'} />
+            <Stat label="Records without sequence" value={formatInteger(outcome.stats.withoutSequence)} />
+          </dl>
+          {outcome.stats.lengthMismatches.length > 0 && (
+            <div role="alert" className="rounded-md border border-danger/40 bg-danger/5 p-3 text-sm text-danger">
+              <p className="font-medium">Sequence length differs from the LOCUS line</p>
+              <ul className="mt-1 list-disc pl-5">
+                {outcome.stats.lengthMismatches.map((m) => (
+                  <li key={m.name}>{m.name}: LOCUS says {formatInteger(m.declared)}, the sequence has {formatInteger(m.actual)}</li>
+                ))}
+              </ul>
             </div>
           )}
+          <div className="grid gap-4 lg:grid-cols-2">
+            <CountsTable caption="Features by type" heading="Feature type" counts={outcome.stats.featuresByType} />
+            <CountsTable caption="Records by organism" heading="Organism" counts={outcome.stats.organisms} />
+          </div>
+        </>
+      )}
+
+      {outcome.kind === 'gff' && (
+        <>
+          <dl className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
+            <Stat label="Format" value={outcome.stats.dialect === 'gtf' ? 'GTF' : 'GFF3'} />
+            <Stat label="Features" value={formatInteger(outcome.stats.features)} />
+            <Stat label="Feature types" value={formatInteger(outcome.stats.byType.length)} />
+            <Stat label="Sequences" value={formatInteger(outcome.stats.bySequence.length)} />
+            <Stat label="Length (min / mean / max)" value={range(outcome.stats.length)} />
+            <Stat label="Plus / minus strand" value={`${formatInteger(outcome.stats.strands['+'])} / ${formatInteger(outcome.stats.strands['-'])}`} />
+            <Stat label="Unstranded" value={formatInteger(outcome.stats.strands['.'] + outcome.stats.strands['?'])} />
+          </dl>
+          {outcome.stats.embeddedFasta && <p className="text-sm text-ink-soft">The file also has a ##FASTA section of sequences after the features; it was not read.</p>}
+          <div className="grid gap-4 lg:grid-cols-2">
+            <CountsTable caption="Features by type" heading="Feature type" counts={outcome.stats.byType} />
+            <CountsTable caption="Features by sequence" heading="Sequence" counts={outcome.stats.bySequence} />
+          </div>
+        </>
+      )}
+
+      {outcome.kind === 'bed' && (
+        <>
+          <dl className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
+            <Stat label="Intervals" value={formatInteger(outcome.stats.intervals)} />
+            <Stat label="Chromosomes" value={formatInteger(outcome.stats.byChromosome.length)} />
+            <Stat label="Total length (overlaps counted twice)" value={formatInteger(outcome.stats.length.total)} />
+            <Stat label="Length (min / mean / max)" value={range(outcome.stats.length)} />
+            <Stat label="Columns" value={outcome.stats.columns.min === outcome.stats.columns.max ? `BED${outcome.stats.columns.max}` : `${outcome.stats.columns.min} to ${outcome.stats.columns.max}`} />
+            <Stat label="Plus / minus / no strand" value={`${formatInteger(outcome.stats.strands['+'])} / ${formatInteger(outcome.stats.strands['-'])} / ${formatInteger(outcome.stats.strands['.'] + outcome.stats.strands.none)}`} />
+          </dl>
+          <CountsTable caption="Intervals per chromosome" heading="Chromosome" counts={outcome.stats.byChromosome} />
         </>
       )}
     </section>
@@ -158,11 +230,12 @@ function StatsView({ fileName, outcome }: { fileName: string; outcome: StatsOutc
 function PreviewView({ fileName, outcome }: { fileName: string; outcome: PreviewOutcome }) {
   const hasQuality = outcome.kind === 'fastq';
   const isVcf = outcome.kind === 'vcf';
-  const shown = isVcf ? outcome.variants.length : outcome.records.length;
+  const isAnnotation = outcome.kind === 'gff' || outcome.kind === 'bed';
+  const shown = isVcf ? outcome.variants.length : isAnnotation ? outcome.features.length : outcome.records.length;
   return (
     <section aria-labelledby="preview-title" className="space-y-4">
       <h2 id="preview-title" className="text-xl font-semibold tracking-tight">
-        First {outcome.kind === 'fastq' ? 'Reads' : isVcf ? 'Variants' : 'Records'}
+        First {outcome.kind === 'fastq' ? 'Reads' : isVcf ? 'Variants' : outcome.kind === 'gff' ? 'Features' : outcome.kind === 'bed' ? 'Intervals' : 'Records'}
         <span className="ml-2 text-sm font-normal text-ink-soft">{fileName}</span>
       </h2>
       <Problem outcome={outcome} partial={`Showing the ${formatInteger(shown)} records read before the problem.`} />
@@ -194,7 +267,34 @@ function PreviewView({ fileName, outcome }: { fileName: string; outcome: Preview
           </table>
         </div>
       )}
-      {!isVcf && outcome.records.length > 0 && (
+      {isAnnotation && outcome.features.length > 0 && (
+        <div className="overflow-x-auto rounded-md border border-rule bg-card">
+          <table className="w-full min-w-xl border-collapse text-sm">
+            <caption className="sr-only">First {outcome.kind === 'gff' ? 'features' : 'intervals'} of {fileName}</caption>
+            <thead>
+              <tr className="border-b border-rule text-left">
+                {['#', outcome.kind === 'gff' ? 'Sequence' : 'Chromosome', 'Start', 'End', ...(outcome.kind === 'gff' ? ['Type'] : []), 'Strand', 'Name'].map((heading) => (
+                  <th key={heading} scope="col" className="p-2 font-medium">{heading}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {outcome.features.map((row, i) => (
+                <tr key={`${row.seqid}-${row.start}-${i}`} className="border-b border-rule last:border-b-0 align-top">
+                  <td className="p-2 tabular-nums text-ink-soft">{i + 1}</td>
+                  <td className="p-2 font-mono whitespace-nowrap">{row.seqid}</td>
+                  <td className="p-2 tabular-nums">{formatInteger(row.start)}</td>
+                  <td className="p-2 tabular-nums">{formatInteger(row.end)}</td>
+                  {outcome.kind === 'gff' && <td className="p-2">{row.type}</td>}
+                  <td className="p-2">{row.strand || '—'}</td>
+                  <td className="p-2 font-mono break-all">{row.name || '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {!isVcf && !isAnnotation && outcome.records.length > 0 && (
         <div className="overflow-x-auto rounded-md border border-rule bg-card">
           <table className="w-full min-w-xl border-collapse text-sm">
             <caption className="sr-only">First records of {fileName}</caption>
@@ -230,12 +330,14 @@ export default function FileCheckPage() {
   const id = useId();
   const fileInput = useRef<HTMLInputElement>(null);
   const { state, run, cancel } = useFileScan();
-  const [file, setFile] = useState<File | null>(null);
+  const [file, setFile] = useState<{ name: string; size: number; blob: Blob } | null>(null);
   const [previewCount, setPreviewCount] = useState(10);
   const running = state.status === 'running';
 
   function choose(next: File | undefined) {
-    if (next) setFile(next);
+    if (!next) return;
+    setFile({ name: next.name, size: next.size, blob: next });
+    void recentFiles.add({ name: next.name, size: next.size, source: 'file', blob: next });
   }
 
   function onDrop(event: DragEvent) {
@@ -250,8 +352,8 @@ export default function FileCheckPage() {
     <>
       <h1 className="text-2xl font-semibold tracking-tight">File Check</h1>
       <p className="mt-1 text-ink-soft text-pretty">
-        Check a FASTQ, FASTA or VCF file of any size, plain or gzipped. The file is read in a stream inside your browser, so
-        memory stays low and nothing is uploaded.
+        Check a FASTQ, FASTA, VCF, GenBank, GFF/GTF or BED file of any size, plain or gzipped. The file is read in a stream
+        inside your browser, so memory stays low and nothing is uploaded.
       </p>
 
       <div className="mt-6 space-y-4">
@@ -263,15 +365,15 @@ export default function FileCheckPage() {
           <div className="min-w-0">
             <p className="text-sm font-medium">{file ? file.name : 'Drop a file here, or choose one'}</p>
             <p className="text-sm text-ink-soft">
-              {file ? formatSize(file.size) : '.fastq, .fq, .fasta, .fa, .fna, .vcf and their .gz versions'}
+              {file ? formatSize(file.size) : '.fastq, .fasta, .vcf, .gb, .gff, .gtf, .bed and their .gz versions'}
             </p>
           </div>
           <Button onClick={() => fileInput.current?.click()} disabled={running}>Choose File…</Button>
           <input
             ref={fileInput}
             type="file"
-            accept=".fastq,.fq,.fasta,.fa,.fna,.fas,.vcf,.gz"
-            aria-label="Choose a FASTQ, FASTA or VCF file"
+            accept=".fastq,.fq,.fasta,.fa,.fna,.fas,.vcf,.gb,.gbk,.genbank,.gff,.gff3,.gtf,.bed,.gz"
+            aria-label="Choose a FASTQ, FASTA, VCF, GenBank, GFF or BED file"
             className="hidden"
             onChange={(event) => {
               choose(event.target.files?.[0]);
@@ -280,12 +382,14 @@ export default function FileCheckPage() {
           />
         </div>
 
+        <RecentFiles current={file} onPick={(recent) => setFile({ name: recent.name, size: recent.size, blob: recent.blob })} />
+
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-          <Button variant="primary" disabled={!file || running} onClick={() => file && run({ file, mode: 'stats' })}>
+          <Button variant="primary" disabled={!file || running} onClick={() => file && run({ file: file.blob, name: file.name, mode: 'stats' })}>
             Compute Stats
           </Button>
           <div className="flex items-center gap-2">
-            <Button disabled={!file || running} onClick={() => file && run({ file, mode: 'preview', count })}>Preview First</Button>
+            <Button disabled={!file || running} onClick={() => file && run({ file: file.blob, name: file.name, mode: 'preview', count })}>Preview First</Button>
             <label htmlFor={id} className="sr-only">Number of records to preview</label>
             <input
               id={id}
