@@ -1,6 +1,7 @@
 import type { Category, ToolInfo, Tool } from './types';
 import { cleanSequenceTool } from './clean-sequence';
 import { sequenceInfoTool } from './sequence-info';
+import { gcWindowTool } from './gc-window';
 import { reverseComplementTool } from './reverse-complement';
 import { transcribeTool } from './transcribe';
 import { translateTool } from './translate';
@@ -31,6 +32,7 @@ import { genbankConvertTool } from './genbank-convert';
 export const TOOL_INFOS: readonly ToolInfo[] = [
   cleanSequenceTool,
   sequenceInfoTool,
+  gcWindowTool,
   reverseComplementTool,
   transcribeTool,
   translateTool,

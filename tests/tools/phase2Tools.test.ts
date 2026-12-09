@@ -550,7 +550,34 @@ describe('codon-usage', () => {
     expect(second).toContain('Note: 1 internal stop codon (codon 3).');
   });
 
-  it('skips CAI for a code with different codons', () => {
+  it('skips CAI for a code with different codons, and says when there is no codon to count', () => {
+    expect(run('codon-usage', 'AC')).toBe('No complete codon of A, C, G and T to count.');
     expect(run('codon-usage', 'ATGAAATAA', { code: 'vertebrateMito' })).toContain('CAI (E. coli, Sharp & Li 1987): not calculated');
+  });
+});
+
+describe('gc-window', () => {
+  const island = 'CG'.repeat(150);
+  const sequence = 'AT'.repeat(150) + island + 'AT'.repeat(150);
+
+  it('lists merged CpG-island-like regions, then one row per window', () => {
+    const lines = run('gc-window', sequence, { window: 200, step: 100 }).split('\n');
+    expect(lines.slice(0, 4)).toEqual([
+      'CpG-island-like regions (GC above 50%, CpG o/e above 0.6): 1',
+      'Start\tEnd\tLength',
+      '301\t600\t300',
+      'Windows: 8 of 200 bases, every 100 bases',
+    ]);
+    expect(lines[4]).toBe('Start\tEnd\tGC %\tGC skew\tCpG o/e\tIsland-like');
+    expect(lines[5]).toBe('1\t200\t0.00\t-\t-\tno');
+    expect(lines).toContain('301\t500\t100.00\t0.0000\t2.000\tyes');
+    expect(lines).toHaveLength(13);
+  });
+
+  it('says which bases no full window reaches, and skips islands for short windows', () => {
+    const report = run('gc-window', 'ACGTACGTAC', { window: 4, step: 4 });
+    expect(report).toContain('CpG islands not checked: they need windows of at least 200 bases.');
+    expect(report).toContain('Windows: 2 of 4 bases, every 4 bases; the last 2 bases are in no full window');
+    expect(run('gc-window', 'ACGT')).toBe('The sequence (4 bases) is shorter than the window.');
   });
 });
