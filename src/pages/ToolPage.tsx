@@ -6,12 +6,22 @@ import { Button } from '../components/ui/Button';
 import { formatInteger, formatSize } from '../lib/format';
 import type { ToolResult } from '../lib/toolResult';
 import { useToolJob } from '../lib/useToolJob';
-import { defaultOptions, type ToolInfo } from '../tools/types';
+import { defaultOptions, effectiveOutput, type ToolInfo } from '../tools/types';
+import { EXAMPLES } from '../tools/examples';
 import { OptionField } from '../components/tools/OptionField';
 
 export default function ToolPage({ tool }: { tool: ToolInfo }) {
   const sources = useInputSources();
   const [options, setOptions] = useState(() => defaultOptions(tool));
+  const example = EXAMPLES[tool.id];
+
+  /** Puts the tool's made-up example in the Paste box (with any options it needs); Run then shows the result. */
+  function tryExample() {
+    if (!example) return;
+    sources.setText(example.input);
+    sources.setMode('paste');
+    setOptions({ ...defaultOptions(tool), ...example.options });
+  }
   const job = useToolJob();
   const { active } = sources;
 
@@ -53,6 +63,7 @@ export default function ToolPage({ tool }: { tool: ToolInfo }) {
           )}
           <div className="flex flex-wrap items-center gap-3">
             <Button variant="primary" onClick={run} disabled={!hasInput(active) || busy} className="w-full sm:w-auto">Run</Button>
+            {example && <Button onClick={tryExample} disabled={busy}>Try an Example</Button>}
             {busy && <Button onClick={job.cancel}>Cancel</Button>}
             <span role="status" className="text-sm text-ink-soft">
               {job.state.status === 'reading' &&
@@ -65,7 +76,7 @@ export default function ToolPage({ tool }: { tool: ToolInfo }) {
         </div>
         <div className="min-w-0">
           {outcome && 'result' in outcome ? (
-            <SequenceOutput result={outcome.result} fixedWidth={tool.fixedWidth} fileName={`genekit-${tool.id}`} />
+            <SequenceOutput result={outcome.result} fixedWidth={tool.fixedWidth} fileName={`genekit-${tool.id}`} kind={effectiveOutput(tool, undefined)} />
           ) : (
             <p className="hidden pt-8 text-sm text-ink-soft lg:block">
               Output appears here.

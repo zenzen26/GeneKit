@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { alignColumns, hasTable } from '../../lib/alignColumns';
 import { resultText, type ToolResult } from '../../lib/toolResult';
 import { Button } from '../ui/Button';
+import type { Kind } from '../../tools/types';
+import { SendTo } from './SendTo';
 import { downloadFile } from '../../lib/download';
 import { useCopyFeedback } from '../../lib/useCopyFeedback';
 
@@ -16,9 +18,11 @@ interface SequenceOutputProps {
   fixedWidth?: boolean;
   /** File name for Download, without the extension (it is .tsv for tables, .fasta for FASTA, else .txt). */
   fileName?: string;
+  /** What the output is, to offer "Send to…" the tools that take it. Leave out to hide Send to. */
+  kind?: Kind;
 }
 
-export function SequenceOutput({ result, label = 'Output', fixedWidth = false, fileName = 'genekit-output' }: SequenceOutputProps) {
+export function SequenceOutput({ result, label = 'Output', fixedWidth = false, fileName = 'genekit-output', kind }: SequenceOutputProps) {
   const { copy, message, failed } = useCopyFeedback();
   const [aligned, setAligned] = useState(true);
   const table = hasTable(result.preview);
@@ -60,6 +64,7 @@ export function SequenceOutput({ result, label = 'Output', fixedWidth = false, f
 <span role="status" className={`text-sm ${failed ? 'text-danger' : 'text-accent-strong'}`}>{message}</span>
           <Button onClick={() => void copy(fullText)} disabled={result.truncated}>Copy Output</Button>
           <Button onClick={download}>Download{table ? ' TSV' : ''}</Button>
+          {kind && <SendTo result={result} kind={kind} name={fileName} />}
         </div>
       </div>
       <pre

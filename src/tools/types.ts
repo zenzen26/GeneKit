@@ -16,7 +16,7 @@ export const KIND_LABELS: Record<Kind, string> = {
   tree: 'tree (Newick)',
   vcf: 'VCF',
   genbank: 'GenBank',
-  counts: 'genotype counts',
+  counts: 'numbers',
   report: 'report',
   same: 'same as input',
   any: 'any text',

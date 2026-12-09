@@ -6,6 +6,7 @@ import { formatSize } from '../../lib/format';
 import { useToolJob } from '../../lib/useToolJob';
 import { getToolInfo } from '../../tools/catalog';
 import type { Recipe } from '../../workflows/runner';
+import { effectiveOutput, type Kind } from '../../tools/types';
 
 /** Input, Run button and one output per step, for a preset or a custom workflow. */
 export function RecipeRunner({ recipe }: { recipe: Recipe }) {
@@ -19,6 +20,11 @@ export function RecipeRunner({ recipe }: { recipe: Recipe }) {
     job.start({ kind: 'recipe', steps: recipe.steps }, active.kind === 'blob' ? active.loaded.blob : new Blob([active.text]));
   }
 
+  /** What each step gives, following Clean Sequence's "same" through the chain, for Send to. */
+  const kinds = recipe.steps.reduce<Kind[]>((list, step) => {
+    const tool = getToolInfo(step.toolId);
+    return tool ? [...list, effectiveOutput(tool, list.at(-1))] : list;
+  }, []);
   const busy = job.state.status === 'reading' || job.state.status === 'running';
   const shown = job.state.status === 'done' ? job.state.outputs : [];
   const problem = job.state.status === 'failed' ? job.state.message : job.state.status === 'cancelled' ? 'Cancelled.' : '';
@@ -47,6 +53,7 @@ export function RecipeRunner({ recipe }: { recipe: Recipe }) {
               result={result}
               fixedWidth={getToolInfo(result.toolId)?.fixedWidth}
               fileName={`genekit-step${i + 1}-${result.toolId}`}
+              kind={kinds[i]}
             />
           ))}
         </div>

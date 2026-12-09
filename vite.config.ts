@@ -19,5 +19,7 @@ export default defineConfig({
   },
   base: '/GeneKit/',
   plugins: [react(), tailwindcss()],
+  // Agent worktrees live under .claude/; edits there must not reload the dev server's page.
+  server: { watch: { ignored: ['**/.claude/**'] } },
   test: { include: ['tests/**/*.test.ts'] },
 });
