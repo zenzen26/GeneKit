@@ -4,33 +4,21 @@ import { hasInput, useInputSources } from '../components/sequence/useInputSource
 import { SequenceOutput } from '../components/sequence/SequenceOutput';
 import { Button } from '../components/ui/Button';
 import { formatInteger, formatSize } from '../lib/format';
-import { toResult, type ToolResult } from '../lib/toolResult';
+import type { ToolResult } from '../lib/toolResult';
 import { useToolJob } from '../lib/useToolJob';
-import { loadTool } from '../tools/catalog';
-import { defaultOptions, runTool, type ToolInfo } from '../tools/types';
+import { defaultOptions, type ToolInfo } from '../tools/types';
 import { OptionField } from '../components/tools/OptionField';
-import { errorMessage } from '../lib/errorMessage';
 
 export default function ToolPage({ tool }: { tool: ToolInfo }) {
   const sources = useInputSources();
   const [options, setOptions] = useState(() => defaultOptions(tool));
-  const [result, setResult] = useState<{ result: ToolResult } | { error: string } | null>(null);
   const job = useToolJob();
   const { active } = sources;
 
-  async function run() {
+  /** Pasted text runs in the background worker too, as a Blob, so even a large paste never freezes the page. */
+  function run() {
     if (!active || !hasInput(active)) return;
-    if (active.kind === 'blob') {
-      setResult(null);
-      job.start({ kind: 'tool', toolId: tool.id, options }, active.loaded.blob);
-      return;
-    }
-    job.reset();
-    try {
-      setResult({ result: toResult(runTool(await loadTool(tool), active.text, options)) });
-    } catch (error) {
-      setResult({ error: errorMessage(error) });
-    }
+    job.start({ kind: 'tool', toolId: tool.id, options }, active.kind === 'blob' ? active.loaded.blob : new Blob([active.text]));
   }
 
   const busy = job.state.status === 'reading' || job.state.status === 'running';
@@ -41,7 +29,7 @@ export default function ToolPage({ tool }: { tool: ToolInfo }) {
         ? { error: job.state.message }
         : job.state.status === 'cancelled'
           ? { error: 'Cancelled.' }
-          : result;
+          : null;
 
   return (
     <>
@@ -68,7 +56,7 @@ export default function ToolPage({ tool }: { tool: ToolInfo }) {
             {busy && <Button onClick={job.cancel}>Cancel</Button>}
             <span role="status" className="text-sm text-ink-soft">
               {job.state.status === 'reading' &&
-                `Reading the file… ${formatSize(job.state.bytes)} of ${formatSize(job.state.total)}`}
+                `Reading the input… ${formatSize(job.state.bytes)} of ${formatSize(job.state.total)}`}
               {job.state.status === 'running' && 'Running the tool…'}
               {job.state.status === 'done' && `Done. The output has ${formatInteger(job.state.outputs[0].characters)} characters.`}
             </span>
