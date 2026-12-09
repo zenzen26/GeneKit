@@ -19,6 +19,7 @@ import { tsTvTool } from './ts-tv';
 import { consensusProfileTool } from './consensus-profile';
 import { meltingTempTool } from './melting-temp';
 import { primerCheckTool } from './primer-check';
+import { inSilicoPcrTool } from './in-silico-pcr';
 import { distanceMatrixTool } from './distance-matrix';
 import { buildTreeTool } from './build-tree';
 import { newickInfoTool } from './newick-info';
@@ -48,6 +49,7 @@ export const TOOL_INFOS: readonly ToolInfo[] = [
   consensusProfileTool,
   meltingTempTool,
   primerCheckTool,
+  inSilicoPcrTool,
   distanceMatrixTool,
   buildTreeTool,
   newickInfoTool,
