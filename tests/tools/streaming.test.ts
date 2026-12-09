@@ -49,7 +49,7 @@ describe('tools that run record by record', () => {
   it('include the per-sequence tools', () => {
     expect(streaming.map((tool) => tool.id).sort()).toEqual([
       'clean-sequence', 'codon-usage', 'filter-records', 'find-motif', 'gc-window', 'kmer-counts', 'orf-finder', 'protein-mass', 'protein-params', 'restriction-sites',
-      'reverse-complement', 'reverse-palindromes', 'reverse-translate', 'sequence-info', 'six-frame', 'transcribe', 'translate',
+      'reverse-complement', 'reverse-palindromes', 'reverse-translate', 'sequence-info', 'six-frame', 'transcribe', 'translate', 'virtual-digest',
     ]);
   });
 
