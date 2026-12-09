@@ -82,7 +82,7 @@ export default function Home({ query, onQueryChange }: HomeProps) {
             <a href="#/file-check" className={`${CARD} mt-3`}>
               <span className="font-medium">File Check</span>
               <span className="mt-1 block text-sm text-ink-soft text-pretty">
-                Statistics, quality and a preview for FASTQ, FASTA and VCF files of any size, including .gz. Nothing is uploaded.
+                Statistics, quality and a preview for FASTQ, FASTA, VCF, GenBank, GFF and BED files of any size, including .gz. Nothing is uploaded.
               </span>
             </a>
           </section>

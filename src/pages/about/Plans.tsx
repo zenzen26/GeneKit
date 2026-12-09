@@ -2,7 +2,6 @@ type Status = 'Next' | 'Later' | 'Exploring';
 
 const ROADMAP: readonly { status: Status; title: string; detail: string }[] = [
   { status: 'Later', title: 'Custom workflow builder', detail: 'Build your own tool chains step by step, instead of only the presets.' },
-  { status: 'Later', title: 'More file formats', detail: 'GFF and BED for annotations, and a GenBank view in File Check.' },
 ];
 
 export default function Plans() {
