@@ -29,6 +29,8 @@ export function useToolJob() {
       const instance = new Worker(new URL('../workers/runJob.worker.ts', import.meta.url), { type: 'module' });
       worker.current = instance;
       instance.onmessage = ({ data }: MessageEvent<JobMessage>) => {
+        // A message can still arrive from a worker that a newer run has replaced; ignore it.
+        if (worker.current !== instance) return;
         if (data.type === 'progress') setState((current) => (current.status === 'reading' ? { ...current, bytes: data.bytes, total: data.total } : current));
         else if (data.type === 'running') setState({ status: 'running' });
         else {
@@ -37,6 +39,7 @@ export function useToolJob() {
         }
       };
       instance.onerror = () => {
+        if (worker.current !== instance) return;
         stop();
         setState({ status: 'failed', message: 'The background worker stopped, most likely because this file needs more memory than the browser tab allows. Try a smaller file, or use SeqKit or Biopython.' });
       };

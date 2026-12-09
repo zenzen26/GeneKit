@@ -77,7 +77,7 @@ export default function ToolPage({ tool }: { tool: ToolInfo }) {
         </div>
         <div className="min-w-0">
           {outcome && 'result' in outcome ? (
-            <SequenceOutput result={outcome.result} fixedWidth={tool.fixedWidth} />
+            <SequenceOutput result={outcome.result} fixedWidth={tool.fixedWidth} fileName={`genekit-${tool.id}`} />
           ) : (
             <p className="hidden pt-8 text-sm text-ink-soft lg:block">
               Output appears here.

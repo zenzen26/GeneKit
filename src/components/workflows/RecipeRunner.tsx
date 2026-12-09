@@ -66,6 +66,7 @@ export function RecipeRunner({ recipe }: { recipe: Recipe }) {
               label={`${i + 1}. ${getToolInfo(result.toolId)?.name ?? result.toolId}`}
               result={result}
               fixedWidth={getToolInfo(result.toolId)?.fixedWidth}
+              fileName={`genekit-step${i + 1}-${result.toolId}`}
             />
           ))}
         </div>

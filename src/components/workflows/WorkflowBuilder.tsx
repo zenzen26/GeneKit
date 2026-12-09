@@ -6,6 +6,7 @@ import { checkSteps, RecipeError, type Step } from '../../workflows/runner';
 import { OptionField } from '../tools/OptionField';
 import { Button } from '../ui/Button';
 import { RecipeRunner } from './RecipeRunner';
+import { useCopyFeedback } from '../../lib/useCopyFeedback';
 
 interface BuilderStep {
   /** Stable key for React while steps move around. */
@@ -38,7 +39,7 @@ export function WorkflowBuilder({ encoded }: { encoded?: string }) {
   const [steps, setSteps] = useState<BuilderStep[]>(initial.steps);
   const [linkProblem, setLinkProblem] = useState(initial.problem);
   const [choice, setChoice] = useState('');
-  const [copied, setCopied] = useState(false);
+  const { copy, message, failed } = useCopyFeedback();
   const written = useRef(encoded ?? '');
 
   // Keep the link in step with the workflow, without adding a history entry for every change.
@@ -79,12 +80,6 @@ export function WorkflowBuilder({ encoded }: { encoded?: string }) {
     if (!choice || full) return;
     setSteps((current) => [...current, withDefaults({ toolId: choice })]);
     setChoice('');
-  }
-
-  async function copyLink() {
-    await navigator.clipboard.writeText(window.location.href);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
   }
 
   return (
@@ -155,8 +150,8 @@ export function WorkflowBuilder({ encoded }: { encoded?: string }) {
           </select>
           <Button variant="primary" onClick={add} disabled={!choice || full}>Add Step</Button>
           {steps.length > 0 && <Button onClick={() => setSteps([])}>Clear</Button>}
-          {steps.length > 0 && <Button onClick={() => void copyLink()}>Copy Link</Button>}
-          <span role="status" className="text-sm text-accent-strong">{copied ? 'Copied' : ''}</span>
+          {steps.length > 0 && <Button onClick={() => void copy(window.location.href)}>Copy Link</Button>}
+          <span role="status" className={`text-sm ${failed ? 'text-danger' : 'text-accent-strong'}`}>{message}</span>
         </div>
         {full && <p className="text-sm text-ink-soft">A workflow can have up to {MAX_STEPS} steps.</p>}
         {last && options.length === 0 && <p className="text-sm text-ink-soft">No tool takes {getToolInfo(last.toolId)!.name}’s output, so it has to be the last step.</p>}

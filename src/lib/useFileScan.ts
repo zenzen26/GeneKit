@@ -31,6 +31,8 @@ export function useFileScan() {
       const instance = new Worker(new URL('../workers/fileStats.worker.ts', import.meta.url), { type: 'module' });
       worker.current = instance;
       instance.onmessage = ({ data }: MessageEvent<WorkerMessage>) => {
+        // A message can still arrive from a worker that a newer run has replaced; ignore it.
+        if (worker.current !== instance) return;
         if (data.type === 'progress') {
           setState((current) => (current.status === 'running' ? { ...current, bytes: data.bytes, total: data.total } : current));
           return;
@@ -41,6 +43,7 @@ export function useFileScan() {
         else setState({ status: 'failed', message: data.message });
       };
       instance.onerror = () => {
+        if (worker.current !== instance) return;
         stop();
         setState({ status: 'failed', message: 'The background worker stopped unexpectedly. The file may be too large for this browser tab.' });
       };

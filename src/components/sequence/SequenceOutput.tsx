@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { alignColumns, hasTable } from '../../lib/alignColumns';
 import { resultText, type ToolResult } from '../../lib/toolResult';
 import { Button } from '../ui/Button';
+import { downloadFile } from '../../lib/download';
+import { useCopyFeedback } from '../../lib/useCopyFeedback';
 
 const lengthFormat = new Intl.NumberFormat('en');
 
@@ -12,10 +14,12 @@ interface SequenceOutputProps {
   result: ToolResult;
   label?: string;
   fixedWidth?: boolean;
+  /** File name for Download, without the extension (it is .tsv for tables, .fasta for FASTA, else .txt). */
+  fileName?: string;
 }
 
-export function SequenceOutput({ result, label = 'Output', fixedWidth = false }: SequenceOutputProps) {
-  const [copied, setCopied] = useState(false);
+export function SequenceOutput({ result, label = 'Output', fixedWidth = false, fileName = 'genekit-output' }: SequenceOutputProps) {
+  const { copy, message, failed } = useCopyFeedback();
   const [aligned, setAligned] = useState(true);
   const table = hasTable(result.preview);
   const align = table && aligned;
@@ -26,18 +30,10 @@ export function SequenceOutput({ result, label = 'Output', fixedWidth = false }:
     return alignAll ? alignColumns(text) : text;
   }
 
-  async function copy() {
-    await navigator.clipboard.writeText(await fullText());
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  }
-
-  async function download() {
-    const body = alignAll ? await fullText() : result.source;
-    const url = URL.createObjectURL(typeof body === 'string' ? new Blob([body], { type: 'text/plain' }) : body);
-    const link = Object.assign(document.createElement('a'), { href: url, download: 'genekit-output.txt' });
-    link.click();
-    URL.revokeObjectURL(url);
+  /** Tables download as tab-separated values (what spreadsheets read), whatever the on-screen view. */
+  function download() {
+    const extension = table ? 'tsv' : result.preview.trimStart().startsWith('>') ? 'fasta' : 'txt';
+    downloadFile(result.source, `${fileName}.${extension}`, table ? 'text/tab-separated-values' : 'text/plain');
   }
 
   return (
@@ -61,9 +57,9 @@ export function SequenceOutput({ result, label = 'Output', fixedWidth = false }:
               </select>
             </label>
           )}
-          <span role="status" className="text-sm text-accent-strong">{copied ? 'Copied' : ''}</span>
-          <Button onClick={() => void copy()} disabled={result.truncated}>Copy Output</Button>
-          <Button onClick={() => void download()}>Download</Button>
+<span role="status" className={`text-sm ${failed ? 'text-danger' : 'text-accent-strong'}`}>{message}</span>
+          <Button onClick={() => void copy(fullText)} disabled={result.truncated}>Copy Output</Button>
+          <Button onClick={download}>Download{table ? ' TSV' : ''}</Button>
         </div>
       </div>
       <pre

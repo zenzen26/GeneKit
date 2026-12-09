@@ -10,6 +10,7 @@ import { compareSamples, comparisonToTsv, countStatuses, STATUS_TEXT, type Compa
 import { EXAMPLE_VCF } from '../core/mtdna/example';
 import { sampleVariants, visibleComparisons, visibleVariants, type SortBy } from '../core/mtdna/view';
 import { readMtCallsInWorker } from '../lib/readMtCallsInWorker';
+import { downloadFile } from '../lib/download';
 import { fractionBand, summarise, variantsToTsv, type FractionBand } from '../core/mtdna/summary';
 import { formatInteger, formatPercent, formatSize } from '../lib/format';
 import { errorMessage } from '../lib/errorMessage';
@@ -43,11 +44,6 @@ function statusLabel(status: ComparisonStatus, first: string, second: string) {
   return STATUS_TEXT[status];
 }
 
-function download(text: string, name: string) {
-  const url = URL.createObjectURL(new Blob([text], { type: 'text/tab-separated-values' }));
-  Object.assign(document.createElement('a'), { href: url, download: name }).click();
-  URL.revokeObjectURL(url);
-}
 
 function Swatch({ colour, hollow = false }: { colour: string; hollow?: boolean }) {
   return <span aria-hidden="true" className="inline-block size-3 shrink-0 rounded-full" style={{ background: hollow ? '#ffffff' : colour, border: `1.5px solid ${colour}` }} />;
@@ -233,8 +229,8 @@ export default function MtDnaPage() {
 
   const exportTsv = () =>
     comparing
-      ? download(comparisonToTsv(compared, sample, compareWith), 'genekit-mtdna-comparison.tsv')
-      : download(variantsToTsv(single.map(({ variant }) => variant)), 'genekit-mtdna-variants.tsv');
+      ? downloadFile(comparisonToTsv(compared, sample, compareWith), 'genekit-mtdna-comparison.tsv', 'text/tab-separated-values')
+      : downloadFile(variantsToTsv(single.map(({ variant }) => variant)), 'genekit-mtdna-variants.tsv', 'text/tab-separated-values');
 
   return (
     <>

@@ -6,6 +6,7 @@ import { Stat } from '../components/ui/Stat';
 import { formatInteger, formatPercent, formatSize } from '../lib/format';
 import { ENCODING_LABELS, formatStatsReport } from '../lib/scanReport';
 import { useFileScan } from '../lib/useFileScan';
+import { useCopyFeedback } from '../lib/useCopyFeedback';
 import { recentFiles } from '../lib/recentFiles';
 import { RecentFiles } from '../components/sequence/RecentFiles';
 import type { PreviewOutcome, StatsOutcome } from '../workers/scan';
@@ -59,13 +60,7 @@ function Problem({ outcome, partial }: { outcome: StatsOutcome | PreviewOutcome;
 }
 
 function StatsView({ fileName, outcome }: { fileName: string; outcome: StatsOutcome }) {
-  const [copied, setCopied] = useState(false);
-
-  async function copy() {
-    await navigator.clipboard.writeText(formatStatsReport(fileName, outcome));
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  }
+  const { copy, message, failed } = useCopyFeedback();
 
   return (
     <section aria-labelledby="stats-title" className="space-y-4">
@@ -78,8 +73,8 @@ function StatsView({ fileName, outcome }: { fileName: string; outcome: StatsOutc
         </h2>
         {outcome.kind !== 'unknown' && (
           <div className="flex items-center gap-2">
-            <span role="status" className="text-sm text-accent-strong">{copied ? 'Copied' : ''}</span>
-            <Button onClick={() => void copy()}>Copy Summary</Button>
+            <span role="status" className={`text-sm ${failed ? 'text-danger' : 'text-accent-strong'}`}>{message}</span>
+            <Button onClick={() => void copy(formatStatsReport(fileName, outcome))}>Copy Summary</Button>
           </div>
         )}
       </div>
