@@ -1,3 +1,4 @@
+import type { Ref } from 'react';
 import { MT_FEATURES, RCRS_LENGTH } from '../../core/mtdna/annotate';
 import { angleOf, polar, ringSegment } from '../../core/mtdna/geometry';
 import type { MtFeatureKind } from '../../core/mtdna/types';
@@ -59,16 +60,18 @@ interface MtDnaMapProps {
   selectedKey: string | null;
   onSelect(key: string | null): void;
   title: string;
+  /** For exporting the map as an image. */
+  svgRef?: Ref<SVGSVGElement>;
 }
 
 const radiusFor = (fraction: number | null) => STEM_START + 8 + (fraction === null ? 0 : Math.min(Math.max(fraction, 0), 1) * STEM_MAX);
 
-export function MtDnaMap({ marks, selectedKey, onSelect, title }: MtDnaMapProps) {
+export function MtDnaMap({ marks, selectedKey, onSelect, title, svgRef }: MtDnaMapProps) {
   const ticks = Array.from({ length: Math.floor(RCRS_LENGTH / TICK_STEP) }, (_, i) => (i + 1) * TICK_STEP);
 
   return (
     // role="group", not "img": an img hides its content, and each variant below is a focusable button.
-    <svg viewBox={`0 0 ${SIZE} ${SIZE}`} role="group" aria-label={title} className="mx-auto h-auto w-full max-w-3xl select-none">
+    <svg ref={svgRef} viewBox={`0 0 ${SIZE} ${SIZE}`} role="group" aria-label={title} className="mx-auto h-auto w-full max-w-3xl select-none">
       <circle cx={CENTRE.x} cy={CENTRE.y} r={RING.reverse[0] - 4} fill="#ffffff" stroke="#e5e5e5" />
 
       {MT_FEATURES.map((feature) => {

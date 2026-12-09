@@ -12,6 +12,7 @@ import { sampleVariants, visibleComparisons, visibleVariants, type SortBy } from
 import { readMtCallsInWorker } from '../lib/readMtCallsInWorker';
 import { checkContamination } from '../core/mtdna/contamination';
 import { downloadFile } from '../lib/download';
+import { downloadPng, downloadSvg } from '../lib/exportSvg';
 import { fractionBand, summarise, variantsToTsv, type FractionBand } from '../core/mtdna/summary';
 import { formatInteger, formatPercent, formatSize } from '../lib/format';
 import { errorMessage } from '../lib/errorMessage';
@@ -106,6 +107,7 @@ function ComparisonDetails({ row, first, second }: { row: MtComparison; first: s
 
 export default function MtDnaPage() {
   const fileInput = useRef<HTMLInputElement>(null);
+  const mapRef = useRef<SVGSVGElement>(null);
   const sampleId = useId();
   const compareId = useId();
   const changeId = useId();
@@ -226,6 +228,7 @@ export default function MtDnaPage() {
     ? compared.filter((row) => row.first?.refMatchesRcrs === false || row.second?.refMatchesRcrs === false).length
     : single.filter(({ variant }) => variant.refMatchesRcrs === false).length;
   const shownCount = comparing ? compared.length : single.length;
+  const mapName = `genekit-mtdna-${(comparing ? `${sample}-vs-${compareWith}` : sample || 'map').replace(/[^\w.-]+/g, '_')}`;
   const selectedSingle = single.find((item) => item.key === selectedKey)?.variant ?? null;
   const selectedRow = compared.find((row) => row.key === selectedKey) ?? null;
   const select = (key: string | null) => setSelectedKey(key === selectedKey ? null : key);
@@ -434,11 +437,18 @@ export default function MtDnaPage() {
           <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             <div>
               <MtDnaMap
+                svgRef={mapRef}
                 marks={marks}
                 selectedKey={selectedKey}
                 onSelect={select}
                 title={comparing ? `Circular map comparing ${sampleName(sample)} with ${sampleName(compareWith)}, ${formatInteger(shownCount)} variants` : `Circular map of ${formatInteger(shownCount)} mitochondrial variants`}
               />
+              <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-sm">
+                <Button onClick={() => mapRef.current && downloadSvg(mapRef.current, `${mapName}.svg`)}>Download Map (SVG)</Button>
+                <Button onClick={() => mapRef.current && void downloadPng(mapRef.current, `${mapName}.png`).catch((problem: unknown) => setError(errorMessage(problem)))}>
+                  Download Map (PNG)
+                </Button>
+              </div>
             </div>
             <div className="space-y-4">
               <section aria-label="Legend" className="rounded-md border border-rule bg-card p-4 text-sm">
