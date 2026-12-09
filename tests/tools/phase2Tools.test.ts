@@ -95,6 +95,47 @@ describe('restriction-sites', () => {
   });
 });
 
+describe('virtual-digest', () => {
+  const seq = `AAGAATTC${'A'.repeat(30)}GGTCTC${'T'.repeat(30)}AAGCTTAA`;
+
+  it('lists cuts, fragments in order and sizes largest first', () => {
+    expect(run('virtual-digest', seq, { enzymes: 'EcoRI, BsaI, HindIII' })).toBe(
+      [
+        'Linear, 82 bp. 3 cuts, giving 4 fragments.',
+        '',
+        'Enzyme\tSite\tEnds\tCuts after base',
+        "EcoRI\tG^AATT_C\t5' overhang, 4 nt\t3",
+        "BsaI\tGGTCTCN^NNNN_N\t5' overhang, 4 nt\t45",
+        "HindIII\tA^AGCT_T\t5' overhang, 4 nt\t75",
+        '',
+        'Fragment\tStart\tEnd\tLength (bp)',
+        '1\t1\t3\t3',
+        '2\t4\t45\t42',
+        '3\t46\t75\t30',
+        '4\t76\t82\t7',
+        '',
+        'Sizes, largest first: 42 bp, 30 bp, 7 bp, 3 bp',
+      ].join('\n'),
+    );
+  });
+
+  it('wraps fragments around the origin of a circular sequence', () => {
+    const report = run('virtual-digest', seq, { enzymes: 'ecori hindiii', topology: 'circular' });
+    expect(report).toContain('Circular, 82 bp. 2 cuts, giving 2 fragments.');
+    expect(report).toContain('2\t76\t3\t10\nFragment 2 runs across the origin.');
+  });
+
+  it('says so when nothing cuts', () => {
+    expect(run('virtual-digest', 'AAAAAAAAAA', { enzymes: 'NotI' })).toBe(
+      "Linear, 10 bp. None of these enzymes cut it.\n\nEnzyme\tSite\tEnds\tCuts after base\nNotI\tGC^GGCC_GC\t5' overhang, 4 nt\tnone",
+    );
+  });
+
+  it('suggests a name for a typo', () => {
+    expect(() => run('virtual-digest', seq, { enzymes: 'EcoRI, BsmB1' })).toThrow('Unknown enzyme "BsmB1". Did you mean BsmBI?');
+  });
+});
+
 describe('kmer-counts', () => {
   it('lists the most frequent k-mers with their share', () => {
     expect(run('kmer-counts', 'AAAAT', { k: 2, top: 2 })).toBe('2 distinct, 4 total\nK-mer\tCount\tShare\nAA\t3\t75.00%\nAT\t1\t25.00%');

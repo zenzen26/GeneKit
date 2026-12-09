@@ -12,6 +12,7 @@ import { proteinMassTool } from './protein-mass';
 import { findMotifTool } from './find-motif';
 import { reversePalindromesTool } from './reverse-palindromes';
 import { restrictionSitesTool } from './restriction-sites';
+import { virtualDigestTool } from './virtual-digest';
 import { kmerCountsTool } from './kmer-counts';
 import { pairwiseAlignmentTool } from './pairwise-alignment';
 import { hammingDistanceTool } from './hamming-distance';
@@ -41,6 +42,7 @@ export const TOOL_INFOS: readonly ToolInfo[] = [
   findMotifTool,
   reversePalindromesTool,
   restrictionSitesTool,
+  virtualDigestTool,
   kmerCountsTool,
   pairwiseAlignmentTool,
   hammingDistanceTool,

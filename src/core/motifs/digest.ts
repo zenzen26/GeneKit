@@ -79,11 +79,9 @@ function editDistance(a: string, b: string): number {
 const byName = new Map(DIGEST_ENZYMES.map((enzyme) => [enzyme.name.toLowerCase(), enzyme]));
 
 function unknownEnzyme(name: string): Error {
-  const close = DIGEST_ENZYMES.map((enzyme) => ({ name: enzyme.name, distance: editDistance(name.toLowerCase(), enzyme.name.toLowerCase()) }))
-    .filter(({ distance }) => distance <= 2)
-    .sort((a, b) => a.distance - b.distance)
-    .slice(0, 3)
-    .map((enzyme) => enzyme.name);
+  const distances = DIGEST_ENZYMES.map((enzyme) => editDistance(name.toLowerCase(), enzyme.name.toLowerCase()));
+  const best = Math.min(...distances);
+  const close = best <= 2 ? DIGEST_ENZYMES.filter((_, i) => distances[i] === best).map((enzyme) => enzyme.name) : [];
   const hint = close.length
     ? `Did you mean ${close.join(' or ')}?`
     : `Known enzymes: ${DIGEST_ENZYMES.map((enzyme) => enzyme.name).join(', ')}.`;
